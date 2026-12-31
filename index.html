@@ -1,0 +1,3511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#f7f4ec" />
+  <title>多语言商家回复模板生成器</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            indigo: {
+              50: '#f1f7f3',
+              100: '#dfece4',
+              200: '#c2dacb',
+              300: '#98bfa7',
+              400: '#6c9f82',
+              500: '#4f8567',
+              600: '#3f6e54',
+              700: '#335844',
+              800: '#2a4738',
+              900: '#233b2f',
+            },
+            emerald: {
+              50: '#eff7f4',
+              100: '#d8ede5',
+              200: '#b3dbcc',
+              300: '#82c1ac',
+              500: '#4a947d',
+              600: '#3a7a67',
+              700: '#2f6253',
+            },
+            rose: {
+              50: '#fdf3f4',
+              100: '#fae5e7',
+              200: '#f4cbd0',
+              300: '#eaa4ae',
+              400: '#dc7c8a',
+              500: '#c96574',
+              600: '#b04f5e',
+              700: '#933e4c',
+            },
+            amber: {
+              50: '#fcf8ee',
+              100: '#f6edd5',
+              200: '#ebd8a7',
+              400: '#d6a44e',
+              600: '#a97727',
+              700: '#895e1d',
+              800: '#6f4c1a',
+            },
+            slate: {
+              50: '#f7f5ef',
+              100: '#efece4',
+              200: '#e2ddd2',
+              300: '#cec8ba',
+              400: '#989488',
+              500: '#6e6c62',
+              600: '#535249',
+              700: '#3f3f38',
+              800: '#2f302a',
+              900: '#22241f',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Inter', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f6f3eb;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(194, 218, 203, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(244, 203, 208, 0.24) 0%, transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(235, 216, 167, 0.22) 0%, transparent 45%);
+      background-attachment: fixed;
+      color: #2c2f29;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      letter-spacing: 0.01em;
+    }
+    .shadow-sm {
+      box-shadow: 0 3px 16px rgba(63, 110, 84, 0.06), 0 1px 3px rgba(47, 48, 42, 0.04) !important;
+    }
+    button, a, select, input, textarea {
+      touch-action: manipulation;
+    }
+    @media (max-width: 767px) {
+      input[type="text"], textarea, select {
+        font-size: 16px !important;
+      }
+    }
+    .safe-bottom {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+    .safe-top {
+      padding-top: env(safe-area-inset-top);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .toast-enter {
+      animation: toastSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes toastSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-[#fcfaf5]/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 safe-top">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-700 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="flower-2" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate leading-tight tracking-wide">商语通 <span class="text-xs font-medium text-indigo-600/90 hidden sm:inline">おもてなし</span></h1>
+          <p class="text-[11px] text-slate-500 hidden sm:block truncate">日系敬语客服 · 预约与取消 · 评论智能回复 · 优惠宣发多语同步</p>
+        </div>
+      </div>
+
+      <span id="mobile-category-pill" class="md:hidden px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-semibold whitespace-nowrap shrink-0">餐饮美食</span>
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl shrink-0">
+        <button id="tab-generator" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-white text-indigo-700 shadow-sm flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>模板生成</span>
+        </button>
+        <button id="tab-review" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-600 hover:text-slate-900 flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="star" class="w-4 h-4"></i>
+          <span>评论回复</span>
+        </button>
+        <button id="tab-promo" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-600 hover:text-slate-900 flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="megaphone" class="w-4 h-4"></i>
+          <span>优惠宣发</span>
+        </button>
+        <button id="tab-profile" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-600 hover:text-slate-900 flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="store" class="w-4 h-4"></i>
+          <span>商家资料</span>
+        </button>
+        <button id="tab-saved" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-600 hover:text-slate-900 flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="bookmark" class="w-4 h-4"></i>
+          <span>我的收藏</span>
+          <span id="saved-count-badge" class="ml-0.5 px-1.5 py-0.5 text-[11px] rounded-full bg-slate-200 text-slate-700 font-semibold">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-6 pb-24 md:pb-8">
+    <!-- View 1: Generator -->
+    <div id="view-generator" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Left Column: Controls & Master Template -->
+      <section class="lg:col-span-5 space-y-4">
+        <!-- Quick Scenario & Generator Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold text-slate-900 flex items-center gap-2">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-indigo-600"></i>
+              话术参数配置
+            </h2>
+            <button id="btn-random-preset" type="button" class="text-xs text-indigo-600 hover:text-indigo-700 font-medium flex items-center gap-1">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+              换个示例
+            </button>
+          </div>
+
+          <!-- Linked Merchant Profile Indicator (synced from 商家资料) -->
+          <div class="flex items-center justify-between gap-2 rounded-xl bg-indigo-50/70 border border-indigo-200/80 px-3 py-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <i data-lucide="store" class="w-3.5 h-3.5 text-indigo-600 shrink-0"></i>
+              <span id="linked-profile-summary" class="text-xs font-medium text-indigo-900 truncate">餐饮美食 · 樱花和食屋（桜和食）</span>
+            </div>
+            <button id="btn-goto-profile" type="button" class="text-[11px] font-semibold text-indigo-700 hover:text-indigo-900 underline underline-offset-2 whitespace-nowrap shrink-0">去修改</button>
+          </div>
+
+          <!-- Scenario & Tone Dropdowns -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="select-scenario" class="block text-xs font-medium text-slate-600 mb-1.5">客服场景</label>
+              <select id="select-scenario" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"></select>
+            </div>
+            <div>
+              <label for="select-tone" class="block text-xs font-medium text-slate-600 mb-1.5">语气风格</label>
+              <select id="select-tone" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+                <option value="friendly">亲切友好（推荐）</option>
+                <option value="formal">专业正式</option>
+                <option value="warm">热情活泼</option>
+                <option value="apologetic">诚恳致歉</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Dynamic Variables -->
+          <div class="pt-1 border-t border-slate-100">
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs font-medium text-slate-600">动态变量（生成时自动嵌入）</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                <input id="toggle-preview-vars" type="checkbox" checked class="w-3.5 h-3.5 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300" />
+                <span class="text-xs text-slate-600">实时替换变量值</span>
+              </label>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <div>
+                <input id="var-customer" type="text" value="田中" placeholder="客户称呼" class="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <span class="text-[10px] text-slate-400 pl-1">客户称呼 {客户名}</span>
+              </div>
+              <div>
+                <input id="var-order" type="text" value="#20261231088" placeholder="预约号码" class="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <span id="var-order-label" class="text-[10px] text-slate-400 pl-1">预约号码 {预约号码}</span>
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <input id="var-days" type="text" value="2-3" placeholder="预计天数" class="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <span class="text-[10px] text-slate-400 pl-1">时效天数 {天数}</span>
+              </div>
+            </div>
+            <div class="mt-2">
+              <input id="var-offer" type="text" value="无门槛 10 元优惠券" placeholder="补偿/赠品方案（如：全额退款、10元优惠券）" class="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <span class="text-[10px] text-slate-400 pl-1">关怀/补偿方案 {补偿}</span>
+            </div>
+          </div>
+
+          <!-- Extra Options -->
+          <div class="flex flex-wrap gap-3 text-xs text-slate-600 pt-1">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="opt-closing" type="checkbox" checked class="w-3.5 h-3.5 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300" />
+              <span>附带礼貌结语</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="opt-followup" type="checkbox" class="w-3.5 h-3.5 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300" />
+              <span>引导评价/复购</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="opt-store-footer" type="checkbox" class="w-3.5 h-3.5 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300" />
+              <span>附带门店信息落款</span>
+            </label>
+          </div>
+
+          <button id="btn-generate" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2">
+            <i data-lucide="wand-2" class="w-4 h-4"></i>
+            生成中文模板并同步翻译
+          </button>
+          <button id="btn-shortcut-review" type="button" class="w-full py-2 rounded-xl bg-indigo-50/70 hover:bg-indigo-100/80 text-indigo-700 border border-indigo-200/80 text-xs font-medium transition flex items-center justify-center gap-1.5">
+            <i data-lucide="message-square-text" class="w-3.5 h-3.5"></i>
+            直接粘贴平台评论自动生成回复 →
+          </button>
+        </div>
+
+        <!-- Master Chinese Template Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-base leading-none">🇨🇳</span>
+              <h2 class="text-sm font-semibold text-slate-900">主模板（简体中文）</h2>
+            </div>
+            <span id="master-char-count" class="text-xs text-slate-400">0 字</span>
+          </div>
+
+          <textarea id="master-text" rows="6" placeholder="在此直接输入或修改中文回复话术，点击下方按钮可同步翻译至所有选中语言..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white resize-y"></textarea>
+
+          <!-- Quick insert variables -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] text-slate-400 mr-1">插入变量:</span>
+            <button type="button" data-insert="{客户名}" class="px-2 py-0.5 text-[11px] rounded-md bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 transition">{客户名}</button>
+            <button type="button" data-insert="{店铺名}" class="px-2 py-0.5 text-[11px] rounded-md bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 transition">{店铺名}</button>
+            <button type="button" data-insert="{预约号码}" class="px-2 py-0.5 text-[11px] rounded-md bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 transition">{预约号码}</button>
+            <button type="button" data-insert="{订单号}" class="px-2 py-0.5 text-[11px] rounded-md bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 transition">{订单号}</button>
+            <button type="button" data-insert="{天数}" class="px-2 py-0.5 text-[11px] rounded-md bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 transition">{天数}</button>
+            <button type="button" data-insert="{补偿}" class="px-2 py-0.5 text-[11px] rounded-md bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 transition">{补偿}</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button id="btn-translate-custom" type="button" class="flex-1 min-w-[140px] py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium transition flex items-center justify-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              在线翻译自定义内容
+            </button>
+            <button id="btn-copy-master" type="button" class="py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium transition flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              复制中文
+            </button>
+            <button id="btn-save-template" type="button" class="py-2 px-3 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs sm:text-sm font-medium transition flex items-center gap-1.5">
+              <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
+              收藏
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Multi-language Output -->
+      <section class="lg:col-span-7 space-y-4">
+        <!-- Target Language Selector & Bulk Actions -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold text-slate-900">目标翻译语言</h2>
+              <p class="text-xs text-slate-500 mt-0.5">内置模板使用地道商务敬语译文；自定义内容支持在线实时翻译与手动微调</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-copy-all" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium transition flex items-center gap-1.5 shadow-sm">
+                <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i>
+                复制全部语种
+              </button>
+              <button id="btn-export-txt" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium transition flex items-center gap-1.5">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                导出 TXT
+              </button>
+              <button id="btn-export-preset-csv" type="button" class="px-3 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-medium transition flex items-center gap-1.5">
+                <i data-lucide="table" class="w-3.5 h-3.5"></i>
+                导出表格
+              </button>
+            </div>
+          </div>
+
+          <div id="lang-selector" class="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar gap-2 pb-1"></div>
+        </div>
+
+        <!-- Translation Status Banner -->
+        <div id="translation-status" class="hidden rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2.5 text-xs text-indigo-800 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="loader-2" class="w-4 h-4 animate-spin text-indigo-600"></i>
+            <span id="translation-status-text">正在在线翻译中...</span>
+          </div>
+        </div>
+
+        <!-- Cards Grid -->
+        <div id="translation-cards" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </section>
+    </div>
+
+    <!-- View 2: Review Smart Reply -->
+    <div id="view-review" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <section class="lg:col-span-5 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold text-slate-900 flex items-center gap-2">
+              <i data-lucide="message-square-text" class="w-4 h-4 text-indigo-600"></i>
+              粘贴客户评论与星级
+            </h2>
+            <span class="px-2 py-0.5 text-[10px] rounded-full bg-rose-50 text-rose-700 border border-rose-200 font-medium">🇯🇵 日本客户敬语优先</span>
+          </div>
+
+          <!-- Star Rating -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs font-medium text-slate-600">评价星级</label>
+              <span id="review-star-label" class="text-xs font-semibold text-amber-600">5 星 · 非常满意</span>
+            </div>
+            <div id="review-stars" class="flex items-center gap-1.5">
+              <button type="button" data-star="1" class="p-1.5 rounded-lg hover:bg-amber-50 transition" title="1星">
+                <i data-lucide="star" class="w-6 h-6 fill-amber-400 text-amber-400"></i>
+              </button>
+              <button type="button" data-star="2" class="p-1.5 rounded-lg hover:bg-amber-50 transition" title="2星">
+                <i data-lucide="star" class="w-6 h-6 fill-amber-400 text-amber-400"></i>
+              </button>
+              <button type="button" data-star="3" class="p-1.5 rounded-lg hover:bg-amber-50 transition" title="3星">
+                <i data-lucide="star" class="w-6 h-6 fill-amber-400 text-amber-400"></i>
+              </button>
+              <button type="button" data-star="4" class="p-1.5 rounded-lg hover:bg-amber-50 transition" title="4星">
+                <i data-lucide="star" class="w-6 h-6 fill-amber-400 text-amber-400"></i>
+              </button>
+              <button type="button" data-star="5" class="p-1.5 rounded-lg hover:bg-amber-50 transition" title="5星">
+                <i data-lucide="star" class="w-6 h-6 fill-amber-400 text-amber-400"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Review Input -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="review-input" class="text-xs font-medium text-slate-600">客户评论内容（支持日/中/英/韩文粘贴）</label>
+              <button id="btn-clear-review" type="button" class="text-[11px] text-slate-400 hover:text-slate-600">清空</button>
+            </div>
+            <textarea id="review-input" rows="5" placeholder="直接从 Google Maps / 食べログ / 楽天 / Booking / 携程 等平台复制整段评论粘贴到此处，自动识别星级、昵称、去除杂讯并立即生成回复..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white resize-y">スタッフの方の対応がとても親切で、部屋も清潔で快適に過ごせました。駅からも近くアクセス最高です。また利用したいです！</textarea>
+          </div>
+
+          <!-- Quick Sample Pills -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] text-slate-400">示例评论:</span>
+            <button type="button" data-sample="pos" class="px-2 py-0.5 text-[11px] rounded-md bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition">5★ 好评示例</button>
+            <button type="button" data-sample="neu" class="px-2 py-0.5 text-[11px] rounded-md bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 transition">3★ 中评示例</button>
+            <button type="button" data-sample="neg" class="px-2 py-0.5 text-[11px] rounded-md bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition">1★ 差评示例</button>
+            <button type="button" data-sample="cancel" class="px-2 py-0.5 text-[11px] rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition">预约取消抱怨</button>
+            <button type="button" data-sample="raw_google" class="px-2 py-0.5 text-[11px] rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition">平台原文自动识别示例</button>
+          </div>
+
+          <!-- Auto-parse feedback banner -->
+          <div id="review-parse-info" class="hidden rounded-xl bg-indigo-50/80 border border-indigo-200 px-3 py-2 text-[11px] text-indigo-900 flex flex-wrap items-center gap-x-3 gap-y-1"></div>
+
+          <!-- Reply Settings -->
+          <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
+            <div>
+              <label for="review-store" class="block text-[11px] font-medium text-slate-600 mb-1">店铺/设施名称</label>
+              <input id="review-store" type="text" value="星选优品店" class="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="review-customer" class="block text-[11px] font-medium text-slate-600 mb-1">客户昵称（可留空）</label>
+              <input id="review-customer" type="text" value="" placeholder="留空则用「お客様」" class="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+            <label for="review-tone" class="font-medium text-slate-600">回复语气:</label>
+            <select id="review-tone" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="polite">丁寧・标准敬语（推荐）</option>
+              <option value="warm">亲切・温暖感謝</option>
+              <option value="formal">郑重・正式致歉/致谢</option>
+            </select>
+          </div>
+
+          <button id="btn-analyze-review" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            智能分析评论并生成回复
+          </button>
+        </div>
+
+        <!-- Detected Points Summary -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+          <h3 class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+            <i data-lucide="scan-search" class="w-3.5 h-3.5 text-indigo-600"></i>
+            自动识别到的评论要点
+          </h3>
+          <div id="review-tags" class="flex flex-wrap gap-1.5"></div>
+          <p id="review-strategy" class="text-xs text-slate-500 leading-relaxed"></p>
+        </div>
+      </section>
+
+      <section class="lg:col-span-7 space-y-4">
+        <!-- Primary Japanese Reply Card -->
+        <div class="bg-white rounded-2xl border-2 border-indigo-200 shadow-sm p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xl leading-none">🇯🇵</span>
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">日语回复（可直接回复日本客户）</h2>
+                <p class="text-[11px] text-slate-500">已自动采用地道商务敬語（丁寧語・謙譲語）</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 text-[10px] rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold">主推荐</span>
+          </div>
+
+          <textarea id="review-out-ja" rows="7" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white resize-y"></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="review-ja-count" class="text-xs text-slate-400">0 字</span>
+            <div class="flex items-center gap-2">
+              <button id="btn-copy-review-ja" type="button" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                复制日语回复
+              </button>
+              <button id="btn-save-review" type="button" class="px-3 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-medium transition flex items-center gap-1.5">
+                <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
+                收藏
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chinese Reference Meaning + English Card -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-lg leading-none">🇨🇳</span>
+                <h3 class="text-sm font-semibold text-slate-900">中文对照释义</h3>
+              </div>
+              <span class="px-1.5 py-0.5 text-[10px] rounded-md bg-slate-100 text-slate-600 font-medium">商家核对</span>
+            </div>
+            <textarea id="review-out-zh" rows="6" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white resize-y"></textarea>
+            <div class="flex justify-end">
+              <button id="btn-copy-review-zh" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition flex items-center gap-1">
+                <i data-lucide="copy" class="w-3 h-3"></i>
+                复制中文
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-lg leading-none">🇺🇸</span>
+                <h3 class="text-sm font-semibold text-slate-900">English 同步译文</h3>
+              </div>
+              <span class="px-1.5 py-0.5 text-[10px] rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium">国际通用</span>
+            </div>
+            <textarea id="review-out-en" rows="6" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white resize-y"></textarea>
+            <div class="flex justify-end">
+              <button id="btn-copy-review-en" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition flex items-center gap-1">
+                <i data-lucide="copy" class="w-3 h-3"></i>
+                复制英语
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Korean & Traditional Chinese Quick Strip -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-lg leading-none">🇰🇷</span>
+                <h3 class="text-sm font-semibold text-slate-900">한국어 韩语译文</h3>
+              </div>
+              <button id="btn-copy-review-ko" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition flex items-center gap-1">
+                <i data-lucide="copy" class="w-3 h-3"></i>
+                复制
+              </button>
+            </div>
+            <textarea id="review-out-ko" rows="4" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white resize-y"></textarea>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-lg leading-none">🇭🇰</span>
+                <h3 class="text-sm font-semibold text-slate-900">繁體中文</h3>
+              </div>
+              <button id="btn-copy-review-tw" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition flex items-center gap-1">
+                <i data-lucide="copy" class="w-3 h-3"></i>
+                复制
+              </button>
+            </div>
+            <textarea id="review-out-tw" rows="4" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white resize-y"></textarea>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- View: Promo Copy Generator -->
+    <div id="view-promo" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <section class="lg:col-span-5 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold text-slate-900 flex items-center gap-2">
+              <i data-lucide="megaphone" class="w-4 h-4 text-rose-500"></i>
+              优惠活动宣发配置
+            </h2>
+            <span id="promo-category-badge" class="px-2 py-0.5 text-[10px] rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 font-medium">当前类别：酒店/民宿</span>
+          </div>
+
+          <!-- Promo Type -->
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-2">活动类型</label>
+            <div id="promo-type-pills" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          </div>
+
+          <!-- Channel & Tone -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="promo-channel" class="block text-xs font-medium text-slate-600 mb-1.5">宣发渠道</label>
+              <select id="promo-channel" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+                <option value="instagram">Instagram / 小红书（带标签）</option>
+                <option value="line">LINE 官方账号 / 微信</option>
+                <option value="google">Google 商家动态 / 食べログ</option>
+                <option value="email">邮件 / DM 私信推送</option>
+              </select>
+            </div>
+            <div>
+              <label for="promo-category" class="block text-xs font-medium text-slate-600 mb-1.5">商家类别（同步资料）</label>
+              <select id="promo-category" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+                <option value="dining">餐饮美食（飲食店）</option>
+                <option value="hotel">酒店民宿（ホテル・民泊）</option>
+                <option value="beauty">美妆个护（サロン・美容）</option>
+                <option value="ecommerce">零售电商（小売・EC）</option>
+                <option value="electronics">数码3C/维修（家電・スマホ）</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Promo Details -->
+          <div class="space-y-2.5 pt-1 border-t border-slate-100">
+            <div>
+              <label for="promo-title" class="block text-[11px] font-medium text-slate-600 mb-1">活动主题</label>
+              <input id="promo-title" type="text" value="新春限时特惠" placeholder="例如：开业大酬宾、冬季限定菜单、周年庆" class="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="promo-offer" class="block text-[11px] font-medium text-slate-600 mb-1">优惠亮点 / 折扣力度</label>
+              <input id="promo-offer" type="text" value="全场 8 折（20% OFF）" placeholder="例如：满 5,000 日元减 800 日元、赠送甜品一份" class="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="promo-period" class="block text-[11px] font-medium text-slate-600 mb-1">活动时间</label>
+                <input id="promo-period" type="text" value="1月1日〜1月15日" placeholder="日期范围" class="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div>
+                <label for="promo-code" class="block text-[11px] font-medium text-slate-600 mb-1">优惠码 / 核销方式</label>
+                <input id="promo-code" type="text" value="NEW2027" placeholder="留空则写出示本消息" class="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+          </div>
+
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-xs text-slate-600">
+            <input id="promo-include-info" type="checkbox" checked class="w-3.5 h-3.5 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300" />
+            <span>自动附加「商家资料」中的地址、营业时间与预约链接</span>
+          </label>
+
+          <button id="btn-generate-promo" type="button" class="w-full py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            生成多语言宣发文案
+          </button>
+        </div>
+      </section>
+
+      <section class="lg:col-span-7 space-y-4">
+        <div class="bg-white rounded-2xl border-2 border-rose-200 shadow-sm p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xl leading-none">🇯🇵</span>
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">日语宣发文案（面向日本客户）</h2>
+                <p class="text-[11px] text-slate-500">已结合商家类别与渠道自动调整排版及用词</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-copy-promo-all" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium transition flex items-center gap-1">
+                <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i>
+                复制全部
+              </button>
+              <button id="btn-save-promo" type="button" class="px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-medium transition flex items-center gap-1">
+                <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
+                收藏
+              </button>
+            </div>
+          </div>
+          <textarea id="promo-out-ja" rows="8" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-rose-500 focus:bg-white resize-y"></textarea>
+          <div class="flex items-center justify-between">
+            <span id="promo-ja-count" class="text-xs text-slate-400">0 字</span>
+            <button id="btn-copy-promo-ja" type="button" class="px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold transition flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              复制日语宣发
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-semibold text-slate-900">🇨🇳 简体中文版</span>
+              <button id="btn-copy-promo-zh" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium">复制</button>
+            </div>
+            <textarea id="promo-out-zh" rows="7" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white resize-y"></textarea>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-semibold text-slate-900">🇺🇸 English 版</span>
+              <button id="btn-copy-promo-en" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium">复制</button>
+            </div>
+            <textarea id="promo-out-en" rows="7" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white resize-y"></textarea>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-semibold text-slate-900">🇰🇷 한국어 版</span>
+              <button id="btn-copy-promo-ko" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium">复制</button>
+            </div>
+            <textarea id="promo-out-ko" rows="6" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white resize-y"></textarea>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-semibold text-slate-900">🇭🇰 繁體中文 版</span>
+              <button id="btn-copy-promo-tw" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium">复制</button>
+            </div>
+            <textarea id="promo-out-tw" rows="6" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white resize-y"></textarea>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- View: Merchant Profile -->
+    <div id="view-profile" class="hidden max-w-4xl mx-auto space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <i data-lucide="store" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-slate-900">商家类别与基本信息</h2>
+              <p class="text-xs text-slate-500">保存后自动同步至「模板生成」「评论回复」「优惠宣发」三大模块，并按类别切换专属敬语</p>
+            </div>
+          </div>
+          <button id="btn-profile-preset-dining" type="button" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-medium transition">
+            填入餐饮店示例
+          </button>
+        </div>
+
+        <!-- Category Cards -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-2.5">选择商家类别（决定自动生成的话术场景用语）</label>
+          <div id="profile-category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- Basic Fields -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+          <div>
+            <label for="prof-store" class="block text-xs font-medium text-slate-600 mb-1.5">店铺 / 品牌名称</label>
+            <input id="prof-store" type="text" placeholder="例如：樱花和食屋 / 桜和食" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="prof-hours" class="block text-xs font-medium text-slate-600 mb-1.5">营业时间</label>
+            <input id="prof-hours" type="text" placeholder="例如：11:30–22:00（火曜定休）" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="prof-address" class="block text-xs font-medium text-slate-600 mb-1.5">门店地址 / 最近车站</label>
+            <input id="prof-address" type="text" placeholder="例如：大阪市西区○○ 1-2-3（本町駅徒歩3分）" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="prof-phone" class="block text-xs font-medium text-slate-600 mb-1.5">联系电话</label>
+            <input id="prof-phone" type="text" placeholder="例如：06-1234-5678" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="prof-url" class="block text-xs font-medium text-slate-600 mb-1.5">预约链接 / 官网</label>
+            <input id="prof-url" type="text" placeholder="例如：https://example.jp/reserve" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="prof-signature" class="block text-xs font-medium text-slate-600 mb-1.5">特色亮点 / 落款签名</label>
+            <input id="prof-signature" type="text" placeholder="例如：季節の手作り料理・日本語/中国語対応" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-export-sync-pack" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium transition flex items-center gap-1.5">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              导出同步包 (.json)
+            </button>
+            <label for="input-import-sync-pack" class="px-3.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-medium transition flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              导入同步包
+            </label>
+            <input id="input-import-sync-pack" type="file" accept=".json,application/json" class="hidden" />
+          </div>
+          <button id="btn-save-profile" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition flex items-center gap-2">
+            <i data-lucide="save" class="w-4 h-4"></i>
+            保存商家资料并全站同步
+          </button>
+        </div>
+      </div>
+
+      <!-- Google Sheets Cloud Auto-Sync Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+              <i data-lucide="cloud" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">Google Sheets 云端自动同步</h3>
+              <p class="text-xs text-slate-500">填入 Apps Script 部署网址后，手机 / iPad / 电脑 / Notion 自动同步商家资料与收藏</p>
+            </div>
+          </div>
+          <span id="cloud-sync-badge" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600">未配置</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label for="cloud-sync-url" class="block text-xs font-medium text-slate-600 mb-1.5">Apps Script Web App URL</label>
+            <input id="cloud-sync-url" type="text" placeholder="https://script.google.com/macros/s/xxxxx/exec" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="cloud-sync-token" class="block text-xs font-medium text-slate-600 mb-1.5">同步口令（与脚本一致）</label>
+            <input id="cloud-sync-token" type="text" placeholder="例如：myshop2027" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs text-slate-700 font-medium">
+            <input id="cloud-auto-sync" type="checkbox" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300" />
+            <span>开启自动同步（打开页面自动拉取，保存/收藏时自动推送）</span>
+          </label>
+          <span id="cloud-last-sync" class="text-[11px] text-slate-400"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button id="btn-cloud-save" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+            保存连接设置
+          </button>
+          <button id="btn-cloud-pull" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium transition flex items-center gap-1.5">
+            <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i>
+            立即拉取
+          </button>
+          <button id="btn-cloud-push" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium transition flex items-center gap-1.5">
+            <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
+            立即推送
+          </button>
+          <button id="btn-open-gas-modal" type="button" class="px-3.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-medium transition flex items-center gap-1.5 ml-auto">
+            <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+            查看 Apps Script 代码
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Preview of Category-specific footer -->
+      <div class="bg-slate-900 text-slate-100 rounded-2xl p-5 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-indigo-300 flex items-center gap-1.5">
+            <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+            落款自动附加预览（日语版）
+          </span>
+        </div>
+        <pre id="profile-footer-preview" class="text-xs text-slate-200 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+      </div>
+    </div>
+
+    <!-- View 3: Saved Templates -->
+    <div id="view-saved" class="hidden space-y-4">
+      <!-- Data Export Center (CSV / Excel compatible) -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i>
+              后台数据表格导出中心
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">导出为 UTF-8 CSV 数据表格，可用 Excel、Numbers 或 Google Sheets 直接打开（中日韩文不乱码）</p>
+          </div>
+          <button id="btn-export-all-csv" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            一键导出全量总表 (.csv)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <button id="btn-export-profile-csv" type="button" class="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 text-left transition flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-slate-800 truncate">商家资料表</div>
+              <div class="text-[11px] text-slate-500">类别·时间·地址·电话</div>
+            </div>
+            <i data-lucide="download-cloud" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+          </button>
+
+          <button id="btn-export-bank-csv" type="button" class="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 text-left transition flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-slate-800 truncate">预设模板全库表</div>
+              <div id="export-bank-count" class="text-[11px] text-slate-500">36 条 · 8 国语言</div>
+            </div>
+            <i data-lucide="download-cloud" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+          </button>
+
+          <button id="btn-export-saved-csv" type="button" class="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 text-left transition flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-slate-800 truncate">我的收藏记录表</div>
+              <div id="export-saved-count" class="text-[11px] text-slate-500">0 条记录</div>
+            </div>
+            <i data-lucide="download-cloud" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+          </button>
+
+          <button id="btn-export-promo-review-csv" type="button" class="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 text-left transition flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-slate-800 truncate">当前宣发/评论表</div>
+              <div class="text-[11px] text-slate-500">多语种即时快照</div>
+            </div>
+            <i data-lucide="download-cloud" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">我的收藏模板库</h2>
+          <p class="text-xs text-slate-500 mt-0.5">保存在本地浏览器中，随时载入编辑或一键复制多语种版本</p>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <div class="relative flex-1 sm:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="search-saved" type="text" placeholder="搜索场景或关键词..." class="w-full rounded-xl border border-slate-200 pl-9 pr-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <button id="btn-export-json" type="button" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium transition whitespace-nowrap flex items-center gap-1.5">
+            <i data-lucide="file-json" class="w-3.5 h-3.5"></i>
+            备份 JSON
+          </button>
+        </div>
+      </div>
+
+      <div id="saved-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+  </main>
+
+
+
+  <!-- Apps Script Code Modal -->
+  <div id="gas-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">Google Apps Script 同步脚本代码</h3>
+          <p class="text-[11px] text-slate-500">复制到 Google Sheets → 扩展程序 → Apps Script 中替换原代码并部署为 Web 应用</p>
+        </div>
+        <button id="btn-close-gas-modal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-4 overflow-y-auto flex-1 bg-slate-900 text-slate-100">
+        <pre id="gas-code-block" class="text-xs font-mono leading-relaxed whitespace-pre-wrap select-all"></pre>
+      </div>
+      <div class="px-5 py-3 border-t border-slate-100 flex items-center justify-between gap-2 bg-slate-50">
+        <span class="text-[11px] text-slate-500">记得把第 1 行的 <code>SYNC_TOKEN</code> 改成你自己的口令</span>
+        <button id="btn-copy-gas-code" type="button" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          复制全部代码
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#fcfaf5]/95 backdrop-blur-md border-t border-slate-200/90 safe-bottom shadow-[0_-6px_20px_rgba(63,110,84,0.08)]">
+    <div class="grid grid-cols-5 h-14 max-w-lg mx-auto">
+      <button type="button" data-mobile-tab="generator" class="flex flex-col items-center justify-center gap-0.5 text-indigo-600 font-semibold transition">
+        <i data-lucide="sparkles" class="w-5 h-5"></i>
+        <span class="text-[10px] leading-none">模板</span>
+      </button>
+      <button type="button" data-mobile-tab="review" class="flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium transition">
+        <i data-lucide="star" class="w-5 h-5"></i>
+        <span class="text-[10px] leading-none">评论</span>
+      </button>
+      <button type="button" data-mobile-tab="promo" class="flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium transition">
+        <i data-lucide="megaphone" class="w-5 h-5"></i>
+        <span class="text-[10px] leading-none">宣发</span>
+      </button>
+      <button type="button" data-mobile-tab="profile" class="flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium transition">
+        <i data-lucide="store" class="w-5 h-5"></i>
+        <span class="text-[10px] leading-none">商家</span>
+      </button>
+      <button type="button" data-mobile-tab="saved" class="relative flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium transition">
+        <i data-lucide="bookmark" class="w-5 h-5"></i>
+        <span class="text-[10px] leading-none">收藏</span>
+        <span id="mobile-saved-badge" class="hidden absolute top-1 right-1/4 min-w-[16px] h-4 px-1 rounded-full bg-indigo-600 text-white text-[9px] font-bold flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-20 md:bottom-5 left-4 right-4 md:left-auto md:right-5 z-50 flex flex-col items-center md:items-end gap-2 pointer-events-none"></div>
+
+  <script>
+    const SCENARIOS = [
+      { id: 'booking_confirm', label: '预约确认', icon: 'calendar-check' },
+      { id: 'booking_change', label: '预约变更', icon: 'calendar-clock' },
+      { id: 'booking_cancel', label: '取消预约', icon: 'calendar-x' },
+      { id: 'positive', label: '好评感谢', icon: 'heart' },
+      { id: 'apology', label: '差评安抚', icon: 'shield-alert' },
+      { id: 'welcome', label: '欢迎与咨询', icon: 'message-circle' },
+      { id: 'shipping', label: '发货与物流', icon: 'truck' },
+      { id: 'refund', label: '退款与售后', icon: 'rotate-ccw' },
+      { id: 'delay', label: '缺货与延迟', icon: 'clock' },
+    ];
+
+    const LANGUAGES = [
+      { code: 'ja', name: '日语', native: '日本語', flag: '🇯🇵', apiCode: 'ja' },
+      { code: 'en', name: '英语', native: 'English', flag: '🇺🇸', apiCode: 'en' },
+      { code: 'ko', name: '韩语', native: '한국어', flag: '🇰🇷', apiCode: 'ko' },
+      { code: 'zh-TW', name: '繁体中文', native: '繁體中文', flag: '🇭🇰', apiCode: 'zh-TW' },
+      { code: 'es', name: '西班牙语', native: 'Español', flag: '🇪🇸', apiCode: 'es' },
+      { code: 'fr', name: '法语', native: 'Français', flag: '🇫🇷', apiCode: 'fr' },
+      { code: 'de', name: '德语', native: 'Deutsch', flag: '🇩🇪', apiCode: 'de' },
+    ];
+
+    const INDUSTRY_LABELS = {
+      ecommerce: { zh: '购物', en: 'shopping', ja: 'お買い物', ko: '쇼핑', es: 'compra', fr: 'achats', de: 'Einkauf', 'zh-TW': '購物' },
+      hotel: { zh: '入住', en: 'stay', ja: 'ご宿泊', ko: '숙박', es: 'estancia', fr: 'séjour', de: 'Aufenthalt', 'zh-TW': '入住' },
+      dining: { zh: '用餐', en: 'dining', ja: 'ご利用', ko: '이용', es: 'comida', fr: 'repas', de: 'Besuch', 'zh-TW': '用餐' },
+      beauty: { zh: '护理体验', en: 'beauty experience', ja: 'ご利用', ko: '뷰티 서비스 이용', es: 'experiencia', fr: 'expérience beauté', de: 'Pflegeerlebnis', 'zh-TW': '護理體驗' },
+      electronics: { zh: '选购', en: 'purchase', ja: 'お買い上げ', ko: '구매', es: 'compra', fr: 'achat', de: 'Kauf', 'zh-TW': '選購' },
+    };
+
+    // High-quality native parallel templates per scenario & tone
+    const TEMPLATE_BANK = {
+      booking_confirm: {
+        friendly: {
+          zh: '您好，{客户名}！感谢您预约{店铺名}。您的预约编号 {预约号码} 已确认成功！如有时间调整或特殊需求，请提前 {天数} 天随时联系我们，期待您的光临！',
+          ja: '{客户名}様、この度は{店铺名}をご予約いただき誠にありがとうございます。ご予約番号（{预约号码}）を確定いたしました。変更やご要望がございましたら、{天数}日前までにお気軽にご連絡くださいませ。当日お会いできるのを楽しみにしております。',
+          en: 'Hello {客户名}! Thank you for booking with {店铺名}. Your reservation ({预约号码}) is confirmed! Please let us know at least {天数} days in advance if you have any changes or special requests.',
+          ko: '{客户名}님, {店铺名}을 예약해 주셔서 감사합니다! 예약 번호({预约号码})가 확정되었습니다. 일정 변경이나 요청 사항이 있으시면 {天数}일 전까지 편하게 연락해 주세요.',
+          'zh-TW': '您好，{客户名}！感謝您預約{店铺名}。您的預約編號 {预约号码} 已確認成功！如有時間調整或特殊需求，請提前 {天数} 天隨時聯繫我們，期待您的光臨！',
+          es: '¡Hola {客户名}! Gracias por reservar en {店铺名}. Su reserva ({预约号码}) está confirmada. Avísenos con al menos {天数} días de antelación si necesita algún cambio.',
+          fr: 'Bonjour {客户名} ! Merci d’avoir réservé chez {店铺名}. Votre réservation ({预约号码}) est confirmée. Prévenez-nous au moins {天数} jours avant pour toute modification.',
+          de: 'Hallo {客户名}! Vielen Dank für Ihre Reservierung bei {店铺名}. Ihre Buchung ({预约号码}) ist bestätigt! Änderungen bitte mindestens {天数} Tage vorher mitteilen.',
+        },
+        formal: {
+          zh: '尊敬的{客户名}，感谢您选择{店铺名}。兹确认您的预约（编号：{预约号码}）已正式生效。如需变更或取消，请于 {天数} 个工作日前通知我们，恭候您的莅临。',
+          ja: '{客户名}様、平素より{店铺名}をご愛顧賜り厚く御礼申し上げます。ご予約番号 {预约号码} にて正式に承りました。変更・キャンセルにつきましては{天数}営業日前までにご連絡くださいますようお願い申し上げます。',
+          en: 'Dear {客户名}, thank you for choosing {店铺名}. This confirms your reservation ({预约号码}). Should you need to amend or cancel, please notify us at least {天数} business days prior.',
+          ko: '고객님({客户名}), {店铺名}을 선택해 주셔서 감사합니다. 예약({预约号码})이 정상 확정되었습니다. 변경 또는 취소는 영업일 기준 {天数}일 전까지 요청해 주시기 바랍니다.',
+          'zh-TW': '尊敬的{客户名}，感謝您選擇{店铺名}。茲確認您的預約（編號：{预约号码}）已正式生效。如需變更或取消，請於 {天数} 個工作日前通知我們，恭候您的蒞臨。',
+          es: 'Estimado/a {客户名}, gracias por elegir {店铺名}. Confirmamos formalmente su reserva ({预约号码}). Para cambios o cancelaciones, avise con {天数} días laborables de antelación.',
+          fr: 'Cher/Chère {客户名}, merci de choisir {店铺名}. Nous confirmons votre réservation ({预约号码}). Toute modification doit être signalée {天数} jours ouvrés avant.',
+          de: 'Sehr geehrte/r {客户名}, vielen Dank für Ihre Buchung bei {店铺名}. Ihre Reservierung ({预约号码}) ist bestätigt. Bitte informieren Sie uns bei Änderungen {天数} Werktage vorab.',
+        },
+        warm: {
+          zh: '嗨，{客户名}！太期待见到您啦～您在{店铺名}的预约（{预约号码}）已经帮您妥妥留好啦！有什么特别偏好随时告诉我们哦！',
+          ja: '{客户名}様、{店铺名}のご予約ありがとうございます！ご予約（{预约号码}）はバッチリ確保いたしました。お席やサービスのご希望があれば、いつでもお知らせくださいね！',
+          en: 'Hi {客户名}! We can’t wait to welcome you to {店铺名}! Your booking ({预约号码}) is all set—just reach out if you have any special preferences!',
+          ko: '{客户名}님, 만나 뵙게 되어 정말 반가워요! {店铺名} 예약({预约号码})을 깔끔하게 잡아두었습니다. 특별히 원하시는 사항이 있으면 언제든 말씀해 주세요!',
+          'zh-TW': '嗨，{客户名}！太期待見到您啦～您在{店铺名}的預約（{预约号码}）已經幫您妥妥留好啦！有什麼特別偏好隨時告訴我們哦！',
+          es: '¡Hola {客户名}! ¡Qué ilusión recibirle en {店铺名}! Su reserva ({预约号码}) está lista; cuéntenos si tiene alguna preferencia especial.',
+          fr: 'Bonjour {客户名} ! Nous avons hâte de vous accueillir chez {店铺名} ! Votre réservation ({预约号码}) est prête.',
+          de: 'Hallo {客户名}! Wir freuen uns riesig auf Sie bei {店铺名}! Ihre Reservierung ({预约号码}) ist sicher hinterlegt.',
+        },
+        apologetic: {
+          zh: '您好，{客户名}！非常抱歉让您久等了。您的预约（{预约号码}）现已确认成功，{店铺名}已为您备注特别关注，并将送上{补偿}表达心意。',
+          ja: '{客户名}様、ご予約確定のご案内をお待たせして誠に申し訳ございません。ご予約（{预约号码}）を確実に承りました。お詫びとして当日{补偿}をご用意いたします。',
+          en: 'Hello {客户名}, apologies for the delay in confirming. Your reservation ({预约号码}) at {店铺名} is now secured, and we have prepared {补偿} as a gesture of appreciation.',
+          ko: '{客户名}님, 예약 확정 안내가 늦어져 죄송합니다. {店铺名} 예약({预约号码})이 정상 확보되었으며, 감사의 의미로 {补偿}을 준비해 드리겠습니다.',
+          'zh-TW': '您好，{客户名}！非常抱歉讓您久等了。您的預約（{预约号码}）現已確認成功，{店铺名}已為您備註特別關注，並將送上{补偿}表達心意。',
+          es: 'Hola {客户名}, disculpe la demora en confirmar. Su reserva ({预约号码}) en {店铺名} ya está asegurada y le ofreceremos {补偿}.',
+          fr: 'Bonjour {客户名}, excusez le délai de confirmation. Votre réservation ({预约号码}) chez {店铺名} est confirmée avec {补偿}.',
+          de: 'Hallo {客户名}, bitte entschuldigen Sie die verzögerte Bestätigung. Ihre Buchung ({预约号码}) bei {店铺名} ist sicher – wir halten {补偿} bereit.',
+        },
+      },
+      booking_change: {
+        friendly: {
+          zh: '您好，{客户名}！已收到您对预约 {预约号码} 的变更申请，{店铺名}已为您顺利调整妥当。如有其他变动，随时联系我们哦！',
+          ja: '{客户名}様、ご予約（{预约号码}）の変更を承りました。{店铺名}にて新しい内容で手配を完了しております。その他ご要望がございましたらお気軽にご連絡ください。',
+          en: 'Hello {客户名}! We have updated your reservation ({预约号码}) at {店铺名} as requested. Please let us know if you need any further adjustments!',
+          ko: '{客户名}님, 요청하신 예약({预约号码}) 변경 처리를 완료했습니다. {店铺名}에서 새 일정으로 잘 준비해 두겠습니다. 추가 변경 사항은 언제든 연락해 주세요.',
+          'zh-TW': '您好，{客户名}！已收到您對預約 {预约号码} 的變更申請，{店铺名}已為您順利調整妥當。如有其他變動，隨時聯繫我們哦！',
+          es: '¡Hola {客户名}! Hemos actualizado su reserva ({预约号码}) en {店铺名} según lo solicitado. Avísenos si necesita algo más.',
+          fr: 'Bonjour {客户名} ! Nous avons bien modifié votre réservation ({预约号码}) chez {店铺名}. N’hésitez pas à nous contacter pour tout autre ajustement.',
+          de: 'Hallo {客户名}! Wir haben Ihre Reservierung ({预约号码}) bei {店铺名} wie gewünscht angepasst. Melden Sie sich gerne bei weiteren Fragen.',
+        },
+        formal: {
+          zh: '尊敬的{客户名}，您提交的预约（{预约号码}）变更事项，{店铺名}已核实并更新完毕。敬请确认最新日程，期待为您服务。',
+          ja: '{客户名}様、ご予約番号 {预约号码} の変更につきまして、{店铺名}にて更新を完了いたしました。最新の内容をご確認くださいますようお願い申し上げます。',
+          en: 'Dear {客户名}, {店铺名} has completed the requested modification to reservation ({预约号码}). Please review the updated details; we look forward to serving you.',
+          ko: '고객님({客户名}), {店铺名}에서 예약({预约号码}) 변경 사항을 모두 반영 완료했습니다. 변경된 일정을 확인해 주시기 바랍니다.',
+          'zh-TW': '尊敬的{客户名}，您提交的預約（{预约号码}）變更事項，{店铺名}已核實並更新完畢。敬請確認最新日程，期待為您服務。',
+          es: 'Estimado/a {客户名}, {店铺名} ha actualizado formalmente su reserva ({预约号码}). Por favor, verifique los nuevos datos.',
+          fr: 'Cher/Chère {客户名}, {店铺名} a enregistré la modification de votre réservation ({预约号码}). Merci de vérifier les nouvelles informations.',
+          de: 'Sehr geehrte/r {客户名}, {店铺名} hat die Änderung Ihrer Reservierung ({预约号码}) abgeschlossen. Bitte prüfen Sie die aktualisierten Daten.',
+        },
+        warm: {
+          zh: '没问题，{客户名}！您的预约（{预约号码}）已经帮您轻松改好啦～期待在新时间里在{店铺名}迎接您！',
+          ja: '{客户名}様、承知いたしました！ご予約（{预约号码}）の変更、バッチリ完了しております。新しいお日にちに{店铺名}でお待ちしておりますね！',
+          en: 'No problem at all, {客户名}! Your reservation ({预约号码}) is all updated—we look forward to seeing you at {店铺名} at the new time!',
+          ko: '물론이죠, {客户名}님! 예약({预约号码}) 변경을 깔끔하게 마쳤어요. 새로운 일정에 {店铺名}에서 반갑게 뵙겠습니다!',
+          'zh-TW': '沒問題，{客户名}！您的預約（{预约号码}）已經幫您輕鬆改好啦～期待在新時間裡在{店铺名}迎接您！',
+          es: '¡Sin problema, {客户名}! Su reserva ({预约号码}) ya está actualizada. ¡Le esperamos en {店铺名}!',
+          fr: 'Pas de souci {客户名} ! Votre réservation ({预约号码}) est modifiée. À très vite chez {店铺名} !',
+          de: 'Kein Problem, {客户名}! Ihre Buchung ({预约号码}) ist geändert – bis bald bei {店铺名}!',
+        },
+        apologetic: {
+          zh: '您好，{客户名}！因原时段不便给您带来麻烦，{店铺名}深表歉意。预约（{预约号码}）已按您的要求优先调整，并附赠{补偿}。',
+          ja: '{客户名}様、ご希望に添えずご不便をおかけし申し訳ございません。ご予約（{预约号码}）は優先的に調整いたしました。お詫びとして{补偿}をご用意いたします。',
+          en: 'Hello {客户名}, we apologize for the inconvenience. Reservation ({预约号码}) at {店铺名} has been adjusted with priority, and we are offering {补偿}.',
+          ko: '{客户名}님, 불편을 드려 죄송합니다. {店铺名}에서 예약({预约号码})을 우선 조정했으며, 사과의 의미로 {补偿}을 제공해 드립니다.',
+          'zh-TW': '您好，{客户名}！因原時段不便給您帶來麻煩，{店铺名}深表歉意。預約（{预约号码}）已按您的要求優先調整，並附贈{补偿}。',
+          es: 'Hola {客户名}, lamentamos las molestias. Su reserva ({预约号码}) en {店铺名} se ajustó con prioridad y le ofrecemos {补偿}.',
+          fr: 'Bonjour {客户名}, excusez le désagrément. Votre réservation ({预约号码}) chez {店铺名} a été ajustée en priorité avec {补偿}.',
+          de: 'Hallo {客户名}, entschuldigen Sie die Umstände. Buchung ({预约号码}) bei {店铺名} wurde vorrangig angepasst, inklusive {补偿}.',
+        },
+      },
+      booking_cancel: {
+        friendly: {
+          zh: '您好，{客户名}！已收到您取消预约（{预约号码}）的通知，我们已为您妥善办理取消手续。如涉及退款将在 {天数} 个工作日内原路退回，期待下次有机会在{店铺名}为您服务！',
+          ja: '{客户名}様、ご予約（{预约号码}）のキャンセルを承りました。ご返金がある場合は{天数}営業日以内に元の決済方法へ返金いたします。またの機会に{店铺名}へお越しいただけるのを心よりお待ちしております。',
+          en: 'Hello {客户名}! We have processed the cancellation of your reservation ({预约号码}). Any applicable refund will be issued within {天数} business days. We hope to welcome you to {店铺名} another time!',
+          ko: '{客户名}님, 예약({预约号码}) 취소 요청이 정상 처리되었습니다. 환불 대상 금액은 영업일 기준 {天数}일 이내에 환불됩니다. 다음 기회에 {店铺名}에서 꼭 다시 뵙기를 바랍니다!',
+          'zh-TW': '您好，{客户名}！已收到您取消預約（{预约号码}）的通知，我們已為您妥善辦理取消手續。如涉及退款將在 {天数} 個工作日內原路退回，期待下次有機會在{店铺名}為您服務！',
+          es: 'Hola {客户名}, hemos cancelado su reserva ({预约号码}). Si corresponde un reembolso, se procesará en {天数} días laborables. ¡Esperamos recibirle en {店铺名} en otra ocasión!',
+          fr: 'Bonjour {客户名}, l’annulation de votre réservation ({预约号码}) est effectuée. Tout remboursement éventuel sera traité sous {天数} jours ouvrés. À une prochaine fois chez {店铺名} !',
+          de: 'Hallo {客户名}, wir haben Ihre Reservierung ({预约号码}) storniert. Eine eventuelle Rückerstattung erfolgt innerhalb von {天数} Werktagen. Wir freuen uns, Sie ein anderes Mal bei {店铺名} zu begrüßen!',
+        },
+        formal: {
+          zh: '尊敬的{客户名}，兹确认您的预约（编号：{预约号码}）已于今日完成取消。涉及款项将在 {天数} 个工作日内退回，感谢您对{店铺名}的关注，期待未来再次为您服务。',
+          ja: '{客户名}様、ご予約番号 {预约号码} のキャンセル手続きを本日完了いたしました。ご返金対象の場合は{天数}営業日以内に処理いたします。またのご利用を{店铺名}スタッフ一同お待ち申し上げております。',
+          en: 'Dear {客户名}, this confirms that reservation ({预约号码}) has been canceled today. Applicable refunds will be processed within {天数} business days. Thank you for considering {店铺名}.',
+          ko: '고객님({客户名}), 예약번호 {预约号码} 취소 절차가 금일 완료되었습니다. 환불 금액은 영업일 기준 {天数}일 내로 처리됩니다. {店铺名}을 이용해 주셔서 감사합니다.',
+          'zh-TW': '尊敬的{客户名}，茲確認您的預約（編號：{预约号码}）已於今日完成取消。涉及款項將在 {天数} 個工作日內退回，感謝您對{店铺名}的關注，期待未來再次為您服務。',
+          es: 'Estimado/a {客户名}, confirmamos la cancelación de su reserva ({预约号码}). El reembolso aplicable se efectuará en {天数} días laborables. Gracias por considerar {店铺名}.',
+          fr: 'Cher/Chère {客户名}, nous confirmons l’annulation de votre réservation ({预约号码}). Tout remboursement sera effectué sous {天数} jours ouvrés. Merci pour votre intérêt envers {店铺名}.',
+          de: 'Sehr geehrte/r {客户名}, wir bestätigen die Stornierung Ihrer Reservierung ({预约号码}). Eine Erstattung erfolgt binnen {天数} Werktagen. Vielen Dank für Ihr Interesse an {店铺名}.',
+        },
+        warm: {
+          zh: '{客户名}您好！已经帮您顺利取消预约（{预约号码}）啦，请放心哦～退款预计 {天数} 天内到账。以后行程合适时，随时欢迎再回{店铺名}坐坐！',
+          ja: '{客户名}様、ご予約（{预约号码}）のキャンセルを完了いたしましたのでどうぞご安心ください。ご返金は{天数}日以内を予定しております。またご都合のよろしい時にぜひ{店铺名}へお越しくださいね！',
+          en: 'Hi {客户名}! Your reservation ({预约号码}) is safely canceled—no worries at all. Any refund should arrive within {天数} days. Whenever your schedule clears up, {店铺名} would love to welcome you!',
+          ko: '{客户名}님, 예약({预约号码}) 취소 처리가 깔끔하게 완료되었으니 안심하세요! 환불은 {天数}일 이내에 진행됩니다. 다음에 일정이 되실 때 언제든 {店铺名}에 들러주세요!',
+          'zh-TW': '{客户名}您好！已經幫您順利取消預約（{预约号码}）啦，請放心哦～退款預計 {天数} 天內到帳。以後行程合適時，隨時歡迎再回{店铺名}坐坐！',
+          es: '¡Hola {客户名}! Su reserva ({预约号码}) ya quedó cancelada sin problema. El reembolso tardará unos {天数} días. ¡Cuando pueda, le esperamos en {店铺名}!',
+          fr: 'Bonjour {客户名} ! Votre réservation ({预约号码}) est annulée sans souci. Remboursement estimé sous {天数} jours. Au plaisir de vous revoir chez {店铺名} !',
+          de: 'Hallo {客户名}! Ihre Buchung ({预约号码}) wurde problemlos storniert. Eine Erstattung dauert ca. {天数} Tage. Bis bald bei {店铺名}!',
+        },
+        apologetic: {
+          zh: '非常遗憾本次没能接待您，{客户名}！预约（{预约号码}）已为您取消，退款将在 {天数} 个工作日内处理。若是{店铺名}的原因导致取消，请收下{补偿}以表歉意。',
+          ja: '{客户名}様、この度はご来店いただけず誠に残念でございます。ご予約（{预约号码}）はキャンセルを完了し、{天数}営業日以内にご返金いたします。私どもの不手際による場合はお詫びとして{补偿}をご用意いたします。',
+          en: 'We are sorry we won’t be able to host you this time, {客户名}. Reservation ({预约号码}) is canceled and any refund will be processed within {天数} business days. If caused by {店铺名}, please accept {补偿}.',
+          ko: '{客户名}님, 이번에 모시지 못해 정말 아쉽습니다. 예약({预约号码})은 취소되었으며 {天数}일 이내 환불 처리됩니다. {店铺名} 측 사유일 경우 사과의 의미로 {补偿}을 제공해 드립니다.',
+          'zh-TW': '非常遺憾本次沒能接待您，{客户名}！預約（{预约号码}）已為您取消，退款將在 {天数} 個工作日內處理。若是{店铺名}的原因導致取消，請收下{补偿}以表歉意。',
+          es: 'Lamentamos no poder recibirle esta vez, {客户名}. La reserva ({预约号码}) está cancelada (reembolso en {天数} días). Si fue culpa de {店铺名}, le ofrecemos {补偿}.',
+          fr: 'Nous regrettons de ne pas pouvoir vous accueillir, {客户名}. La réservation ({预约号码}) est annulée (remboursement sous {天数} jours). En cas d’erreur de {店铺名}, nous offrons {补偿}.',
+          de: 'Es tut uns leid, Sie diesmal nicht begrüßen zu dürfen, {客户名}. Buchung ({预约号码}) ist storniert (Erstattung in {天数} Werktagen). Falls {店铺名} dies verursacht hat, erhalten Sie {补偿}.',
+        },
+      },
+      welcome: {
+        friendly: {
+          zh: '您好，{客户名}！欢迎光临{店铺名}，很高兴为您服务。请问有什么可以帮到您？无论是产品详情还是订单咨询，随时告诉我哦。',
+          en: 'Hello {客户名}! Welcome to {店铺名}. We are happy to help you! Feel free to let us know if you have any questions about our products or your order.',
+          ja: '{客户名}様、こんにちは！{店铺名}へようこそ。ご不明な点やご注文に関するご相談がございましたら、いつでもお気軽にお尋ねください。',
+          ko: '안녕하세요, {客户名}님! {店铺名}에 오신 것을 환영합니다. 상품 정보나 주문에 대해 궁금한 점이 있으시면 언제든지 편하게 말씀해 주세요.',
+          es: '¡Hola, {客户名}! Bienvenido a {店铺名}. Será un placer ayudarle. No dude en consultarnos cualquier duda sobre nuestros productos o su pedido.',
+          fr: 'Bonjour {客户名} ! Bienvenue chez {店铺名}. Nous sommes ravis de vous aider. N’hésitez pas à nous poser vos questions sur nos produits ou votre commande.',
+          de: 'Hallo {客户名}! Willkommen bei {店铺名}. Wir helfen Ihnen gerne weiter! Melden Sie sich jederzeit bei Fragen zu unseren Produkten oder Ihrer Bestellung.',
+          'zh-TW': '您好，{客户名}！歡迎光臨{店铺名}，很高興為您服務。請問有什麼可以幫到您？無論是產品詳情還是訂單諮詢，隨時告訴我哦。',
+        },
+        formal: {
+          zh: '尊敬的{客户名}，您好！感谢您咨询{店铺名}。我是您的专属客服，很荣幸为您提供专业解答，请告知您的具体需求。',
+          en: 'Dear {客户名}, thank you for contacting {店铺名}. We are pleased to assist you. Please let us know how we may help with your inquiry.',
+          ja: '{客户名}様、この度は{店铺名}にお問い合わせいただき誠にありがとうございます。ご用件をお伺いいたしますので、詳細をお知らせください。',
+          ko: '고객님({客户名}) 안녕하세요. {店铺名}에 문의해 주셔서 감사합니다. 어떤 도움이 필요하신지 자세히 말씀해 주시면 성심껏 안내해 드리겠습니다.',
+          es: 'Estimado/a {客户名}, gracias por ponerse en contacto con {店铺名}. Será un honor asistirle; por favor, indíquenos en qué podemos ayudarle.',
+          fr: 'Cher/Chère {客户名}, merci de contacter {店铺名}. Nous sommes à votre disposition pour répondre à votre demande. Comment pouvons-nous vous aider ?',
+          de: 'Sehr geehrte/r {客户名}, vielen Dank für Ihre Anfrage bei {店铺名}. Gerne stehen wir Ihnen beratend zur Seite. Wie können wir Ihnen weiterhelfen?',
+          'zh-TW': '尊敬的{客户名}，您好！感謝您諮詢{店铺名}。我是您的專屬客服，很榮幸為您提供專業解答，請告知您的具體需求。',
+        },
+        warm: {
+          zh: '嗨，{客户名}！欢迎来到{店铺名}～今天想看点什么呀？有问题尽管问我，我会第一时间回复您的！',
+          en: 'Hi {客户名}! So glad to see you at {店铺名}! Looking for anything special today? Just ask—I will get right back to you!',
+          ja: '{客户名}様、{店铺名}にお越しいただきありがとうございます！気になる商品がございましたら、何でもお気軽にお声がけくださいね！',
+          ko: '반가워요, {客户名}님! {店铺名}을 찾아주셔서 감사합니다~ 궁금하신 점은 무엇이든 편하게 질문해 주세요!',
+          es: '¡Hola {客户名}! Qué alegría recibirle en {店铺名}. ¿Busca algo en especial hoy? Pregúnteme lo que necesite, ¡responderé enseguida!',
+          fr: 'Coucou {客户名} ! Ravi de vous retrouver chez {店铺名} ! Vous cherchez quelque chose en particulier ? Posez-moi vos questions, je vous réponds tout de suite !',
+          de: 'Hallo {客户名}! Schön, dass Sie bei {店铺名} vorbeischauen! Suchen Sie etwas Bestimmtes? Fragen Sie einfach – ich antworte Ihnen sofort!',
+          'zh-TW': '嗨，{客户名}！歡迎來到{店铺名}～今天想看點什麼呀？有問題儘管問我，我會第一時間回覆您的！',
+        },
+        apologetic: {
+          zh: '您好，{客户名}！非常抱歉让您久等了。这里是{店铺名}客服，请问您遇到什么问题了？我会立即为您跟进处理。',
+          en: 'Hello {客户名}, our sincere apologies for keeping you waiting. This is {店铺名} support. Please share the issue you encountered and we will resolve it promptly.',
+          ja: '{客户名}様、お待たせして誠に申し訳ございません。{店铺名}カスタマーサポートでございます。どのようなお困りごとでしょうか、迅速に対応いたします。',
+          ko: '{客户名}님, 기다리게 해드려 정말 죄송합니다. {店铺名} 고객센터입니다. 어떤 불편을 겪으셨는지 알려주시면 즉시 확인하여 도와드리겠습니다.',
+          es: 'Hola {客户名}, lamentamos mucho la espera. Le atiende el equipo de {店铺名}. Por favor, indíquenos qué problema ha tenido para solucionarlo de inmediato.',
+          fr: 'Bonjour {客户名}, toutes nos excuses pour l’attente. Ici le service client de {店铺名}. Pouvez-vous nous décrire votre souci afin que nous agissions vite ?',
+          de: 'Hallo {客户名}, bitte entschuldigen Sie die Wartezeit. Hier ist der Kundenservice von {店铺名}. Teilen Sie uns Ihr Anliegen mit – wir kümmern uns sofort darum.',
+          'zh-TW': '您好，{客户名}！非常抱歉讓您久等了。這裡是{店铺名}客服，請問您遇到什麼問題了？我會立即為您跟進處理。',
+        },
+      },
+      shipping: {
+        friendly: {
+          zh: '您好，{客户名}！您的订单 {订单号} 已经发出啦，预计 {天数} 天内送达。您可以随时查看物流进度，收到后有任何问题欢迎随时联系{店铺名}。',
+          en: 'Hello {客户名}! Your order {订单号} has been shipped and is expected to arrive within {天数} days. Please feel free to contact {店铺名} if you need anything.',
+          ja: '{客户名}様、ご注文（{订单号}）を発送いたしました。{天数}日以内にお届け予定です。到着後にお気づきの点がございましたら{店铺名}までご連絡ください。',
+          ko: '{客户名}님, 주문하신 상품({订单号})이 발송되었습니다! {天数}일 이내 도착 예정이며, 수령 후 문의 사항이 있으시면 언제든 {店铺名}에 연락해 주세요.',
+          es: '¡Hola {客户名}! Su pedido {订单号} ya ha sido enviado y llegará en un plazo estimado de {天数} días. Si necesita ayuda, contacte con {店铺名}.',
+          fr: 'Bonjour {客户名} ! Votre commande {订单号} a été expédiée et devrait arriver sous {天数} jours. Contactez {店铺名} si vous avez la moindre question.',
+          de: 'Hallo {客户名}! Ihre Bestellung {订单号} wurde versandt und sollte in {天数} Tagen eintreffen. Bei Fragen hilft Ihnen {店铺名} gerne weiter.',
+          'zh-TW': '您好，{客户名}！您的訂單 {订单号} 已經發出啦，預計 {天数} 天內送達。您可以隨時查看物流進度，收到後有任何問題歡迎隨時聯繫{店铺名}。',
+        },
+        formal: {
+          zh: '尊敬的{客户名}，感谢您在{店铺名}订购。订单 {订单号} 已完成打包并交付承运商，预计 {天数} 个工作日内送达，敬请留意签收。',
+          en: 'Dear {客户名}, thank you for ordering from {店铺名}. Order {订单号} has been dispatched and is estimated to arrive within {天数} business days.',
+          ja: '{客户名}様、いつも{店铺名}をご利用いただきありがとうございます。ご注文番号 {订单号} は出荷済みで、{天数}営業日以内にお届けの見込みです。',
+          ko: '고객님({客户名}), {店铺名}을 이용해 주셔서 감사합니다. 주문번호 {订单号} 상품이 출고되었으며, 영업일 기준 {天数}일 이내 배송될 예정입니다.',
+          es: 'Estimado/a {客户名}, gracias por su compra en {店铺名}. El pedido {订单号} ya ha sido enviado; la entrega estimada es de {天数} días laborables.',
+          fr: 'Cher/Chère {客户名}, merci pour votre commande chez {店铺名}. Le colis {订单号} a été expédié ; la livraison est estimée sous {天数} jours ouvrés.',
+          de: 'Sehr geehrte/r {客户名}, vielen Dank für Ihre Bestellung bei {店铺名}. Paket {订单号} wurde übergeben und trifft voraussichtlich in {天数} Werktagen ein.',
+          'zh-TW': '尊敬的{客户名}，感謝您在{店铺名}訂購。訂單 {订单号} 已完成打包並交付承運商，預計 {天数} 個工作日內送達，敬請留意簽收。',
+        },
+        warm: {
+          zh: '好消息，{客户名}！您在{店铺名}挑选的宝贝（订单 {订单号}）已经飞奔在路上啦，大概 {天数} 天就能和您见面咯！',
+          en: 'Great news, {客户名}! Your goodies from {店铺名} (order {订单号}) are on the way and should reach you in about {天数} days!',
+          ja: '{客户名}様、嬉しいお知らせです！{店铺名}のご注文（{订单号}）が発送されました。あと{天数}日ほどでお手元に届きますよ！',
+          ko: '좋은 소식이에요, {客户名}님! {店铺名}에서 주문하신 상품({订单号})이 출발했어요. 약 {天数}일 후면 만나보실 수 있습니다!',
+          es: '¡Buenas noticias, {客户名}! Su pedido {订单号} de {店铺名} ya está en camino y llegará en aproximadamente {天数} días.',
+          fr: 'Bonne nouvelle {客户名} ! Votre commande {订单号} de {店铺名} est en route et devrait vous parvenir dans environ {天数} jours !',
+          de: 'Gute Neuigkeiten, {客户名}! Ihre Bestellung {订单号} von {店铺名} ist unterwegs und kommt in etwa {天数} Tagen bei Ihnen an!',
+          'zh-TW': '好消息，{客户名}！您在{店铺名}挑選的寶貝（訂單 {订单号}）已經飛奔在路上啦，大概 {天数} 天就能和您見面咯！',
+        },
+        apologetic: {
+          zh: '您好，{客户名}！非常抱歉让您久等了。订单 {订单号} 目前已优先为您发出，预计 {天数} 天内送达。{店铺名}已为您备注加急跟踪。',
+          en: 'Hello {客户名}, sincere apologies for the wait. Your order {订单号} has been dispatched with priority and should arrive within {天数} days. {店铺名} is monitoring it closely.',
+          ja: '{客户名}様、発送をお待たせして申し訳ございません。ご注文（{订单号}）は優先的に出荷いたしました。{天数}日以内に到着予定でございます。{店铺名}にて引き続き追跡いたします。',
+          ko: '{客户名}님, 배송을 기다리게 해드려 죄송합니다. 주문({订单号})을 우선 출고 처리했으며 {天数}일 이내 도착 예정입니다. {店铺名}에서 끝까지 확인하겠습니다.',
+          es: 'Hola {客户名}, lamentamos la demora. Su pedido {订单号} ha salido con envío prioritario y llegará en {天数} días. {店铺名} hará seguimiento.',
+          fr: 'Bonjour {客户名}, excusez-nous pour l’attente. Votre commande {订单号} est partie en priorité et arrivera sous {天数} jours. {店铺名} suit la livraison de près.',
+          de: 'Hallo {客户名}, entschuldigen Sie bitte die Verzögerung. Bestellung {订单号} wurde vorrangig versandt und trifft in {天数} Tagen ein. {店铺名} behält sie im Blick.',
+          'zh-TW': '您好，{客户名}！非常抱歉讓您久等了。訂單 {订单号} 目前已優先為您發出，預計 {天数} 天內送達。{店铺名}已為您備註加急追蹤。',
+        },
+      },
+      refund: {
+        friendly: {
+          zh: '您好，{客户名}！已收到您关于订单 {订单号} 的售后申请。我们已为您安排处理，预计 {天数} 天内完成退款/补发，同时为您送上{补偿}表示心意。',
+          en: 'Hello {客户名}! We received your after-sales request for order {订单号}. It is being processed and will be completed within {天数} days. As a goodwill gesture, we have included {补偿}.',
+          ja: '{客户名}様、ご注文（{订单号}）の返品・返金のご申請を承りました。{天数}日以内にお手続きを完了いたします。お詫びとして{补偿}をご用意いたしました。',
+          ko: '{客户名}님, 주문({订单号}) 관련 환불/교환 요청을 확인했습니다. {天数}일 이내에 처리 완료될 예정이며, 감사의 의미로 {补偿}을 함께 제공해 드립니다.',
+          es: 'Hola {客户名}, hemos recibido su solicitud para el pedido {订单号}. Se completará en {天数} días. Como detalle, incluimos {补偿}.',
+          fr: 'Bonjour {客户名}, nous avons bien reçu votre demande pour la commande {订单号}. Le traitement prendra {天数} jours. Nous vous offrons également {补偿}.',
+          de: 'Hallo {客户名}, wir haben Ihre Anfrage zu Bestellung {订单号} erhalten. Die Bearbeitung erfolgt in {天数} Tagen. Zusätzlich erhalten Sie {补偿}.',
+          'zh-TW': '您好，{客户名}！已收到您關於訂單 {订单号} 的售後申請。我們已為您安排處理，預計 {天数} 天內完成退款/補發，同時為您送上{补偿}表示心意。',
+        },
+        formal: {
+          zh: '尊敬的{客户名}，{店铺名}已核实订单 {订单号} 的售后诉求。款项将在 {天数} 个工作日内原路退回，另附{补偿}以表歉意。',
+          en: 'Dear {客户名}, {店铺名} has verified your request for order {订单号}. Your refund will be issued within {天数} business days, along with {补偿}.',
+          ja: '{客户名}様、{店铺名}にてご注文（{订单号}）の内容を確認いたしました。{天数}営業日以内にご返金手続きを行い、{补偿}を進呈いたします。',
+          ko: '고객님({客户名}), {店铺名}에서 주문번호 {订单号} 건을 확인했습니다. 영업일 기준 {天数}일 내로 환불되며, {补偿}을 추가로 지급해 드립니다.',
+          es: 'Estimado/a {客户名}, {店铺名} ha verificado su solicitud del pedido {订单号}. El reembolso se efectuará en {天数} días laborables junto con {补偿}.',
+          fr: 'Cher/Chère {客户名}, {店铺名} a validé votre demande pour {订单号}. Le remboursement interviendra sous {天数} jours ouvrés, accompagné de {补偿}.',
+          de: 'Sehr geehrte/r {客户名}, {店铺名} hat Ihre Anfrage für {订单号} geprüft. Die Erstattung erfolgt innerhalb von {天数} Werktagen inklusive {补偿}.',
+          'zh-TW': '尊敬的{客户名}，{店铺名}已核實訂單 {订单号} 的售後訴求。款項將在 {天数} 個工作日內原路退回，另附{补偿}以表歉意。',
+        },
+        warm: {
+          zh: '{客户名}您好！别担心，订单 {订单号} 的问题交给我们～已经帮您极速处理啦，大约 {天数} 天内搞定，还给您准备了{补偿}小惊喜！',
+          en: 'Hi {客户名}! No worries at all—we have got order {订单号} covered. Everything will be settled within {天数} days, plus we added {补偿} just for you!',
+          ja: '{客户名}様、どうぞご安心ください！ご注文（{订单号}）の件は迅速に対応中で、{天数}日以内に完了予定です。{补偿}もご用意しております！',
+          ko: '{客户名}님, 걱정 마세요! 주문({订单号}) 건은 빠르게 처리 중이며 {天数}일 안에 마무리될 예정입니다. {补偿}도 챙겨드렸어요!',
+          es: '¡Hola {客户名}! No se preocupe, ya nos encargamos del pedido {订单号}. Estará listo en {天数} días y además le ofrecemos {补偿}.',
+          fr: 'Bonjour {客户名} ! Ne vous inquiétez pas, on s’occupe de la commande {订单号}. Ce sera réglé sous {天数} jours, avec {补偿} en bonus !',
+          de: 'Hallo {客户名}! Keine Sorge, wir kümmern uns um Bestellung {订单号}. In {天数} Tagen ist alles erledigt – dazu gibt es {补偿}!',
+          'zh-TW': '{客户名}您好！別擔心，訂單 {订单号} 的問題交給我們～已經幫您極速處理啦，大約 {天数} 天內搞定，還給您準備了{补偿}小驚喜！',
+        },
+        apologetic: {
+          zh: '非常抱歉，{客户名}！订单 {订单号} 给您带来了不便，{店铺名}深表歉意。我们已全速办理售后，预计 {天数} 天内完成，并奉上{补偿}作为补偿。',
+          en: 'We are truly sorry, {客户名}. We apologize for the inconvenience with order {订单号}. {店铺名} is resolving it right away (within {天数} days) and offering {补偿}.',
+          ja: '{客户名}様、ご注文（{订单号}）につきまして多大なるご不便をおかけし深くお詫び申し上げます。{天数}日以内に対応を完了し、お詫びとして{补偿}をお送りいたします。',
+          ko: '{客户名}님, 주문({订单号})으로 불편을 드려 진심으로 사과드립니다. {店铺名}에서 {天数}일 이내에 신속히 처리해 드리며 {补偿}을 보상해 드리겠습니다.',
+          es: 'Lo sentimos mucho, {客户名}. Lamentamos las molestias con el pedido {订单号}. {店铺名} lo resolverá en {天数} días y le ofrece {补偿}.',
+          fr: 'Toutes nos excuses, {客户名}, pour le désagrément lié à la commande {订单号}. {店铺名} règle cela sous {天数} jours et vous offre {补偿}.',
+          de: 'Es tut uns aufrichtig leid, {客户名}. Für die Unannehmlichkeiten mit Bestellung {订单号} entschuldigt sich {店铺名}. Lösung in {天数} Tagen plus {补偿}.',
+          'zh-TW': '非常抱歉，{客户名}！訂單 {订单号} 給您帶來了不便，{店铺名}深表歉意。我們已全速辦理售後，預計 {天数} 天內完成，並奉上{补偿}作為補償。',
+        },
+      },
+      positive: {
+        friendly: {
+          zh: '谢谢您的好评与支持，{客户名}！听到您喜欢这次的体验，{店铺名}全体伙伴都非常开心。期待下次再为您服务！',
+          en: 'Thank you so much for your kind review, {客户名}! We are thrilled that you loved your experience with {店铺名}. We look forward to serving you again!',
+          ja: '{客户名}様、温かいご評価をいただき誠にありがとうございます！{店铺名}スタッフ一同大変嬉しく思っております。またのご利用をお待ちしております。',
+          ko: '{客户名}님, 소중한 후기와 응원 정말 감사합니다! 만족스러우셨다니 {店铺名} 모두가 기쁩니다. 다음에도 꼭 다시 찾아주세요!',
+          es: '¡Muchas gracias por su amable reseña, {客户名}! En {店铺名} nos alegra muchísimo saber que disfrutó su experiencia. ¡Esperamos verle pronto!',
+          fr: 'Merci beaucoup pour votre bel avis, {客户名} ! Toute l’équipe de {店铺名} est ravie que vous soyez satisfait(e). À très bientôt !',
+          de: 'Vielen herzlichen Dank für Ihre tolle Bewertung, {客户名}! Das Team von {店铺名} freut sich sehr. Bis zum nächsten Mal!',
+          'zh-TW': '謝謝您的好評與支持，{客户名}！聽到您喜歡這次的體驗，{店铺名}全體夥伴都非常開心。期待下次再為您服務！',
+        },
+        formal: {
+          zh: '尊敬的{客户名}，衷心感谢您给予{店铺名}的肯定与认可。我们将继续保持高标准服务，期待您的再次光临。',
+          en: 'Dear {客户名}, thank you sincerely for your positive feedback on {店铺名}. We remain committed to excellence and look forward to welcoming you back.',
+          ja: '{客户名}様、この度は{店铺名}へ高いご評価をお寄せいただき厚く御礼申し上げます。今後もより良いサービスに努めてまいります。',
+          ko: '고객님({客户名}), {店铺名}에 좋은 평가를 남겨주셔서 깊이 감사드립니다. 앞으로도 최상의 서비스로 보답하겠습니다.',
+          es: 'Estimado/a {客户名}, le agradecemos sinceramente su valoración positiva sobre {店铺名}. Seguiremos esforzándonos por ofrecerle el mejor servicio.',
+          fr: 'Cher/Chère {客户名}, merci sincèrement pour votre avis positif concernant {店铺名}. Nous continuerons à maintenir ce niveau d’exigence.',
+          de: 'Sehr geehrte/r {客户名}, herzlichen Dank für Ihre positive Rückmeldung zu {店铺名}. Wir freuen uns, Sie bald wieder begrüßen zu dürfen.',
+          'zh-TW': '尊敬的{客户名}，衷心感謝您給予{店铺名}的肯定與認可。我們將繼續保持高標準服務，期待您的再次光臨。',
+        },
+        warm: {
+          zh: '哇，太感谢您啦，{客户名}！您的好评就像阳光一样温暖了{店铺名}的每一天，祝您生活愉快、天天开心！',
+          en: 'Wow, thank you so much, {客户名}! Your review truly made our day at {店铺名}. Wishing you lots of happiness until next time!',
+          ja: '{客户名}様、素敵なコメントありがとうございます！{店铺名}にとって何よりの励みになります。またお会いできる日を楽しみにしています！',
+          ko: '와, {客户名}님 정말 감사해요! 남겨주신 칭찬 덕분에 {店铺名}에 큰 힘이 되었습니다. 늘 행복한 하루 보내세요!',
+          es: '¡Mil gracias, {客户名}! Su comentario nos ha alegrado el día en {店铺名}. ¡Le deseamos lo mejor y esperamos volver a verle!',
+          fr: 'Merci infiniment {客户名} ! Votre commentaire nous met du baume au cœur chez {店铺名}. Passez une merveilleuse journée !',
+          de: 'Wow, tausend Dank, {客户名}! Ihr Feedback hat uns bei {店铺名} riesig gefreut. Wir wünschen Ihnen eine wunderbare Zeit!',
+          'zh-TW': '哇，太感謝您啦，{客户名}！您的好評就像陽光一樣溫暖了{店铺名}的每一天，祝您生活愉快、天天開心！',
+        },
+        apologetic: {
+          zh: '谢谢您的包容与好评，{客户名}！如果上次有不够完美的地方，{店铺名}一定会继续改进，下次给您更好的体验。',
+          en: 'Thank you for your generous review and understanding, {客户名}! {店铺名} will keep improving to make your next experience even better.',
+          ja: '{客户名}様、温かいご評価をありがとうございます。至らない点がございましたら{店铺名}にて改善に努め、次回さらにご満足いただけるよう精進いたします。',
+          ko: '{客户名}님, 너그러운 이해와 좋은 후기 감사합니다. 부족했던 부분은 {店铺名}이 더 개선하여 다음에는 더 나은 경험으로 보답하겠습니다.',
+          es: 'Gracias por su comprensión y amable reseña, {客户名}. En {店铺名} seguiremos mejorando para ofrecerle una experiencia aún mejor la próxima vez.',
+          fr: 'Merci pour votre compréhension et votre avis positif, {客户名}. {店铺名} continuera à s’améliorer pour vous satisfaire encore davantage.',
+          de: 'Vielen Dank für Ihr Verständnis und Ihre gute Bewertung, {客户名}. {店铺名} arbeitet weiter daran, Ihnen beim nächsten Mal noch Besseres zu bieten.',
+          'zh-TW': '謝謝您的包容與好評，{客户名}！如果上次有不夠完美的地方，{店铺名}一定會繼續改進，下次給您更好的體驗。',
+        },
+      },
+      apology: {
+        friendly: {
+          zh: '您好，{客户名}！看到您的反馈我们非常重视，也很抱歉没能让您完全满意。{店铺名}希望为您送上{补偿}，请随时私信我们帮您解决。',
+          en: 'Hello {客户名}, we truly value your feedback and are sorry your experience fell short. {店铺名} would like to offer {补偿}—please message us anytime so we can make it right.',
+          ja: '{客户名}様、ご不快な思いをさせてしまい大変申し訳ございません。貴重なご意見を真摯に受け止め、{店铺名}より{补偿}をご案内したく存じます。どうぞお気軽にご連絡ください。',
+          ko: '{客户名}님, 만족스럽지 못한 경험을 드려 정말 죄송합니다. 남겨주신 의견을 소중히 여기며, {店铺名}에서 {补偿}을 제공해 드리고 싶습니다. 편하게 메시지 주세요.',
+          es: 'Hola {客户名}, valoramos mucho su opinión y lamentamos no haber cumplido sus expectativas. {店铺名} desea ofrecerle {补偿}. Escríbanos para solucionarlo.',
+          fr: 'Bonjour {客户名}, nous prenons votre retour très au sérieux et regrettons votre déception. {店铺名} souhaite vous offrir {补偿}. Contactez-nous pour régler cela.',
+          de: 'Hallo {客户名}, wir nehmen Ihr Feedback sehr ernst und bedauern die Enttäuschung. {店铺名} möchte Ihnen {补偿} anbieten – schreiben Sie uns gerne.',
+          'zh-TW': '您好，{客户名}！看到您的反饋我們非常重視，也很抱歉沒能讓您完全滿意。{店铺名}希望為您送上{补偿}，請隨時私信我們幫您解決。',
+        },
+        formal: {
+          zh: '尊敬的{客户名}，就本次订单 {订单号} 给您带来的不佳体验，{店铺名}谨致以诚挚歉意。我们已展开核查，并愿为您奉上{补偿}作为补偿。',
+          en: 'Dear {客户名}, {店铺名} sincerely apologizes for the unsatisfactory experience regarding order {订单号}. We are reviewing this internally and would like to offer {补偿}.',
+          ja: '{客户名}様、この度はご注文（{订单号}）においてご期待に沿えず深くお詫び申し上げます。{店铺名}にて原因を確認のうえ、{补偿}をご提供させていただきます。',
+          ko: '고객님({客户名}), 주문({订单号})으로 불편을 끼쳐 드려 {店铺名}을 대표해 정중히 사과드립니다. 내부 확인을 거쳐 {补偿}을 제공해 드리겠습니다.',
+          es: 'Estimado/a {客户名}, {店铺名} pide sinceras disculpas por la experiencia con el pedido {订单号}. Estamos revisándolo y le ofrecemos {补偿}.',
+          fr: 'Cher/Chère {客户名}, {店铺名} vous présente ses sincères excuses concernant la commande {订单号}. Nous vérifions la situation et vous proposons {补偿}.',
+          de: 'Sehr geehrte/r {客户名}, {店铺名} entschuldigt sich aufrichtig für die Unannehmlichkeiten bei Bestellung {订单号}. Wir prüfen dies und bieten Ihnen {补偿} an.',
+          'zh-TW': '尊敬的{客户名}，就本次訂單 {订单号} 給您帶來的不佳體驗，{店铺名}謹致以誠摯歉意。我們已展開核查，並願為您奉上{补偿}作為補償。',
+        },
+        warm: {
+          zh: '{客户名}您好！看到您不开心我们心里也特别过意不去。请给{店铺名}一个弥补的机会好吗？我们为您准备了{补偿}，随时等您联系！',
+          en: 'Hi {客户名}, we feel terrible that you were disappointed! Please give {店铺名} a chance to make it right—we have {补偿} waiting for you whenever you reach out.',
+          ja: '{客户名}様、ご満足いただけず心苦しく思っております。ぜひ{店铺名}に挽回の機会をいただけませんか。{补偿}をご用意してお待ちしております。',
+          ko: '{客户名}님, 불편하셨다니 저희도 마음이 무겁습니다. {店铺名}에 만회할 기회를 주신다면 {补偿}으로 꼭 보답하고 싶습니다. 언제든 연락 주세요!',
+          es: '¡Hola {客户名}! Nos entristece mucho que no haya quedado satisfecho/a. ¿Nos da la oportunidad de compensarle en {店铺名}? Tenemos {补偿} para usted.',
+          fr: 'Bonjour {客户名}, nous sommes vraiment désolés de vous avoir déçu(e) ! Laissez à {店铺名} l’occasion de se rattraper avec {补偿}.',
+          de: 'Hallo {客户名}, es tut uns wirklich leid, dass Sie nicht zufrieden waren! Geben Sie {店铺名} gerne die Chance, das mit {补偿} wiedergutzumachen.',
+          'zh-TW': '{客户名}您好！看到您不開心我們心裡也特別過意不去。請給{店铺名}一個彌補的機會好嗎？我們為您準備了{补偿}，隨時等您聯繫！',
+        },
+        apologetic: {
+          zh: '万分抱歉，{客户名}！关于订单 {订单号} 的问题完全是我们的疏忽，{店铺名}不推卸任何责任。我们已为您准备{补偿}，请允许我们为您妥善解决。',
+          en: 'Our deepest apologies, {客户名}. The issue with order {订单号} was completely our fault, and {店铺名} takes full responsibility. Please accept {补偿} as we make this right.',
+          ja: '{客户名}様、ご注文（{订单号}）の不備はひとえに私どもの責任であり、深くお詫び申し上げます。誠意として{补偿}をご用意いたしましたので、何卒ご容赦くださいませ。',
+          ko: '{客户名}님, 주문({订单号})에서 발생한 문제는 전적으로 저희의 불찰입니다. {店铺名}이 전적인 책임을 지고 {补偿}과 함께 성실히 해결해 드리겠습니다.',
+          es: 'Nuestras más sinceras disculpas, {客户名}. El problema con el pedido {订单号} fue totalmente nuestro error y {店铺名} asume la responsabilidad ofreciéndole {补偿}.',
+          fr: 'Toutes nos excuses les plus sincères, {客户名}. L’erreur sur la commande {订单号} est entièrement de notre fait. {店铺名} assume sa responsabilité et vous offre {补偿}.',
+          de: 'Unsere aufrichtige Entschuldigung, {客户名}. Der Fehler bei Bestellung {订单号} liegt ganz bei uns. {店铺名} übernimmt die volle Verantwortung und bietet {补偿}.',
+          'zh-TW': '萬分抱歉，{客户名}！關於訂單 {订单号} 的問題完全是我們的疏忽，{店铺名}不推卸任何責任。我們已為您準備{补偿}，請允許我們為您妥善解決。',
+        },
+      },
+      delay: {
+        friendly: {
+          zh: '您好，{客户名}！抱歉通知您，订单 {订单号} 因库存紧张预计延迟 {天数} 天发出。作为感谢您的耐心，{店铺名}为您送上{补偿}。',
+          en: 'Hello {客户名}, sorry to let you know that order {订单号} is delayed by about {天数} days due to high demand. Thank you for your patience—{店铺名} has added {补偿}.',
+          ja: '{客户名}様、申し訳ございません。ご注文（{订单号}）は在庫調整のため発送が{天数}日ほど遅れる見込みです。お詫びとして{店铺名}より{补偿}を進呈いたします。',
+          ko: '{客户名}님, 죄송합니다. 주문({订单号})이 재고 부족으로 약 {天数}일 지연될 예정입니다. 기다려주시는 감사 표시로 {店铺名}에서 {补偿}을 드립니다.',
+          es: 'Hola {客户名}, lamentamos informarle que el pedido {订单号} sufrirá un retraso de {天数} días por falta de stock. Como compensación, {店铺名} le ofrece {补偿}.',
+          fr: 'Bonjour {客户名}, nous sommes désolés : votre commande {订单号} aura un retard d’environ {天数} jours. Pour vous remercier de votre patience, {店铺名} vous offre {补偿}.',
+          de: 'Hallo {客户名}, leider verzögert sich Bestellung {订单号} aufgrund hoher Nachfrage um ca. {天数} Tage. Als Dank für Ihre Geduld gibt es von {店铺名} {补偿}.',
+          'zh-TW': '您好，{客户名}！抱歉通知您，訂單 {订单号} 因庫存緊張預計延遲 {天数} 天發出。作為感謝您的耐心，{店铺名}為您送上{补偿}。',
+        },
+        formal: {
+          zh: '尊敬的{客户名}，由于商品临时缺货，订单 {订单号} 的发货时间需顺延 {天数} 个工作日。{店铺名}对此深表歉意，并随单赠送{补偿}。',
+          en: 'Dear {客户名}, due to temporary stock shortage, shipment of order {订单号} will be delayed by {天数} business days. {店铺名} apologizes and is providing {补偿}.',
+          ja: '{客户名}様、一時的な欠品によりご注文（{订单号}）の出荷が{天数}営業日ほど遅延いたします。深くお詫び申し上げるとともに、{补偿}をご用意いたしました。',
+          ko: '고객님({客户名}), 일시적 품절로 인해 주문({订单号}) 출고가 영업일 기준 {天数}일 지연됩니다. 사과드리며 {补偿}을 함께 제공해 드립니다.',
+          es: 'Estimado/a {客户名}, debido a una rotura temporal de stock, el pedido {订单号} se retrasará {天数} días laborables. {店铺名} se disculpa y ofrece {补偿}.',
+          fr: 'Cher/Chère {客户名}, en raison d’une rupture temporaire, la commande {订单号} sera retardée de {天数} jours ouvrés. {店铺名} s’excuse et offre {补偿}.',
+          de: 'Sehr geehrte/r {客户名}, wegen vorübergehendem Engpass verzögert sich Bestellung {订单号} um {天数} Werktage. {店铺名} entschuldigt sich mit {补偿}.',
+          'zh-TW': '尊敬的{客户名}，由於商品臨時缺貨，訂單 {订单号} 的發貨時間需順延 {天数} 個工作日。{店铺名}對此深表歉意，並隨單贈送{补偿}。',
+        },
+        warm: {
+          zh: '{客户名}您好～太不好意思啦，您的订单 {订单号} 太抢手了，需要等 {天数} 天才能发出。为了不让您白等，{店铺名}先给您送上{补偿}！',
+          en: 'Hi {客户名}! So sorry—your item in order {订单号} is super popular and needs {天数} extra days before shipping. {店铺名} is sending {补偿} to say thank you for waiting!',
+          ja: '{客户名}様、ごめんなさい！ご注文（{订单号}）の商品が大変好評で、あと{天数}日ほどお時間をいただいております。お礼に{补偿}をお送りしますね！',
+          ko: '{客户名}님, 너무 죄송해요! 주문({订单号}) 상품의 인기가 많아 발송까지 {天数}일 정도 더 걸릴 것 같아요. 기다려주셔서 감사하며 {补偿}을 준비했어요!',
+          es: '¡Hola {客户名}! Disculpe, el artículo del pedido {订单号} tiene mucha demanda y tardará {天数} días más en salir. ¡{店铺名} le regala {补偿} por esperar!',
+          fr: 'Coucou {客户名} ! Désolé, l’article de la commande {订单号} a beaucoup de succès et partira sous {天数} jours. {店铺名} vous offre {补偿} pour patienter !',
+          de: 'Hallo {客户名}! Tut uns leid, Ihr Artikel aus {订单号} ist sehr gefragt und braucht {天数} Tage länger. Als Dank schickt {店铺名} Ihnen {补偿}!',
+          'zh-TW': '{客户名}您好～太不好意思啦，您的訂單 {订单号} 太搶手了，需要等 {天数} 天才能發出。為了不讓您白等，{店铺名}先給您送上{补偿}！',
+        },
+        apologetic: {
+          zh: '非常抱歉，{客户名}！未能按时发出订单 {订单号} 是我们的失职，目前预计延迟 {天数} 天。若您不愿等待可随时取消全额退款，我们也为您备好了{补偿}。',
+          en: 'We sincerely apologize, {客户名}, for failing to ship order {订单号} on time. It is delayed by {天数} days. You may cancel for a full refund anytime, and we offer {补偿}.',
+          ja: '{客户名}様、ご注文（{订单号}）の予定通りの発送ができず誠に申し訳ございません。{天数}日遅延の見込みですが、キャンセル・全額返金も可能です。お詫びとして{补偿}をご用意しております。',
+          ko: '{客户名}님, 주문({订单号})을 제때 발송하지 못해 진심으로 죄송합니다. 약 {天数}일 지연될 예정이며 언제든 취소·전액 환불이 가능합니다. {补偿}도 제공해 드립니다.',
+          es: 'Lo sentimos sinceramente, {客户名}, por no enviar el pedido {订单号} a tiempo. El retraso es de {天数} días. Puede cancelar con reembolso total y le ofrecemos {补偿}.',
+          fr: 'Toutes nos excuses, {客户名}, pour ce retard d’expédition sur {订单号} ({天数} jours). Vous pouvez annuler avec remboursement intégral, et nous vous offrons {补偿}.',
+          de: 'Es tut uns sehr leid, {客户名}, dass Bestellung {订单号} nicht rechtzeitig versandt wurde ({天数} Tage Verzug). Kostenlose Stornierung ist jederzeit möglich; wir bieten {补偿}.',
+          'zh-TW': '非常抱歉，{客户名}！未能按時發出訂單 {订单号} 是我們的失職，目前預計延遲 {天数} 天。若您不願等待可隨時取消全額退款，我們也為您備好了{补偿}。',
+        },
+      },
+    };
+
+    const CLOSINGS = {
+      zh: '\n祝您生活愉快！',
+      en: '\nWishing you a wonderful day!',
+      ja: '\nどうぞ素敵な一日をお過ごしください。',
+      ko: '\n오늘도 좋은 하루 보내세요!',
+      es: '\n¡Le deseamos un excelente día!',
+      fr: '\nNous vous souhaitons une excellente journée !',
+      de: '\nWir wünschen Ihnen einen wunderbaren Tag!',
+      'zh-TW': '\n祝您生活愉快！',
+    };
+
+    const FOLLOWUPS = {
+      zh: '\n如果本次{行业}体验还满意，欢迎留下五星好评，期待再次光临！',
+      en: '\nIf you enjoyed your {行业} experience, a quick review would mean a lot to us!',
+      ja: '\n今回の{行业}にご満足いただけましたら、ぜひレビューをお寄せいただけますと幸いです。',
+      ko: '\n이번 {行业} 경험이 만족스러우셨다면 소중한 리뷰 부탁드립니다!',
+      es: '\nSi quedó satisfecho/a con su {行业}, ¡agradeceríamos mucho su valoración!',
+      fr: '\nSi votre {行业} vous a plu, n’hésitez pas à nous laisser un avis !',
+      de: '\nWenn Ihnen Ihr {行业} gefallen hat, freuen wir uns sehr über eine Bewertung!',
+      'zh-TW': '\n如果本次{行业}體驗還滿意，歡迎留下五星好評，期待再次光臨！',
+    };
+
+    // App State
+    const state = {
+      activeTab: 'generator',
+      scenario: 'booking_confirm',
+      tone: 'friendly',
+      industry: 'hotel',
+      selectedLangs: ['ja', 'en', 'ko', 'zh-TW'],
+      masterRaw: '',
+      translations: {}, // { [langCode]: { raw: string, source: 'preset' | 'api' | 'manual' } }
+      saved: [],
+      isTranslating: false,
+      searchQuery: '',
+      reviewStars: 5,
+      promoType: 'discount',
+      profile: {
+        category: 'dining',
+        storeName: '樱花和食屋（桜和食）',
+        hours: '11:30〜22:00（火曜定休）',
+        address: '大阪市西区○○ 1-2-3（本町駅徒歩3分）',
+        phone: '06-1234-5678',
+        bookingUrl: 'https://example.jp/reserve',
+        signature: '季節の手作り料理・日本語/中国語対応',
+      },
+    };
+    const PROFILE_STORAGE_KEY = 'merchant_multilang_profile_v1';
+    try {
+      const savedProf = localStorage.getItem(PROFILE_STORAGE_KEY);
+      if (savedProf) {
+        const parsedProf = JSON.parse(savedProf);
+        if (parsedProf && typeof parsedProf === 'object') {
+          state.profile = { ...state.profile, ...parsedProf };
+        }
+      }
+    } catch (e) {}
+
+    const STORAGE_KEY = 'merchant_multilang_saved_v1';
+
+    // Load saved templates
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed)) state.saved = parsed;
+      }
+    } catch (e) {
+      state.saved = [];
+    }
+
+    function persistSaved() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.saved));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function getVars() {
+      return {
+        store: (state.profile && state.profile.storeName) ? state.profile.storeName : '本店',
+        customer: document.getElementById('var-customer').value.trim() || '顾客',
+        order: document.getElementById('var-order').value.trim() || '#00000',
+        days: document.getElementById('var-days').value.trim() || '2-3',
+        offer: document.getElementById('var-offer').value.trim() || '专属优惠券',
+      };
+    }
+
+    function replaceVars(text, langCode) {
+      const preview = document.getElementById('toggle-preview-vars').checked;
+      if (!preview) return text;
+      const v = getVars();
+      const ind = (INDUSTRY_LABELS[state.industry] && INDUSTRY_LABELS[state.industry][langCode]) || INDUSTRY_LABELS.ecommerce[langCode];
+      return text
+        .replaceAll('{店铺名}', v.store)
+        .replaceAll('{客户名}', v.customer)
+        .replaceAll('{预约号码}', v.order)
+        .replaceAll('{订单号}', v.order)
+        .replaceAll('{天数}', v.days)
+        .replaceAll('{补偿}', v.offer)
+        .replaceAll('{行业}', ind);
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colorClass =
+        type === 'error'
+          ? 'bg-rose-600 text-white'
+          : type === 'info'
+          ? 'bg-slate-800 text-white'
+          : 'bg-emerald-600 text-white';
+      el.className = `toast-enter pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 ${colorClass}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, 2400);
+    }
+
+    async function copyToClipboard(text, successMsg = '已复制到剪贴板') {
+      if (!text) return;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        showToast(successMsg);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast('复制失败，请手动选择复制', 'error');
+        }
+        ta.remove();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function updateOrderFieldLabel() {
+      const isBooking = ['booking_confirm', 'booking_change', 'booking_cancel'].includes(state.scenario);
+      const labelEl = document.getElementById('var-order-label');
+      const inputEl = document.getElementById('var-order');
+      if (labelEl) labelEl.textContent = isBooking ? '预约号码 {预约号码}' : '订单号 {订单号}';
+      if (inputEl) inputEl.placeholder = isBooking ? '预约号码' : '订单编号';
+    }
+
+    function renderScenarioPills() {
+      const select = document.getElementById('select-scenario');
+      if (!select) return;
+      select.innerHTML = SCENARIOS.map((sc) =>
+        `<option value="${sc.id}" ${sc.id === state.scenario ? 'selected' : ''}>${sc.label}</option>`
+      ).join('');
+      updateOrderFieldLabel();
+    }
+
+    function renderLangSelector() {
+      const container = document.getElementById('lang-selector');
+      container.innerHTML = LANGUAGES.map((lang) => {
+        const selected = state.selectedLangs.includes(lang.code);
+        return `
+          <button type="button" data-lang="${lang.code}" class="px-3 py-1.5 rounded-full text-xs font-medium border transition flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+            selected
+              ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm'
+              : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-300'
+          }">
+            <span>${lang.flag}</span>
+            <span>${lang.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('button[data-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const code = btn.dataset.lang;
+          if (state.selectedLangs.includes(code)) {
+            if (state.selectedLangs.length === 1) {
+              showToast('请至少保留一种目标语言', 'info');
+              return;
+            }
+            state.selectedLangs = state.selectedLangs.filter((c) => c !== code);
+          } else {
+            state.selectedLangs.push(code);
+          }
+          renderLangSelector();
+          renderTranslationCards();
+        });
+      });
+    }
+
+    function buildPresetText(langCode) {
+      const bank = TEMPLATE_BANK[state.scenario]?.[state.tone];
+      if (!bank) return '';
+      let text = bank[langCode] || bank.zh || '';
+      const addClosing = document.getElementById('opt-closing').checked;
+      const addFollowup = document.getElementById('opt-followup').checked;
+      if (addClosing && CLOSINGS[langCode]) text += CLOSINGS[langCode];
+      if (addFollowup && FOLLOWUPS[langCode]) text += FOLLOWUPS[langCode];
+      const addFooter = document.getElementById('opt-store-footer')?.checked;
+      if (addFooter) {
+        const footer = buildStoreFooter(langCode);
+        if (footer) text += '\n\n' + footer;
+      }
+      return text;
+    }
+
+    function generateFromPreset() {
+      state.tone = document.getElementById('select-tone').value;
+      state.industry = (state.profile && state.profile.category) || 'dining';
+      updateOrderFieldLabel();
+      state.masterRaw = buildPresetText('zh');
+
+      const masterEl = document.getElementById('master-text');
+      masterEl.value = replaceVars(state.masterRaw, 'zh');
+      updateMasterCharCount();
+
+      LANGUAGES.forEach((lang) => {
+        state.translations[lang.code] = {
+          raw: buildPresetText(lang.code),
+          source: 'preset',
+        };
+      });
+
+      renderTranslationCards();
+    }
+
+    function updateMasterCharCount() {
+      const len = document.getElementById('master-text').value.length;
+      document.getElementById('master-char-count').textContent = `${len} 字`;
+    }
+
+    function renderTranslationCards() {
+      const container = document.getElementById('translation-cards');
+      const visibleLangs = LANGUAGES.filter((l) => state.selectedLangs.includes(l.code));
+
+      container.innerHTML = visibleLangs
+        .map((lang) => {
+          const entry = state.translations[lang.code] || { raw: '', source: 'preset' };
+          const displayText = replaceVars(entry.raw, lang.code);
+          const badge =
+            entry.source === 'preset'
+              ? '<span class="px-1.5 py-0.5 text-[10px] rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium">精选译文</span>'
+              : entry.source === 'api'
+              ? '<span class="px-1.5 py-0.5 text-[10px] rounded-md bg-sky-50 text-sky-700 border border-sky-200 font-medium">在线翻译</span>'
+              : '<span class="px-1.5 py-0.5 text-[10px] rounded-md bg-amber-50 text-amber-700 border border-amber-200 font-medium">手动微调</span>';
+
+          return `
+            <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col gap-2.5 hover:border-indigo-200 transition">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-lg leading-none">${lang.flag}</span>
+                  <div class="min-w-0">
+                    <h3 class="text-sm font-semibold text-slate-900 truncate">${lang.name} <span class="text-xs font-normal text-slate-400">${lang.native}</span></h3>
+                  </div>
+                </div>
+                ${badge}
+              </div>
+
+              <textarea data-card-lang="${lang.code}" rows="6" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white resize-y">${escapeHtml(displayText)}</textarea>
+
+              <div class="flex items-center justify-between pt-0.5">
+                <span data-count-lang="${lang.code}" class="text-[11px] text-slate-400">${displayText.length} 字符</span>
+                <button type="button" data-copy-lang="${lang.code}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-xs font-medium transition flex items-center gap-1">
+                  <i data-lucide="copy" class="w-3 h-3"></i>
+                  复制
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('textarea[data-card-lang]').forEach((ta) => {
+        ta.addEventListener('input', () => {
+          const code = ta.dataset.cardLang;
+          state.translations[code] = {
+            raw: ta.value,
+            source: 'manual',
+          };
+          const countEl = container.querySelector(`[data-count-lang="${code}"]`);
+          if (countEl) countEl.textContent = `${ta.value.length} 字符`;
+        });
+      });
+
+      container.querySelectorAll('button[data-copy-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const code = btn.dataset.copyLang;
+          const lang = LANGUAGES.find((l) => l.code === code);
+          const ta = container.querySelector(`textarea[data-card-lang="${code}"]`);
+          if (ta) copyToClipboard(ta.value, `已复制 ${lang ? lang.name : code} 译文`);
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function translateCustomText() {
+      const sourceText = document.getElementById('master-text').value.trim();
+      if (!sourceText) {
+        showToast('请先在左侧输入中文内容', 'info');
+        return;
+      }
+
+      if (state.isTranslating) return;
+      state.isTranslating = true;
+
+      const statusBar = document.getElementById('translation-status');
+      const statusText = document.getElementById('translation-status-text');
+      const btn = document.getElementById('btn-translate-custom');
+      statusBar.classList.remove('hidden');
+      btn.disabled = true;
+      btn.classList.add('opacity-70');
+
+      const targets = LANGUAGES.filter((l) => state.selectedLangs.includes(l.code));
+      let successCount = 0;
+      let failCount = 0;
+
+      // Protect variable placeholders so the API doesn't translate variable tokens
+      const tokens = ['{店铺名}', '{客户名}', '{预约号码}', '{订单号}', '{天数}', '{补偿}', '{行业}'];
+      let protectedText = sourceText;
+      tokens.forEach((tok, idx) => {
+        protectedText = protectedText.replaceAll(tok, `__V${idx}__`);
+      });
+
+      for (const lang of targets) {
+        statusText.textContent = `正在翻译：${lang.name} (${successCount + failCount + 1}/${targets.length})...`;
+        try {
+          const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(protectedText)}&langpair=zh-CN|${encodeURIComponent(lang.apiCode)}`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          let translated = data?.responseData?.translatedText;
+          if (!translated) throw new Error('Empty translation');
+
+          // Restore variable tokens
+          tokens.forEach((tok, idx) => {
+            translated = translated.replace(new RegExp(`__\\s*V${idx}\\s*__`, 'gi'), tok);
+          });
+
+          state.translations[lang.code] = { raw: translated, source: 'api' };
+          successCount++;
+        } catch (err) {
+          failCount++;
+        }
+      }
+
+      state.isTranslating = false;
+      statusBar.classList.add('hidden');
+      btn.disabled = false;
+      btn.classList.remove('opacity-70');
+      renderTranslationCards();
+
+      if (successCount > 0 && failCount === 0) {
+        showToast(`已完成 ${successCount} 种语言的在线翻译`);
+      } else if (successCount > 0) {
+        showToast(`成功 ${successCount} 种，${failCount} 种翻译失败，可手动修改`, 'info');
+      } else {
+        showToast('在线翻译服务暂时不可用，请使用预设模板或手动微调', 'error');
+      }
+    }
+
+    function copyAllLanguages() {
+      const master = document.getElementById('master-text').value.trim();
+      const parts = [`【简体中文】\n${master}`];
+      state.selectedLangs.forEach((code) => {
+        const lang = LANGUAGES.find((l) => l.code === code);
+        const ta = document.querySelector(`textarea[data-card-lang="${code}"]`);
+        if (lang && ta && ta.value.trim()) {
+          parts.push(`【${lang.name} / ${lang.native}】\n${ta.value.trim()}`);
+        }
+      });
+      copyToClipboard(parts.join('\n\n'), `已复制中文 + ${state.selectedLangs.length} 种外语话术`);
+    }
+
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+    }
+
+    function exportTxt() {
+      const scenarioObj = SCENARIOS.find((s) => s.id === state.scenario);
+      const master = document.getElementById('master-text').value.trim();
+      const lines = [
+        `商语通 · 多语言商家回复模板`,
+        `场景：${scenarioObj ? scenarioObj.label : state.scenario}`,
+        `导出时间：${new Date().toLocaleString('zh-CN')}`,
+        `==============================`,
+        `[简体中文]`,
+        master,
+        ``,
+      ];
+      state.selectedLangs.forEach((code) => {
+        const lang = LANGUAGES.find((l) => l.code === code);
+        const ta = document.querySelector(`textarea[data-card-lang="${code}"]`);
+        if (lang && ta) {
+          lines.push(`[${lang.name} / ${lang.native}]`);
+          lines.push(ta.value.trim());
+          lines.push(``);
+        }
+      });
+      downloadFile(`merchant-reply-${state.scenario}.txt`, lines.join('\n'), 'text/plain;charset=utf-8');
+      showToast('已导出 TXT 模板文件');
+    }
+
+    function saveCurrentTemplate() {
+      const masterText = document.getElementById('master-text').value.trim();
+      if (!masterText) {
+        showToast('模板内容为空，无法收藏', 'info');
+        return;
+      }
+      const scenarioObj = SCENARIOS.find((s) => s.id === state.scenario);
+      const translationsCopy = {};
+      state.selectedLangs.forEach((code) => {
+        const ta = document.querySelector(`textarea[data-card-lang="${code}"]`);
+        translationsCopy[code] = ta ? ta.value : '';
+      });
+
+      const item = {
+        id: 'tpl_' + Date.now(),
+        scenario: state.scenario,
+        scenarioLabel: scenarioObj ? scenarioObj.label : '自定义',
+        tone: state.tone,
+        zh: masterText,
+        langs: [...state.selectedLangs],
+        translations: translationsCopy,
+        createdAt: new Date().toLocaleString('zh-CN'),
+      };
+
+      state.saved.unshift(item);
+      persistSaved();
+      updateSavedBadge();
+      autoPushIfEnabled();
+      showToast('已收藏到「我的收藏」');
+    }
+
+    function updateSavedBadge() {
+      const count = state.saved.length;
+      document.getElementById('saved-count-badge').textContent = String(count);
+      const mobBadge = document.getElementById('mobile-saved-badge');
+      if (mobBadge) {
+        mobBadge.textContent = String(count);
+        mobBadge.classList.toggle('hidden', count === 0);
+      }
+      const expSaved = document.getElementById('export-saved-count');
+      if (expSaved) expSaved.textContent = `${count} 条记录`;
+    }
+
+    function renderSavedList() {
+      const container = document.getElementById('saved-list');
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = state.saved.filter((item) => {
+        if (!q) return true;
+        return (
+          item.scenarioLabel.toLowerCase().includes(q) ||
+          item.zh.toLowerCase().includes(q) ||
+          Object.values(item.translations || {}).some((t) => t.toLowerCase().includes(q))
+        );
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center space-y-2">
+            <i data-lucide="bookmark" class="w-8 h-8 text-slate-300 mx-auto"></i>
+            <p class="text-sm font-medium text-slate-600">${state.saved.length === 0 ? '还没有收藏的模板' : '没有匹配的收藏模板'}</p>
+            <p class="text-xs text-slate-400">${state.saved.length === 0 ? '在「模板生成」页点击「收藏」即可保存常用多语种话术' : '试试换个关键词搜索'}</p>
+          </div>
+        `;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((item) => {
+          const langBadges = (item.langs || [])
+            .map((code) => {
+              const lang = LANGUAGES.find((l) => l.code === code);
+              return lang ? `<span class="px-1.5 py-0.5 text-[10px] rounded bg-slate-100 text-slate-600">${lang.flag} ${lang.name}</span>` : '';
+            })
+            .join('');
+
+          return `
+            <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="px-2 py-0.5 text-xs rounded-lg bg-indigo-50 text-indigo-700 font-medium">${escapeHtml(item.scenarioLabel)}</span>
+                  <span class="text-[11px] text-slate-400 truncate">${escapeHtml(item.createdAt)}</span>
+                </div>
+                <button type="button" data-delete-id="${item.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="删除">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+              <p class="text-sm text-slate-700 line-clamp-3 leading-relaxed">${escapeHtml(item.zh)}</p>
+              <div class="flex flex-wrap gap-1.5">${langBadges}</div>
+              <div class="flex items-center gap-2 pt-1 border-t border-slate-100">
+                <button type="button" data-load-id="${item.id}" class="flex-1 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium transition">载入编辑</button>
+                <button type="button" data-copy-saved="${item.id}" class="py-1.5 px-3 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium transition">复制全部</button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('button[data-delete-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.deleteId;
+          state.saved = state.saved.filter((x) => x.id !== id);
+          persistSaved();
+          updateSavedBadge();
+          renderSavedList();
+          autoPushIfEnabled();
+          showToast('已删除收藏模板', 'info');
+        });
+      });
+
+      container.querySelectorAll('button[data-load-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = state.saved.find((x) => x.id === btn.dataset.loadId);
+          if (!item) return;
+          state.scenario = item.scenario;
+          state.tone = item.tone || 'friendly';
+          state.selectedLangs = [...(item.langs || ['en', 'ja'])];
+          document.getElementById('select-tone').value = state.tone;
+          document.getElementById('master-text').value = item.zh;
+          updateMasterCharCount();
+          Object.entries(item.translations || {}).forEach(([code, text]) => {
+            state.translations[code] = { raw: text, source: 'manual' };
+          });
+          switchTab('generator');
+          renderScenarioPills();
+          renderLangSelector();
+          renderTranslationCards();
+          showToast('已载入收藏模板');
+        });
+      });
+
+      container.querySelectorAll('button[data-copy-saved]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = state.saved.find((x) => x.id === btn.dataset.copySaved);
+          if (!item) return;
+          const parts = [`【简体中文】\n${item.zh}`];
+          (item.langs || []).forEach((code) => {
+            const lang = LANGUAGES.find((l) => l.code === code);
+            if (lang && item.translations?.[code]) {
+              parts.push(`【${lang.name} / ${lang.native}】\n${item.translations[code]}`);
+            }
+          });
+          copyToClipboard(parts.join('\n\n'), '已复制全部多语种内容');
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      const tabs = ['generator', 'review', 'promo', 'profile', 'saved'];
+      const activeCls = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-white text-indigo-700 shadow-sm flex items-center gap-1.5';
+      const idleCls = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-600 hover:text-slate-900 flex items-center gap-1.5';
+      tabs.forEach((t) => {
+        const btn = document.getElementById('tab-' + t);
+        const view = document.getElementById('view-' + t);
+        if (!btn || !view) return;
+        if (t === tab) {
+          view.classList.remove('hidden');
+          btn.className = activeCls;
+        } else {
+          view.classList.add('hidden');
+          btn.className = idleCls;
+        }
+      });
+      if (tab === 'saved') renderSavedList();
+      if (tab === 'review') analyzeAndGenerateReviewReply();
+      if (tab === 'promo') generatePromoCopy();
+      if (tab === 'profile') renderProfileForm();
+      document.querySelectorAll('#mobile-bottom-nav button[data-mobile-tab]').forEach((mb) => {
+        const isActive = mb.dataset.mobileTab === tab;
+        mb.classList.toggle('text-indigo-600', isActive);
+        mb.classList.toggle('font-semibold', isActive);
+        mb.classList.toggle('text-slate-500', !isActive);
+        mb.classList.toggle('font-medium', !isActive);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function bindEvents() {
+      document.getElementById('tab-generator').addEventListener('click', () => switchTab('generator'));
+      document.getElementById('tab-saved').addEventListener('click', () => switchTab('saved'));
+      document.querySelectorAll('#mobile-bottom-nav button[data-mobile-tab]').forEach((mb) => {
+        mb.addEventListener('click', () => switchTab(mb.dataset.mobileTab));
+      });
+
+      document.getElementById('btn-generate').addEventListener('click', () => {
+        generateFromPreset();
+        showToast('已生成中文模板并同步多语种译文');
+      });
+
+      document.getElementById('btn-random-preset').addEventListener('click', () => {
+        const tones = ['friendly', 'formal', 'warm', 'apologetic'];
+        const nextScenario = SCENARIOS[(SCENARIOS.findIndex((s) => s.id === state.scenario) + 1) % SCENARIOS.length].id;
+        const nextTone = tones[Math.floor(Math.random() * tones.length)];
+        state.scenario = nextScenario;
+        state.tone = nextTone;
+        document.getElementById('select-tone').value = nextTone;
+        renderScenarioPills();
+        generateFromPreset();
+      });
+
+      document.getElementById('select-tone').addEventListener('change', generateFromPreset);
+      document.getElementById('select-scenario').addEventListener('change', (e) => {
+        state.scenario = e.target.value;
+        generateFromPreset();
+      });
+      document.getElementById('btn-goto-profile')?.addEventListener('click', () => switchTab('profile'));
+      document.getElementById('btn-shortcut-review')?.addEventListener('click', () => switchTab('review'));
+      document.getElementById('opt-closing').addEventListener('change', generateFromPreset);
+      document.getElementById('opt-followup').addEventListener('change', generateFromPreset);
+      document.getElementById('opt-store-footer')?.addEventListener('change', generateFromPreset);
+
+      ['var-customer', 'var-order', 'var-days', 'var-offer', 'toggle-preview-vars'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', () => {
+          document.getElementById('master-text').value = replaceVars(state.masterRaw, 'zh');
+          updateMasterCharCount();
+          renderTranslationCards();
+        });
+      });
+
+      document.getElementById('master-text').addEventListener('input', (e) => {
+        state.masterRaw = e.target.value;
+        updateMasterCharCount();
+      });
+
+      document.querySelectorAll('button[data-insert]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const token = btn.dataset.insert;
+          const ta = document.getElementById('master-text');
+          const start = ta.selectionStart ?? ta.value.length;
+          const end = ta.selectionEnd ?? ta.value.length;
+          ta.value = ta.value.slice(0, start) + token + ta.value.slice(end);
+          state.masterRaw = ta.value;
+          ta.focus();
+          ta.setSelectionRange(start + token.length, start + token.length);
+          updateMasterCharCount();
+        });
+      });
+
+      document.getElementById('btn-translate-custom').addEventListener('click', translateCustomText);
+      document.getElementById('btn-copy-master').addEventListener('click', () => {
+        copyToClipboard(document.getElementById('master-text').value, '已复制中文主模板');
+      });
+      document.getElementById('btn-copy-all').addEventListener('click', copyAllLanguages);
+      document.getElementById('btn-export-txt').addEventListener('click', exportTxt);
+      document.getElementById('btn-save-template').addEventListener('click', saveCurrentTemplate);
+
+      document.getElementById('search-saved').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderSavedList();
+      });
+
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        if (state.saved.length === 0) {
+          showToast('暂无可导出的收藏模板', 'info');
+          return;
+        }
+        downloadFile('merchant-saved-templates.json', JSON.stringify(state.saved, null, 2), 'application/json;charset=utf-8');
+        showToast('已导出 JSON 备份');
+      });
+    }
+
+
+    // ================= Smart Review Reply Engine (JP-first) =================
+    const REVIEW_SAMPLES = {
+      pos: {
+        stars: 5,
+        text: 'スタッフの方の対応がとても親切で、部屋も清潔で快適に過ごせました。駅からも近くアクセス最高です。また利用したいです！',
+      },
+      neu: {
+        stars: 3,
+        text: '料理はとても美味しかったのですが、週末で待ち時間が少し長かったです。雰囲気は良かったので次は平日に伺いたいです。',
+      },
+      neg: {
+        stars: 1,
+        text: '夜中に隣の部屋の騒音がうるさく眠れませんでした。また、チェックイン時の対応も冷たく感じられ残念でした。',
+      },
+      cancel: {
+        stars: 2,
+        text: '急な都合で予約をキャンセルした際、手続きや返金の説明が少し分かりにくくて困りました。改善してほしいです。',
+      },
+      raw_google: {
+        stars: null,
+        text: '佐藤健太\nローカルガイド · 24件のクチコミ\n★★★★☆ 2週間前\nお料理がとても美味しかったです。スタッフも親切でした。ただ、週末だったので待ち時間が少し長かったです。\nいいね！ 共有',
+      },
+    };
+
+    function parseRawPlatformReview(raw) {
+      const result = { stars: null, starSource: '', author: '', platform: '', cleaned: raw, noiseRemoved: false };
+      if (!raw || !raw.trim()) return result;
+
+      // Detect platform
+      if (/ローカルガイド|Local Guide|Google による翻訳|クチコミ/i.test(raw)) result.platform = 'Google Maps';
+      else if (/食べログ|昼の点数|夜の点数|使った金額/i.test(raw)) result.platform = '食べログ';
+      else if (/楽天トラベル|プラン名|部屋タイプ/i.test(raw)) result.platform = '楽天トラベル';
+      else if (/Booking\.com|クチコミスコア|Good:|Bad:/i.test(raw)) result.platform = 'Booking.com';
+      else if (/携程|点评|超赞|非常满意/i.test(raw)) result.platform = '携程/点评';
+
+      // Detect star rating from symbols (e.g. ★★★★☆)
+      const starBlock = raw.match(/[★⭐]{1,5}/);
+      if (starBlock) {
+        result.stars = Math.min(5, Math.max(1, starBlock[0].length));
+        result.starSource = '星级符号';
+      }
+      // Numeric rating (e.g. 4.5, 3/5, 評価：2, 5 out of 5, 4つ星, 5点)
+      if (!result.stars) {
+        const numMatch = raw.match(/(?:評価|総合|スコア|评分|Rating|Score)?[:：\s]*([1-5](?:\.\d)?)\s*(?:\/\s*5|out of 5|つ星|星|点|分)/i);
+        if (numMatch) {
+          result.stars = Math.min(5, Math.max(1, Math.round(parseFloat(numMatch[1]))));
+          result.starSource = '评分数字';
+        }
+      }
+      // Sentiment fallback when pasting pure text without stars
+      if (!result.stars) {
+        const negHits = /最悪|ひどい|二度と|不満|冷たい|うるさい|汚い|眠れ|困り|残念|差评|太差|失望|糟糕|awful|terrible|worst/i.test(raw);
+        const midHits = /ただ、|しかし|少し|もう少|改善|一般|还行|有点|一般般|however|slightly|okay/i.test(raw);
+        const posHits = /最高|とても美味|大変満足|また利用|親切|ありがとう|很好|非常满意|推荐|great|excellent|wonderful|amazing/i.test(raw);
+        if (negHits && !posHits) {
+          result.stars = 1;
+          result.starSource = '语义推断';
+        } else if (negHits && posHits) {
+          result.stars = 2;
+          result.starSource = '语义推断';
+        } else if (midHits && posHits) {
+          result.stars = 3;
+          result.starSource = '语义推断';
+        } else if (posHits) {
+          result.stars = 5;
+          result.starSource = '语义推断';
+        }
+      }
+
+      // Detect reviewer name (e.g. 投稿者：〇〇 or first short line before ローカルガイド/クチコミ)
+      const authorMatch = raw.match(/(?:投稿者|ユーザー|By|作者)[:：\s]*([^\n\r・·,，]{1,18})/i);
+      if (authorMatch) {
+        result.author = authorMatch[1].trim().replace(/[さ様]$/, '');
+      } else {
+        const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        if (lines.length >= 2 && /ローカルガイド|Local Guide|件のクチコミ|reviews|投稿|点评/i.test(lines[1])) {
+          const candidate = lines[0].replace(/様$/, '').trim();
+          if (candidate.length >= 1 && candidate.length <= 16 && !/[★☆⭐]/.test(candidate)) {
+            result.author = candidate;
+          }
+        }
+      }
+
+      // Strip typical platform UI noise lines
+      const noiseLineRe = /^(?:ローカルガイド.*|Local Guide.*|.*件のクチコミ.*|.*reviews.*|いいね！?.*|共有.*|Share.*|Like.*|翻訳.*|Translate.*|Google による翻訳.*|\d+\s*(?:日|週間|か月|ヶ月|年|days?|weeks?|months?|years?)\s*(?:前|ago).*|[★☆⭐\s\d\.]+(?:\s*(?:日|週間|か月|ヶ月|年)\s*前)?)$/i;
+      const lines = raw.split(/\r?\n/);
+      const kept = lines.filter((line, idx) => {
+        const t = line.trim();
+        if (!t) return false;
+        if (idx === 0 && result.author && t.replace(/様$/, '') === result.author) {
+          result.noiseRemoved = true;
+          return false;
+        }
+        if (noiseLineRe.test(t)) {
+          result.noiseRemoved = true;
+          return false;
+        }
+        return true;
+      });
+      if (kept.length > 0) result.cleaned = kept.join('\n');
+      return result;
+    }
+
+    function applyParsedReviewAndGenerate(showNotice = true) {
+      const raw = (document.getElementById('review-input')?.value || '');
+      const parsed = parseRawPlatformReview(raw);
+      const infoEl = document.getElementById('review-parse-info');
+      const badges = [];
+
+      if (parsed.platform) badges.push(`<span>来源：<strong>${escapeHtml(parsed.platform)}</strong></span>`);
+      if (parsed.stars) {
+        state.reviewStars = parsed.stars;
+        renderReviewStars();
+        badges.push(`<span>已自动识别 <strong>${parsed.stars} 星</strong>（${parsed.starSource}）</span>`);
+      }
+      if (parsed.author) {
+        const custEl = document.getElementById('review-customer');
+        if (custEl && !custEl.value.trim()) {
+          custEl.value = parsed.author;
+        }
+        badges.push(`<span>昵称：<strong>${escapeHtml(parsed.author)}</strong></span>`);
+      }
+      if (parsed.noiseRemoved) {
+        badges.push(`<span>已自动过滤平台日期/按钮杂讯</span>`);
+      }
+
+      if (infoEl) {
+        if (badges.length > 0 && raw.trim()) {
+          infoEl.innerHTML = `<i data-lucide="wand-2" class="w-3.5 h-3.5 text-indigo-600 shrink-0"></i>` + badges.join('<span class="text-indigo-300">|</span>');
+          infoEl.classList.remove('hidden');
+          if (window.lucide) lucide.createIcons();
+        } else {
+          infoEl.classList.add('hidden');
+        }
+      }
+
+      analyzeAndGenerateReviewReply(parsed.cleaned);
+      if (showNotice && raw.trim()) {
+        showToast(parsed.stars ? `已自动识别 ${parsed.stars} 星评论并生成多语回复` : '已分析评论并生成日语敬语及多语回复');
+      }
+    }
+
+    const STAR_LABELS = {
+      5: '5 星 · 非常满意',
+      4: '4 星 · 比较满意',
+      3: '3 星 · 一般/中评',
+      2: '2 星 · 不太满意',
+      1: '1 星 · 差评/紧急安抚',
+    };
+
+    const REVIEW_RULES = [
+      {
+        id: 'staff_good', type: 'pos', label: '服务亲切',
+        regex: /親切|丁寧|感じ.?良|対応.?良|笑顔|おもてなし|热情|态度好|友好|亲切|friendly|kind|helpful|polite|친절/i,
+        ja: 'スタッフの対応につきましてお褒めのお言葉をいただき、大変嬉しく存じます。',
+        zh: '很高兴我们的服务态度获得了您的肯定。',
+        en: 'We are delighted that our staff made a warm impression on you.',
+        ko: '직원들의 응대에 좋은 말씀을 남겨주셔서 진심으로 기쁩니다.',
+        tw: '很高興我們的服務態度獲得了您的肯定。',
+      },
+      {
+        id: 'clean_good', type: 'pos', label: '环境整洁',
+        regex: /清潔|きれい|綺麗|ピカピカ|整洁|干净|卫生|clean|spotless|tidy|청결|깨끗/i,
+        ja: '館内・お部屋の清潔さにもご満足いただけて安心いたしました。',
+        zh: '得知环境与房间的整洁度让您感到满意，我们倍感欣慰。',
+        en: 'We are glad you were pleased with the cleanliness.',
+        ko: '객실과 공간의 청결함에 만족해 주셔서 감사합니다.',
+        tw: '得知環境與房間的整潔度讓您感到滿意，我們倍感欣慰。',
+      },
+      {
+        id: 'food_good', type: 'pos', label: '餐品美味',
+        regex: /美味|おいし|うま|絶品|最高.?味|好吃|美味|味道不错|delicious|tasty|yummy|맛있/i,
+        ja: 'お料理をお口に召していただけたとのこと、調理スタッフ一同の励みになります。',
+        zh: '很高兴餐品符合您的口味，这对厨房团队是莫大的鼓励。',
+        en: 'We are thrilled that you enjoyed the food.',
+        ko: '음식이 입맛에 맞으셨다니 주방 팀에도 큰 힘이 됩니다.',
+        tw: '很高興餐點符合您的口味，這對廚房團隊是莫大的鼓勵。',
+      },
+      {
+        id: 'location_good', type: 'pos', label: '位置便利',
+        regex: /駅.?近|アクセス|立地|便利|交通|方便|位置好|location|convenient|close to|역.?가까/i,
+        ja: '立地やアクセスの良さをお役立ていただけたようで幸いです。',
+        zh: '很高兴便利的地理位置为您的行程带来了帮助。',
+        en: 'We are glad our convenient location worked well for you.',
+        ko: '편리한 위치가 일정에 도움이 되셨다니 다행입니다.',
+        tw: '很高興便利的地理位置為您的行程帶來了幫助。',
+      },
+      {
+        id: 'value_good', type: 'pos', label: '性价比高',
+        regex: /コスパ|お得|安い|リーズナブル|性价比|划算|value|affordable|worth|가성비/i,
+        ja: 'コストパフォーマンスにご満足いただけたことも大変光栄です。',
+        zh: '非常荣幸您认可我们的性价比。',
+        en: 'Thank you for appreciating the value we offer.',
+        ko: '가성비에도 만족해 주셔서 매우 영광입니다.',
+        tw: '非常榮幸您認可我們的性價比。',
+      },
+      {
+        id: 'vibe_good', type: 'pos', label: '氛围舒适',
+        regex: /雰囲気|景色|眺望|快適|落ち着|居心地|环境|氛围|舒适|舒服|atmosphere|view|comfortable|cozy|분위기|편안/i,
+        ja: '快適にお過ごしいただけたとのこと、何よりでございます。',
+        zh: '得知您度过了舒适愉快的时光，我们非常开心。',
+        en: 'We are happy that you enjoyed a comfortable atmosphere.',
+        ko: '편안한 시간을 보내셨다니 무엇보다 기쁩니다.',
+        tw: '得知您度過了舒適愉快的時光，我們非常開心。',
+      },
+      {
+        id: 'wait_bad', type: 'neg', label: '等候时间长',
+        regex: /待ち時間|待たされ|遅い|提供.?遅|行列|慢|等太久|排队|wait|slow|delay|기다|느리/i,
+        ja: 'お待ち時間が長くなってしまい、大変ご不便をおかけいたしました。オペレーションの見直しと案内改善に努めてまいります。',
+        zh: '对于让您久等表示歉意，我们将优化流程与接待效率以减少等待时间。',
+        en: 'We sincerely apologize for the wait and are working to improve our service speed.',
+        ko: '대기 시간이 길어 불편을 드려 죄송합니다. 운영 효율을 개선해 나가겠습니다.',
+        tw: '對於讓您久等表示歉意，我們將優化流程與接待效率以減少等待時間。',
+      },
+      {
+        id: 'noise_bad', type: 'neg', label: '噪音/隔音',
+        regex: /騒音|うるさい|声.?響|眠れ|音.?気|吵|隔音|睡不着|noisy|noise|loud|시끄|소음/i,
+        ja: '周囲の物音でお休みのお邪魔をしてしまい、誠に申し訳ございませんでした。巡回や防音対策の強化を検討いたします。',
+        zh: '对于噪音影响您的休息我们深表歉意，今后将加强隔音检查与时段管理。',
+        en: 'We deeply apologize for the noise disturbance and will strengthen our quiet-hours checks.',
+        ko: '소음으로 휴식을 방해해 드려 진심으로 사과드립니다. 방음 및 소음 관리를 강화하겠습니다.',
+        tw: '對於噪音影響您的休息我們深表歉意，今後將加強隔音檢查與時段管理。',
+      },
+      {
+        id: 'staff_bad', type: 'neg', label: '接待/态度',
+        regex: /対応.?悪|冷たい|不親切|無愛想|態度|态度差|冷漠|服务差|rude|cold|unfriendly|불친절|태도/i,
+        ja: '私どもの応対が行き届かず、ご不快な思いをさせてしまいましたことを深くお詫び申し上げます。スタッフ教育を徹底いたします。',
+        zh: '因我们的接待不够周到让您感到不快，谨致以诚挚歉意，我们将加强员工培训。',
+        en: 'We apologize if our service felt unwelcoming; we will reinforce our staff training.',
+        ko: '응대가 미흡해 불쾌감을 드려 깊이 사과드립니다. 직원 교육을 철저히 하겠습니다.',
+        tw: '因我們的接待不夠周到讓您感到不快，謹致以誠摯歉意，我們將加強員工培訓。',
+      },
+      {
+        id: 'clean_bad', type: 'neg', label: '清洁问题',
+        regex: /汚|汚れ|ホコリ|臭い|髪の毛|脏|灰尘|异味|不干净|dirty|smell|dust|stain|더럽|냄새/i,
+        ja: '清掃の不備によりご不快な思いをおかけし誠に申し訳ございません。清掃手順と最終チェック体制を直ちに強化いたします。',
+        zh: '对清洁工作存在疏漏给您带来不便深感抱歉，我们已立即强化保洁与复查标准。',
+        en: 'We are very sorry about the cleanliness issue and have reinforced our inspection standards.',
+        ko: '청소 미흡으로 불편을 드려 죄송합니다. 청소 및 점검 절차를 즉시 강화하겠습니다.',
+        tw: '對清潔工作存在疏漏給您帶來不便深感抱歉，我們已立即強化保潔與複查標準。',
+      },
+      {
+        id: 'cancel_bad', type: 'neg', label: '预约/取消/退款',
+        regex: /予約|キャンセル|返金|変更|説明.?分かり|预约|取消|退款|不清楚|cancel|refund|booking|reservation|예약|취소|환불/i,
+        ja: 'ご予約・キャンセルおよびご返金のご案内が分かりづらく、ご不便をおかけいたしました。案内文面とサポート体制を見直し改善してまいります。',
+        zh: '对于预约、取消或退款说明不够清晰给您造成困扰，我们深表歉意，将优化指引流程。',
+        en: 'We apologize for any confusion regarding booking, cancellation, or refund procedures, and will clarify our guidance.',
+        ko: '예약·취소 및 환불 안내가 부족해 불편을 드려 죄송합니다. 안내 절차를 개선하겠습니다.',
+        tw: '對於預約、取消或退款說明不夠清晰給您造成困擾，我們深表歉意，將優化指引流程。',
+      },
+      {
+        id: 'room_bad', type: 'neg', label: '空间/设施',
+        regex: /狭い|古い|エアコン|Wi-Fi|wifi|設備|故障|小|旧|空调|设施|small|old|broken|narrow|좁|시설/i,
+        ja: '設備や空間面でご期待に添えなかった点につきまして、今後の点検および改善課題として真摯に受け止めてまいります。',
+        zh: '关于空间或设施未能完全满足您的期待，我们将作为重点改善项持续检查与升级。',
+        en: 'We appreciate your note regarding the room/facilities and will prioritize inspection and improvements.',
+        ko: '공간 및 시설 면에서 기대에 미치지 못한 부분은 향후 개선 과제로 삼겠습니다.',
+        tw: '關於空間或設施未能完全滿足您的期待，我們將作為重點改善項持續檢查與升級。',
+      },
+    ];
+
+    function renderReviewStars() {
+      const container = document.getElementById('review-stars');
+      if (!container) return;
+      container.querySelectorAll('button[data-star]').forEach((btn) => {
+        const s = Number(btn.dataset.star);
+        const icon = btn.querySelector('i, svg');
+        if (!icon) return;
+        if (s <= state.reviewStars) {
+          icon.classList.add('fill-amber-400', 'text-amber-400');
+          icon.classList.remove('text-slate-300');
+        } else {
+          icon.classList.remove('fill-amber-400', 'text-amber-400');
+          icon.classList.add('text-slate-300');
+        }
+      });
+      const labelEl = document.getElementById('review-star-label');
+      if (labelEl) labelEl.textContent = STAR_LABELS[state.reviewStars] || `${state.reviewStars} 星`;
+    }
+
+    function analyzeAndGenerateReviewReply(overrideText) {
+      const rawText = (document.getElementById('review-input')?.value || '').trim();
+      const text = (typeof overrideText === 'string' && overrideText.trim()) ? overrideText.trim() : rawText;
+      const stars = state.reviewStars;
+      const store = (document.getElementById('review-store')?.value || '').trim() || '当店';
+      const customerInput = (document.getElementById('review-customer')?.value || '').trim();
+      const tone = document.getElementById('review-tone')?.value || 'polite';
+
+      const custJa = customerInput ? `${customerInput}様` : 'お客様';
+      const custZh = customerInput ? `${customerInput}` : '尊敬的顾客';
+      const custEn = customerInput ? customerInput : 'Valued Guest';
+      const custKo = customerInput ? `${customerInput}님` : '고객님';
+
+      const matched = REVIEW_RULES.filter((r) => r.regex.test(text));
+      const posHits = matched.filter((r) => r.type === 'pos');
+      const negHits = matched.filter((r) => r.type === 'neg');
+
+      // Render tags
+      const tagsEl = document.getElementById('review-tags');
+      if (tagsEl) {
+        if (matched.length === 0) {
+          tagsEl.innerHTML = `<span class="px-2 py-0.5 text-[11px] rounded-full bg-slate-100 text-slate-500">未检测到特定关键词，已按 ${stars} 星情感策略生成通用礼貌回复</span>`;
+        } else {
+          tagsEl.innerHTML = matched.map((m) => {
+            const cls = m.type === 'pos'
+              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+              : 'bg-rose-50 text-rose-700 border-rose-200';
+            const icon = m.type === 'pos' ? '✓' : '⚠';
+            return `<span class="px-2 py-0.5 text-[11px] rounded-full border font-medium ${cls}">${icon} ${m.label}</span>`;
+          }).join('');
+        }
+      }
+
+      const stratEl = document.getElementById('review-strategy');
+      if (stratEl) {
+        if (stars >= 4) {
+          stratEl.textContent = '策略：先真诚致谢 → 呼应客人夸赞的具体细节 → 欢迎再次光临（提升复购与口碑）。';
+        } else if (stars === 3) {
+          stratEl.textContent = '策略：感谢宝贵反馈 → 肯定满意之处并诚恳回应不足 → 表明具体改进方向。';
+        } else {
+          stratEl.textContent = '策略：第一时间诚恳致歉（绝不辩解）→ 针对具体痛点提出整改动作 → 邀请私下联系妥善补救。';
+        }
+      }
+
+      // Build JA, ZH, EN, KO, TW
+      const pick = (lang) => {
+        const lines = [];
+        const isFormal = tone === 'formal';
+        const isWarm = tone === 'warm';
+
+        if (lang === 'ja') {
+          if (stars >= 4) {
+            lines.push(isWarm
+              ? `${custJa}、${store}へ温かいご評価をお寄せいただき本当にありがとうございます！`
+              : `${custJa}、この度は${store}をご利用いただき、誠にありがとうございます。`);
+          } else if (stars === 3) {
+            lines.push(`${custJa}、この度は${store}をご利用いただき、貴重なご感想をお寄せくださりありがとうございます。`);
+          } else {
+            lines.push(isFormal
+              ? `${custJa}、この度は${store}のご利用に際し、多大なるご不快とご迷惑をおかけいたしましたことを深くお詫び申し上げます。`
+              : `${custJa}、この度は${store}のご利用で残念な思いをおかけしてしまい、誠に申し訳ございません。`);
+          }
+          posHits.forEach((h) => lines.push(h.ja));
+          negHits.forEach((h) => lines.push(h.ja));
+          if (posHits.length === 0 && negHits.length === 0) {
+            lines.push(stars >= 4
+              ? 'ご満足いただけたご様子を拝見し、スタッフ一同大変嬉しく思っております。'
+              : '頂戴いたしましたご意見は真摯に受け止め、サービスの改善に活かしてまいります。');
+          }
+          if (stars >= 4) {
+            lines.push(isWarm
+              ? `また${custJa}にお会いできる日を、スタッフ一同心より楽しみにお待ちしております！`
+              : `またのご利用を${store}スタッフ一同、心よりお待ち申し上げております。`);
+          } else if (stars === 3) {
+            lines.push(`次回はさらにご満足いただけるよう努めてまいります。またのお越しをお待ちしております。`);
+          } else {
+            lines.push(`差し支えなければ詳細をお伺いし、誠意をもって対応させていただければ幸いです。何卒よろしくお願い申し上げます。`);
+          }
+          return lines.join('\n');
+        }
+
+        if (lang === 'zh' || lang === 'tw') {
+          const isTw = lang === 'tw';
+          if (stars >= 4) {
+            lines.push(isTw
+              ? `${custZh}，非常感謝您選擇${store}並留下好評！`
+              : `${custZh}，非常感谢您选择${store}并留下好评！`);
+          } else if (stars === 3) {
+            lines.push(isTw
+              ? `${custZh}，感謝您光臨${store}並分享寶貴的意見。`
+              : `${custZh}，感谢您光临${store}并分享宝贵的意见。`);
+          } else {
+            lines.push(isTw
+              ? `${custZh}，對於這次在${store}給您帶來不佳的體驗，我們深表歉意。`
+              : `${custZh}，对于这次在${store}给您带来不佳的体验，我们深表歉意。`);
+          }
+          posHits.forEach((h) => lines.push(isTw ? h.tw : h.zh));
+          negHits.forEach((h) => lines.push(isTw ? h.tw : h.zh));
+          if (posHits.length === 0 && negHits.length === 0) {
+            lines.push(stars >= 4
+              ? (isTw ? '很高興能為您帶來愉快的體驗，這對我們全體團隊是最大的鼓勵。' : '很高兴能为您带来愉快的体验，这对我们全体团队是最大的鼓励。')
+              : (isTw ? '我們會認真聽取您的建議，持續提升服務品質。' : '我们会认真听取您的建议，持续提升服务品质。'));
+          }
+          if (stars >= 4) {
+            lines.push(isTw ? '期待您的再次光臨！' : '期待您的再次光临！');
+          } else if (stars === 3) {
+            lines.push(isTw ? '期待下次能為您提供更令人滿意的體驗！' : '期待下次能为您提供更令人满意的体验！');
+          } else {
+            lines.push(isTw ? '如方便請私訊告知詳情，我們將竭誠為您跟進處理。' : '如方便请私信告知详情，我们将竭诚为您跟进处理。');
+          }
+          return lines.join('\n');
+        }
+
+        if (lang === 'en') {
+          if (stars >= 4) lines.push(`Dear ${custEn}, thank you so much for visiting ${store} and sharing your wonderful review!`);
+          else if (stars === 3) lines.push(`Dear ${custEn}, thank you for visiting ${store} and for your honest feedback.`);
+          else lines.push(`Dear ${custEn}, we sincerely apologize for your disappointing experience at ${store}.`);
+          posHits.forEach((h) => lines.push(h.en));
+          negHits.forEach((h) => lines.push(h.en));
+          if (posHits.length === 0 && negHits.length === 0) {
+            lines.push(stars >= 4
+              ? 'We are glad you had a great experience with us.'
+              : 'We take your feedback seriously and will use it to improve.');
+          }
+          lines.push(stars >= 4
+            ? 'We look forward to welcoming you back soon!'
+            : stars === 3
+            ? 'We hope to offer you an even better experience next time.'
+            : 'Please feel free to contact us directly so we can make this right.');
+          return lines.join('\n');
+        }
+
+        if (lang === 'ko') {
+          if (stars >= 4) lines.push(`${custKo}, ${store}을 이용해 주시고 좋은 후기 남겨주셔서 진심으로 감사합니다!`);
+          else if (stars === 3) lines.push(`${custKo}, ${store}을 찾아주시고 소중한 의견 남겨주셔서 감사합니다.`);
+          else lines.push(`${custKo}, 이번 ${store} 이용에 있어 불편을 드려 진심으로 사과드립니다.`);
+          posHits.forEach((h) => lines.push(h.ko));
+          negHits.forEach((h) => lines.push(h.ko));
+          if (posHits.length === 0 && negHits.length === 0) {
+            lines.push(stars >= 4
+              ? '만족스러운 시간을 보내셨다니 저희 모두가 기쁩니다.'
+              : '남겨주신 소중한 의견을 바탕으로 서비스 개선에 힘쓰겠습니다.');
+          }
+          lines.push(stars >= 4
+            ? '다음에도 꼭 다시 찾아주세요!'
+            : stars === 3
+            ? '다음 방문에는 더 나은 경험으로 보답하겠습니다.'
+            : '불편하셨던 점을 직접 말씀해 주시면 성심껏 도와드리겠습니다.');
+          return lines.join('\n');
+        }
+        return '';
+      };
+
+      const jaText = pick('ja');
+      document.getElementById('review-out-ja').value = jaText;
+      document.getElementById('review-out-zh').value = pick('zh');
+      document.getElementById('review-out-en').value = pick('en');
+      document.getElementById('review-out-ko').value = pick('ko');
+      document.getElementById('review-out-tw').value = pick('tw');
+      document.getElementById('review-ja-count').textContent = `${jaText.length} 字`;
+    }
+
+    function bindReviewEvents() {
+      document.getElementById('tab-review').addEventListener('click', () => switchTab('review'));
+
+      document.querySelectorAll('#review-stars button[data-star]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.reviewStars = Number(btn.dataset.star);
+          renderReviewStars();
+          analyzeAndGenerateReviewReply();
+        });
+      });
+
+      document.getElementById('review-input').addEventListener('paste', () => {
+        setTimeout(() => applyParsedReviewAndGenerate(true), 60);
+      });
+
+      document.querySelectorAll('button[data-sample]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sample = REVIEW_SAMPLES[btn.dataset.sample];
+          if (!sample) return;
+          document.getElementById('review-input').value = sample.text;
+          if (sample.stars === null) {
+            document.getElementById('review-customer').value = '';
+            applyParsedReviewAndGenerate(true);
+          } else {
+            state.reviewStars = sample.stars;
+            renderReviewStars();
+            applyParsedReviewAndGenerate(false);
+          }
+        });
+      });
+
+      document.getElementById('btn-clear-review').addEventListener('click', () => {
+        document.getElementById('review-input').value = '';
+        document.getElementById('review-customer').value = '';
+        document.getElementById('review-parse-info')?.classList.add('hidden');
+        analyzeAndGenerateReviewReply();
+      });
+
+      document.getElementById('btn-analyze-review').addEventListener('click', () => {
+        applyParsedReviewAndGenerate(true);
+      });
+
+      ['review-store', 'review-customer', 'review-tone'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', analyzeAndGenerateReviewReply);
+      });
+
+      document.getElementById('review-out-ja').addEventListener('input', (e) => {
+        document.getElementById('review-ja-count').textContent = `${e.target.value.length} 字`;
+      });
+
+      document.getElementById('btn-copy-review-ja').addEventListener('click', () => {
+        copyToClipboard(document.getElementById('review-out-ja').value, '已复制日语敬语回复');
+      });
+      document.getElementById('btn-copy-review-zh').addEventListener('click', () => {
+        copyToClipboard(document.getElementById('review-out-zh').value, '已复制中文释义');
+      });
+      document.getElementById('btn-copy-review-en').addEventListener('click', () => {
+        copyToClipboard(document.getElementById('review-out-en').value, '已复制英语译文');
+      });
+      document.getElementById('btn-copy-review-ko').addEventListener('click', () => {
+        copyToClipboard(document.getElementById('review-out-ko').value, '已复制韩语译文');
+      });
+      document.getElementById('btn-copy-review-tw').addEventListener('click', () => {
+        copyToClipboard(document.getElementById('review-out-tw').value, '已复制繁体中文');
+      });
+
+      document.getElementById('btn-save-review').addEventListener('click', () => {
+        const ja = document.getElementById('review-out-ja').value.trim();
+        const zh = document.getElementById('review-out-zh').value.trim();
+        if (!ja && !zh) {
+          showToast('没有可收藏的回复内容', 'info');
+          return;
+        }
+        state.saved.unshift({
+          id: 'rev_' + Date.now(),
+          scenario: state.reviewStars >= 4 ? 'positive' : 'apology',
+          scenarioLabel: `${state.reviewStars}★ 评论回复`,
+          tone: document.getElementById('review-tone').value,
+          zh: zh || ja,
+          langs: ['ja', 'en', 'ko', 'zh-TW'],
+          translations: {
+            ja,
+            en: document.getElementById('review-out-en').value.trim(),
+            ko: document.getElementById('review-out-ko').value.trim(),
+            'zh-TW': document.getElementById('review-out-tw').value.trim(),
+          },
+          createdAt: new Date().toLocaleString('zh-CN'),
+        });
+        persistSaved();
+        updateSavedBadge();
+        autoPushIfEnabled();
+        showToast('已收藏到「我的收藏」');
+      });
+    }
+
+
+    // ================= Merchant Profile & Category System =================
+    const MERCHANT_CATEGORIES = [
+      { id: 'dining', label: '餐饮美食', sub: '飲食店・居酒屋・カフェ', icon: 'utensils', desc: '自动使用「ご来店・お席・お食事」等餐饮敬语' },
+      { id: 'hotel', label: '酒店民宿', sub: 'ホテル・旅館・民泊', icon: 'bed-double', desc: '自动使用「ご宿泊・お部屋・チェックイン」等住宿敬语' },
+      { id: 'beauty', label: '美妆个护', sub: '美容室・ネイル・エステ', icon: 'sparkles', desc: '自动使用「施術・ご来店・ご予約」等沙龙敬语' },
+      { id: 'ecommerce', label: '零售电商', sub: '小売・EC・雑貨', icon: 'shopping-bag', desc: '自动使用「ご注文・発送・お買い物」等零售敬语' },
+      { id: 'electronics', label: '数码3C/维修', sub: '家電・スマホ修理', icon: 'smartphone', desc: '自动使用「ご購入・点検・修理」等技术服务敬语' },
+    ];
+
+    const CATEGORY_TERMS = {
+      dining: {
+        jaAction: 'ご来店・お食事', jaCta: 'お席のご予約・ご来店', jaUnit: 'お食事',
+        zhAction: '到店用餐', zhCta: '欢迎提前订座光临',
+        enAction: 'dining with us', enCta: 'Reserve your table today',
+        koAction: '식사 방문', koCta: '지금 바로 자리 예약하기',
+        twAction: '到店用餐', twCta: '歡迎提前訂位光臨',
+        jaTag: '#グルメ #飲食店 #おすすめ #予約受付中',
+        zhTag: '#美食探店 #限时优惠 #日本美食 #欢迎预约',
+        enTag: '#foodie #dining #specialoffer #japanfood',
+      },
+      hotel: {
+        jaAction: 'ご宿泊', jaCta: '宿泊プランのご予約', jaUnit: 'ご滞在',
+        zhAction: '入住体验', zhCta: '欢迎提前预订房间',
+        enAction: 'staying with us', enCta: 'Book your stay today',
+        koAction: '숙박 이용', koCta: '지금 바로 객실 예약하기',
+        twAction: '入住體驗', twCta: '歡迎提前預訂房間',
+        jaTag: '#ホテル #宿泊 #旅行 #限定プラン',
+        zhTag: '#酒店民宿 #日本旅行 #住宿优惠 #限时特惠',
+        enTag: '#hotel #traveljapan #staycation #specialdeal',
+      },
+      beauty: {
+        jaAction: 'ご来店・施術', jaCta: '施術のご予約', jaUnit: 'メニュー',
+        zhAction: '到店护理', zhCta: '欢迎私信/在线预约时段',
+        enAction: 'visiting our salon', enCta: 'Book your appointment today',
+        koAction: '시술 방문', koCta: '지금 바로 예약하기',
+        twAction: '到店護理', twCta: '歡迎私訊/線上預約時段',
+        jaTag: '#美容 #サロン #自分磨き #キャンペーン',
+        zhTag: '#美妆个护 #护肤美容 #限时优惠 #预约福利',
+        enTag: '#beauty #salon #selfcare #promo',
+      },
+      ecommerce: {
+        jaAction: 'お買い物', jaCta: 'オンラインショップを見る', jaUnit: '商品',
+        zhAction: '选购下单', zhCta: '立即前往选购',
+        enAction: 'shopping with us', enCta: 'Shop now',
+        koAction: '쇼핑 주문', koCta: '지금 바로 쇼핑하기',
+        twAction: '選購下單', twCta: '立即前往選購',
+        jaTag: '#ショッピング #セール #お得情報 #期間限定',
+        zhTag: '#好物推荐 #限时折扣 #满减活动 #精选好物',
+        enTag: '#shopping #sale #limitedoffer #deals',
+      },
+      electronics: {
+        jaAction: 'ご購入・修理', jaCta: 'ご相談・点検予約', jaUnit: 'サービス',
+        zhAction: '选购与维修', zhCta: '欢迎咨询或预约检测',
+        enAction: 'your purchase or repair', enCta: 'Book a checkup or shop now',
+        koAction: '구매 및 수리', koCta: '상담 및 점검 예약하기',
+        twAction: '選購與維修', twCta: '歡迎諮詢或預約檢測',
+        jaTag: '#スマホ修理 #家電 #割引キャンペーン',
+        zhTag: '#数码3C #维修服务 #限时优惠 #品质保障',
+        enTag: '#tech #repair #gadgetdeal #specialoffer',
+      },
+    };
+
+    function buildStoreFooter(langCode) {
+      const p = state.profile;
+      const lines = [];
+      if (langCode === 'ja') {
+        lines.push(`━━━━━━━━━━`);
+        lines.push(`${p.storeName}`);
+        if (p.hours) lines.push(`営業時間：${p.hours}`);
+        if (p.address) lines.push(`住所：${p.address}`);
+        if (p.phone) lines.push(`TEL：${p.phone}`);
+        if (p.bookingUrl) lines.push(`ご予約：${p.bookingUrl}`);
+        if (p.signature) lines.push(p.signature);
+      } else if (langCode === 'zh' || langCode === 'zh-TW') {
+        lines.push(`━━━━━━━━━━`);
+        lines.push(`${p.storeName}`);
+        if (p.hours) lines.push(`${langCode === 'zh-TW' ? '營業時間' : '营业时间'}：${p.hours}`);
+        if (p.address) lines.push(`地址：${p.address}`);
+        if (p.phone) lines.push(`${langCode === 'zh-TW' ? '電話' : '电话'}：${p.phone}`);
+        if (p.bookingUrl) lines.push(`${langCode === 'zh-TW' ? '預約連結' : '预约链接'}：${p.bookingUrl}`);
+      } else if (langCode === 'en') {
+        lines.push(`━━━━━━━━━━`);
+        lines.push(`${p.storeName}`);
+        if (p.hours) lines.push(`Hours: ${p.hours}`);
+        if (p.address) lines.push(`Address: ${p.address}`);
+        if (p.phone) lines.push(`TEL: ${p.phone}`);
+        if (p.bookingUrl) lines.push(`Booking: ${p.bookingUrl}`);
+      } else if (langCode === 'ko') {
+        lines.push(`━━━━━━━━━━`);
+        lines.push(`${p.storeName}`);
+        if (p.hours) lines.push(`영업시간: ${p.hours}`);
+        if (p.address) lines.push(`주소: ${p.address}`);
+        if (p.phone) lines.push(`TEL: ${p.phone}`);
+        if (p.bookingUrl) lines.push(`예약: ${p.bookingUrl}`);
+      }
+      return lines.join('\n');
+    }
+
+    function syncProfileToAllViews() {
+      const p = state.profile;
+      state.industry = p.category;
+      const revStore = document.getElementById('review-store');
+      if (revStore) revStore.value = p.storeName;
+      const promoCat = document.getElementById('promo-category');
+      if (promoCat) promoCat.value = p.category;
+      const catObj = MERCHANT_CATEGORIES.find((c) => c.id === p.category);
+      const summary = document.getElementById('linked-profile-summary');
+      if (summary) summary.textContent = `${catObj ? catObj.label : p.category} · ${p.storeName}`;
+      const badge = document.getElementById('promo-category-badge');
+      if (badge && catObj) badge.textContent = `当前类别：${catObj.label}`;
+      const mobCat = document.getElementById('mobile-category-pill');
+      if (mobCat && catObj) mobCat.textContent = catObj.label;
+      const preview = document.getElementById('profile-footer-preview');
+      if (preview) preview.textContent = buildStoreFooter('ja');
+    }
+
+    function renderProfileForm() {
+      const grid = document.getElementById('profile-category-grid');
+      if (!grid) return;
+      grid.innerHTML = MERCHANT_CATEGORIES.map((cat) => {
+        const active = cat.id === state.profile.category;
+        return `
+          <button type="button" data-prof-cat="${cat.id}" class="text-left p-3.5 rounded-xl border transition ${
+            active
+              ? 'bg-indigo-50 border-indigo-500 ring-1 ring-indigo-500'
+              : 'bg-slate-50 border-slate-200 hover:border-indigo-300'
+          }">
+            <div class="flex items-center gap-2 mb-1">
+              <i data-lucide="${cat.icon}" class="w-4 h-4 ${active ? 'text-indigo-600' : 'text-slate-500'}"></i>
+              <span class="text-sm font-semibold text-slate-900">${cat.label}</span>
+            </div>
+            <div class="text-[11px] font-medium text-indigo-600/90 mb-0.5">${cat.sub}</div>
+            <div class="text-[11px] text-slate-500 leading-snug">${cat.desc}</div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('button[data-prof-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.profile.category = btn.dataset.profCat;
+          renderProfileForm();
+          const preview = document.getElementById('profile-footer-preview');
+          if (preview) preview.textContent = buildStoreFooter('ja');
+        });
+      });
+
+      document.getElementById('prof-store').value = state.profile.storeName || '';
+      document.getElementById('prof-hours').value = state.profile.hours || '';
+      document.getElementById('prof-address').value = state.profile.address || '';
+      document.getElementById('prof-phone').value = state.profile.phone || '';
+      document.getElementById('prof-url').value = state.profile.bookingUrl || '';
+      document.getElementById('prof-signature').value = state.profile.signature || '';
+      const preview = document.getElementById('profile-footer-preview');
+      if (preview) preview.textContent = buildStoreFooter('ja');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function bindProfileEvents() {
+      document.getElementById('tab-profile').addEventListener('click', () => switchTab('profile'));
+
+      document.getElementById('btn-profile-preset-dining').addEventListener('click', () => {
+        state.profile = {
+          category: 'dining',
+          storeName: '桜和食ダイニング 大阪本町店',
+          hours: '11:30〜14:30 / 17:30〜22:00（火曜定休）',
+          address: '大阪市西区○○ 1-2-3（本町駅徒歩3分）',
+          phone: '06-1234-5678',
+          bookingUrl: 'https://example.jp/reserve',
+          signature: '季節の手作り和食・個室あり・日本語/中国語/英語対応',
+        };
+        renderProfileForm();
+        showToast('已填入餐饮店示例资料，点击保存即可全站同步', 'info');
+      });
+
+      ['prof-store', 'prof-hours', 'prof-address', 'prof-phone', 'prof-url', 'prof-signature'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', () => {
+          const preview = document.getElementById('profile-footer-preview');
+          if (!preview) return;
+          const temp = {
+            ...state.profile,
+            storeName: document.getElementById('prof-store').value.trim(),
+            hours: document.getElementById('prof-hours').value.trim(),
+            address: document.getElementById('prof-address').value.trim(),
+            phone: document.getElementById('prof-phone').value.trim(),
+            bookingUrl: document.getElementById('prof-url').value.trim(),
+            signature: document.getElementById('prof-signature').value.trim(),
+          };
+          const old = state.profile;
+          state.profile = temp;
+          preview.textContent = buildStoreFooter('ja');
+          state.profile = old;
+        });
+      });
+
+      document.getElementById('btn-save-profile').addEventListener('click', () => {
+        state.profile = {
+          category: state.profile.category,
+          storeName: document.getElementById('prof-store').value.trim() || '当店',
+          hours: document.getElementById('prof-hours').value.trim(),
+          address: document.getElementById('prof-address').value.trim(),
+          phone: document.getElementById('prof-phone').value.trim(),
+          bookingUrl: document.getElementById('prof-url').value.trim(),
+          signature: document.getElementById('prof-signature').value.trim(),
+        };
+        try { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(state.profile)); } catch (e) {}
+        syncProfileToAllViews();
+        generateFromPreset();
+        generatePromoCopy();
+        analyzeAndGenerateReviewReply();
+        autoPushIfEnabled();
+        showToast('商家资料已保存并同步到所有模板');
+      });
+
+      document.getElementById('btn-export-sync-pack')?.addEventListener('click', () => {
+        const pack = {
+          app: 'merchant_reply_tool',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          profile: state.profile,
+          saved: state.saved,
+        };
+        downloadFile('商语通_跨设备同步包.json', JSON.stringify(pack, null, 2), 'application/json;charset=utf-8');
+        showToast('已导出同步包（含商家资料与全部收藏）');
+      });
+
+      document.getElementById('input-import-sync-pack')?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result || '{}'));
+            let imported = 0;
+            if (data.profile && typeof data.profile === 'object') {
+              state.profile = { ...state.profile, ...data.profile };
+              try { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(state.profile)); } catch (err) {}
+              imported++;
+            }
+            if (Array.isArray(data.saved)) {
+              const existingIds = new Set(state.saved.map((x) => x.id));
+              const newItems = data.saved.filter((x) => x && x.id && !existingIds.has(x.id));
+              state.saved = [...newItems, ...state.saved];
+              persistSaved();
+              updateSavedBadge();
+              imported++;
+            }
+            if (imported === 0) throw new Error('无效格式');
+            syncProfileToAllViews();
+            renderProfileForm();
+            generateFromPreset();
+            generatePromoCopy();
+            analyzeAndGenerateReviewReply();
+            showToast('同步包导入成功，已恢复商家资料与收藏');
+          } catch (err) {
+            showToast('导入失败：请选择本工具导出的 .json 同步包', 'error');
+          } finally {
+            e.target.value = '';
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+    }
+
+    // ================= Promo Campaign Copy Generator =================
+    const PROMO_TYPES = [
+      { id: 'discount', label: '限时折扣', icon: 'percent' },
+      { id: 'coupon', label: '满减领券', icon: 'ticket' },
+      { id: 'new_arrival', label: '新品/限定', icon: 'sparkles' },
+      { id: 'opening', label: '开业/周年', icon: 'party-popper' },
+      { id: 'repeat', label: '回馈老客', icon: 'gift' },
+      { id: 'bundle', label: '套餐/多人', icon: 'users' },
+    ];
+
+    function renderPromoTypePills() {
+      const container = document.getElementById('promo-type-pills');
+      if (!container) return;
+      container.innerHTML = PROMO_TYPES.map((t) => {
+        const active = t.id === state.promoType;
+        return `
+          <button type="button" data-promo-type="${t.id}" class="px-2.5 py-2 rounded-xl text-xs font-medium border transition flex items-center justify-center gap-1.5 ${
+            active
+              ? 'bg-rose-50 border-rose-400 text-rose-700 shadow-sm'
+              : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+          }">
+            <i data-lucide="${t.icon}" class="w-3.5 h-3.5 shrink-0"></i>
+            <span class="truncate">${t.label}</span>
+          </button>
+        `;
+      }).join('');
+      container.querySelectorAll('button[data-promo-type]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.promoType = btn.dataset.promoType;
+          renderPromoTypePills();
+          generatePromoCopy();
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function generatePromoCopy() {
+      const cat = document.getElementById('promo-category')?.value || state.profile.category || 'dining';
+      const channel = document.getElementById('promo-channel')?.value || 'instagram';
+      const title = document.getElementById('promo-title')?.value.trim() || '期間限定キャンペーン';
+      const offer = document.getElementById('promo-offer')?.value.trim() || '20% OFF';
+      const period = document.getElementById('promo-period')?.value.trim() || '期間限定';
+      const code = document.getElementById('promo-code')?.value.trim();
+      const includeInfo = document.getElementById('promo-include-info')?.checked;
+      const store = state.profile.storeName || '当店';
+      const term = CATEGORY_TERMS[cat] || CATEGORY_TERMS.dining;
+
+      const catObj = MERCHANT_CATEGORIES.find((c) => c.id === cat);
+      const badge = document.getElementById('promo-category-badge');
+      if (badge && catObj) badge.textContent = `当前类别：${catObj.label}`;
+
+      const promoLeadJa = {
+        discount: `🎉【${title}】今だけお得にご利用いただけます！`,
+        coupon: `🎫【${title}】特別クーポンのご案内です！`,
+        new_arrival: `✨【${title}】季節限定・新しい${term.jaUnit}が登場しました！`,
+        opening: `🎊【${title}】日頃のご愛顧に感謝を込めて特別企画を開催します！`,
+        repeat: `💝【${title}】いつもご利用いただいている皆様へ特別特典！`,
+        bundle: `👥【${title}】ご家族・ご友人とお得に楽しめる特別セット！`,
+      }[state.promoType];
+
+      const promoLeadZh = {
+        discount: `🎉【${title}】限时特惠正式开启！`,
+        coupon: `🎫【${title}】专属优惠券大放送！`,
+        new_arrival: `✨【${title}】限定新品/特色项目上线啦！`,
+        opening: `🎊【${title}】感谢大家一路支持，特别庆典福利来袭！`,
+        repeat: `💝【${title}】老客户专属回馈福利！`,
+        bundle: `👥【${title}】适合亲友同行的超值套餐/多人优惠！`,
+      }[state.promoType];
+
+      const promoLeadEn = {
+        discount: `🎉 [${title}] Limited-time special offer is here!`,
+        coupon: `🎫 [${title}] Exclusive coupon just for you!`,
+        new_arrival: `✨ [${title}] Discover our seasonal new arrivals!`,
+        opening: `🎊 [${title}] Join our special celebration!`,
+        repeat: `💝 [${title}] A special thank-you reward for our returning guests!`,
+        bundle: `👥 [${title}] Special group & bundle offer!`,
+      }[state.promoType];
+
+      const promoLeadKo = {
+        discount: `🎉 [${title}] 기간 한정 특별 할인!`,
+        coupon: `🎫 [${title}] 특별 쿠폰 안내!`,
+        new_arrival: `✨ [${title}] 시즌 한정 신규 메뉴/서비스 출시!`,
+        opening: `🎊 [${title}] 성원에 감사드리며 특별 이벤트를 진행합니다!`,
+        repeat: `💝 [${title}] 재방문 고객님들을 위한 특별 혜택!`,
+        bundle: `👥 [${title}] 가족·친구와 함께 즐기는 세트/단체 할인!`,
+      }[state.promoType];
+
+      const isSocial = channel === 'instagram';
+      const isEmail = channel === 'email';
+
+      const buildLang = (lang) => {
+        const out = [];
+        if (lang === 'ja') {
+          if (isEmail) out.push(`件名：【${store}】${title}のご案内（${offer}）\nいつも${store}をご愛顧いただき誠にありがとうございます。\n`);
+          out.push(promoLeadJa);
+          out.push(`\n▼ 特典内容：${offer}\n▼ 開催期間：${period}`);
+          out.push(code ? `▼ クーポンコード：${code}（ご予約・お会計時にご提示ください）` : `▼ ご利用方法：本画面をスタッフへご提示ください`);
+          out.push(`\n${term.jaAction}をご予定の方は、ぜひこの機会をお見逃しなく！\n${term.jaCta}を心よりお待ちしております。`);
+          if (includeInfo) out.push(`\n` + buildStoreFooter('ja'));
+          if (isSocial) out.push(`\n${term.jaTag} #${store.replace(/\s+/g, '')}`);
+        } else if (lang === 'zh' || lang === 'tw') {
+          const isTw = lang === 'tw';
+          if (isEmail) out.push(`${isTw ? '主旨' : '主题'}：【${store}】${title}（${offer}）\n${isTw ? '親愛的顧客，感謝您一直以來對' : '亲爱的顾客，感谢您一直以来对'}${store}${isTw ? '的支持！' : '的支持！'}\n`);
+          out.push(promoLeadZh);
+          out.push(`\n▶ ${isTw ? '優惠內容' : '优惠内容'}：${offer}\n▶ ${isTw ? '活動時間' : '活动时间'}：${period}`);
+          out.push(code ? `▶ ${isTw ? '優惠碼' : '优惠码'}：${code}（${isTw ? '預約或結帳時出示' : '预约或结账时出示'}）` : `▶ ${isTw ? '領取方式：到店出示本條消息即可' : '领取方式：到店出示本条消息即可'}`);
+          out.push(`\n${term.zhAction}${isTw ? '千萬別錯過，' : '千万别错过，'}${term.zhCta}！`);
+          if (includeInfo) out.push(`\n` + buildStoreFooter(isTw ? 'zh-TW' : 'zh'));
+          if (isSocial) out.push(`\n${term.zhTag}`);
+        } else if (lang === 'en') {
+          if (isEmail) out.push(`Subject: [${store}] ${title} – ${offer}\nDear Valued Guest,\n`);
+          out.push(promoLeadEn);
+          out.push(`\n• Offer: ${offer}\n• Period: ${period}`);
+          out.push(code ? `• Code: ${code} (Show this code when booking or paying)` : `• How to claim: Show this post to our staff`);
+          out.push(`\nDon’t miss out when ${term.enAction}. ${term.enCta}!`);
+          if (includeInfo) out.push(`\n` + buildStoreFooter('en'));
+          if (isSocial) out.push(`\n${term.enTag}`);
+        } else if (lang === 'ko') {
+          out.push(promoLeadKo);
+          out.push(`\n• 혜택: ${offer}\n• 기간: ${period}`);
+          out.push(code ? `• 쿠폰 코드: ${code} (예약/결제 시 제시)` : `• 이용 방법: 본 화면을 직원에게 보여주세요`);
+          out.push(`\n${term.koAction} 시 놓치지 마세요. ${term.koCta}!`);
+          if (includeInfo) out.push(`\n` + buildStoreFooter('ko'));
+        }
+        return out.join('\n');
+      };
+
+      const ja = buildLang('ja');
+      document.getElementById('promo-out-ja').value = ja;
+      document.getElementById('promo-out-zh').value = buildLang('zh');
+      document.getElementById('promo-out-en').value = buildLang('en');
+      document.getElementById('promo-out-ko').value = buildLang('ko');
+      document.getElementById('promo-out-tw').value = buildLang('tw');
+      document.getElementById('promo-ja-count').textContent = `${ja.length} 字`;
+    }
+
+    function bindPromoEvents() {
+      document.getElementById('tab-promo').addEventListener('click', () => switchTab('promo'));
+      document.getElementById('btn-generate-promo').addEventListener('click', () => {
+        generatePromoCopy();
+        showToast('已生成多语言优惠宣发文案');
+      });
+      ['promo-channel', 'promo-category', 'promo-title', 'promo-offer', 'promo-period', 'promo-code', 'promo-include-info'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', generatePromoCopy);
+        document.getElementById(id).addEventListener('change', generatePromoCopy);
+      });
+      document.getElementById('promo-out-ja').addEventListener('input', (e) => {
+        document.getElementById('promo-ja-count').textContent = `${e.target.value.length} 字`;
+      });
+      document.getElementById('btn-copy-promo-ja').addEventListener('click', () => copyToClipboard(document.getElementById('promo-out-ja').value, '已复制日语宣发文案'));
+      document.getElementById('btn-copy-promo-zh').addEventListener('click', () => copyToClipboard(document.getElementById('promo-out-zh').value, '已复制中文宣发文案'));
+      document.getElementById('btn-copy-promo-en').addEventListener('click', () => copyToClipboard(document.getElementById('promo-out-en').value, '已复制英语宣发文案'));
+      document.getElementById('btn-copy-promo-ko').addEventListener('click', () => copyToClipboard(document.getElementById('promo-out-ko').value, '已复制韩语宣发文案'));
+      document.getElementById('btn-copy-promo-tw').addEventListener('click', () => copyToClipboard(document.getElementById('promo-out-tw').value, '已复制繁体中文宣发文案'));
+      document.getElementById('btn-copy-promo-all').addEventListener('click', () => {
+        const text = [
+          `【日本語】\n${document.getElementById('promo-out-ja').value}`,
+          `【简体中文】\n${document.getElementById('promo-out-zh').value}`,
+          `【English】\n${document.getElementById('promo-out-en').value}`,
+          `【한국어】\n${document.getElementById('promo-out-ko').value}`,
+          `【繁體中文】\n${document.getElementById('promo-out-tw').value}`,
+        ].join('\n\n');
+        copyToClipboard(text, '已复制全部 5 种语言宣发文案');
+      });
+      document.getElementById('btn-save-promo').addEventListener('click', () => {
+        const title = document.getElementById('promo-title').value.trim() || '优惠宣发';
+        state.saved.unshift({
+          id: 'promo_' + Date.now(),
+          scenario: 'promo',
+          scenarioLabel: `宣发 · ${title}`,
+          tone: 'warm',
+          zh: document.getElementById('promo-out-zh').value.trim(),
+          langs: ['ja', 'en', 'ko', 'zh-TW'],
+          translations: {
+            ja: document.getElementById('promo-out-ja').value.trim(),
+            en: document.getElementById('promo-out-en').value.trim(),
+            ko: document.getElementById('promo-out-ko').value.trim(),
+            'zh-TW': document.getElementById('promo-out-tw').value.trim(),
+          },
+          createdAt: new Date().toLocaleString('zh-CN'),
+        });
+        persistSaved();
+        updateSavedBadge();
+        autoPushIfEnabled();
+        showToast('宣发文案已收藏');
+      });
+    }
+
+
+    // ================= CSV Spreadsheet Export Center =================
+    function csvEscape(val) {
+      const s = String(val ?? '').replace(/\r?\n/g, ' ');
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
+    function downloadCsv(filename, headers, rows) {
+      const bom = '\uFEFF';
+      const lines = [
+        headers.map(csvEscape).join(','),
+        ...rows.map((r) => r.map(csvEscape).join(',')),
+      ];
+      downloadFile(filename, bom + lines.join('\r\n'), 'text/csv;charset=utf-8');
+    }
+
+    function getProfileCsvRows() {
+      const p = state.profile;
+      const catObj = MERCHANT_CATEGORIES.find((c) => c.id === p.category);
+      return [[
+        catObj ? catObj.label : p.category,
+        p.storeName || '',
+        p.hours || '',
+        p.address || '',
+        p.phone || '',
+        p.bookingUrl || '',
+        p.signature || '',
+        new Date().toLocaleString('zh-CN'),
+      ]];
+    }
+
+    function getTemplateBankCsvRows() {
+      const toneLabels = { friendly: '亲切友好', formal: '专业正式', warm: '热情活泼', apologetic: '诚恳致歉' };
+      const rows = [];
+      SCENARIOS.forEach((sc) => {
+        const group = TEMPLATE_BANK[sc.id];
+        if (!group) return;
+        Object.keys(group).forEach((tone) => {
+          const t = group[tone];
+          rows.push([
+            '预设模板',
+            sc.label,
+            toneLabels[tone] || tone,
+            '',
+            t.zh || '',
+            t.ja || '',
+            t.en || '',
+            t.ko || '',
+            t['zh-TW'] || '',
+            t.es || '',
+            t.fr || '',
+            t.de || '',
+          ]);
+        });
+      });
+      return rows;
+    }
+
+    function getSavedCsvRows() {
+      return state.saved.map((item) => [
+        '我的收藏',
+        item.scenarioLabel || item.scenario || '',
+        item.tone || '',
+        item.createdAt || '',
+        item.zh || '',
+        item.translations?.ja || '',
+        item.translations?.en || '',
+        item.translations?.ko || '',
+        item.translations?.['zh-TW'] || '',
+        item.translations?.es || '',
+        item.translations?.fr || '',
+        item.translations?.de || '',
+      ]);
+    }
+
+    function getCurrentSnapshotCsvRows() {
+      const rows = [];
+      const revJa = document.getElementById('review-out-ja')?.value || '';
+      if (revJa.trim()) {
+        rows.push([
+          '评论回复快照',
+          `${state.reviewStars}星评价`,
+          document.getElementById('review-tone')?.value || '',
+          new Date().toLocaleString('zh-CN'),
+          document.getElementById('review-out-zh')?.value || '',
+          revJa,
+          document.getElementById('review-out-en')?.value || '',
+          document.getElementById('review-out-ko')?.value || '',
+          document.getElementById('review-out-tw')?.value || '',
+          '', '', '',
+        ]);
+      }
+      const promoJa = document.getElementById('promo-out-ja')?.value || '';
+      if (promoJa.trim()) {
+        rows.push([
+          '优惠宣发快照',
+          document.getElementById('promo-title')?.value || '优惠活动',
+          document.getElementById('promo-channel')?.value || '',
+          new Date().toLocaleString('zh-CN'),
+          document.getElementById('promo-out-zh')?.value || '',
+          promoJa,
+          document.getElementById('promo-out-en')?.value || '',
+          document.getElementById('promo-out-ko')?.value || '',
+          document.getElementById('promo-out-tw')?.value || '',
+          '', '', '',
+        ]);
+      }
+      return rows;
+    }
+
+    const MASTER_CSV_HEADERS = ['模块类型', '场景/类别/标题', '语气/渠道', '记录时间', '简体中文', '日语', '英语', '韩语', '繁体中文', '西班牙语', '法语', '德语'];
+
+    function bindCsvExportEvents() {
+      const bankCount = getTemplateBankCsvRows().length;
+      const bankEl = document.getElementById('export-bank-count');
+      if (bankEl) bankEl.textContent = `${bankCount} 条 · 8 国语言`;
+
+      const exportBank = () => {
+        downloadCsv('预设回复模板全库.csv', MASTER_CSV_HEADERS, getTemplateBankCsvRows());
+        showToast(`已导出 ${bankCount} 条多语言模板表格`);
+      };
+
+      document.getElementById('btn-export-preset-csv')?.addEventListener('click', exportBank);
+      document.getElementById('btn-export-bank-csv')?.addEventListener('click', exportBank);
+
+      document.getElementById('btn-export-profile-csv')?.addEventListener('click', () => {
+        downloadCsv(
+          '商家资料与门店信息.csv',
+          ['商家类别', '店铺名称', '营业时间', '门店地址', '联系电话', '预约链接', '特色签名', '导出时间'],
+          getProfileCsvRows()
+        );
+        showToast('已导出商家资料表格 (.csv)');
+      });
+
+      document.getElementById('btn-export-saved-csv')?.addEventListener('click', () => {
+        if (state.saved.length === 0) {
+          showToast('暂无收藏记录，先收藏几条回复再导出吧', 'info');
+          return;
+        }
+        downloadCsv('我的收藏回复记录.csv', MASTER_CSV_HEADERS, getSavedCsvRows());
+        showToast(`已导出 ${state.saved.length} 条收藏记录表格`);
+      });
+
+      document.getElementById('btn-export-promo-review-csv')?.addEventListener('click', () => {
+        const rows = getCurrentSnapshotCsvRows();
+        if (rows.length === 0) {
+          showToast('暂无可导出的宣发或评论内容', 'info');
+          return;
+        }
+        downloadCsv('当前宣发与评论回复快照.csv', MASTER_CSV_HEADERS, rows);
+        showToast(`已导出 ${rows.length} 条当前快照表格`);
+      });
+
+      document.getElementById('btn-export-all-csv')?.addEventListener('click', () => {
+        const p = state.profile;
+        const catObj = MERCHANT_CATEGORIES.find((c) => c.id === p.category);
+        const profileRow = [
+          '商家资料',
+          catObj ? catObj.label : p.category,
+          p.storeName || '',
+          new Date().toLocaleString('zh-CN'),
+          `时间:${p.hours} | 地址:${p.address} | 电话:${p.phone} | 链接:${p.bookingUrl}`,
+          p.signature || '',
+          '', '', '', '', '', '',
+        ];
+        const allRows = [
+          profileRow,
+          ...getCurrentSnapshotCsvRows(),
+          ...getSavedCsvRows(),
+          ...getTemplateBankCsvRows(),
+        ];
+        downloadCsv('商语通_全量多语言数据总表.csv', MASTER_CSV_HEADERS, allRows);
+        showToast(`已导出全量总表（共 ${allRows.length} 行）`);
+      });
+    }
+
+
+    // ================= Google Sheets Cloud Auto-Sync =================
+    const CLOUD_STORAGE_KEY = 'merchant_multilang_cloud_v1';
+    const cloudConfig = { url: '', token: '', autoSync: false, lastSync: '' };
+    try {
+      const savedCloud = localStorage.getItem(CLOUD_STORAGE_KEY);
+      if (savedCloud) Object.assign(cloudConfig, JSON.parse(savedCloud));
+    } catch (e) {}
+
+    const GAS_SOURCE_CODE = `const SYNC_TOKEN = "myshop2027"; // ← 请改成你自己的同步口令（可留空不校验）
+
+function getSheet_(name) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(name);
+  if (!sh) sh = ss.insertSheet(name);
+  return sh;
+}
+
+function checkToken_(token) {
+  if (!SYNC_TOKEN) return true;
+  return String(token || "") === SYNC_TOKEN;
+}
+
+function jsonOut_(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  try {
+    const token = e && e.parameter ? e.parameter.token : "";
+    if (!checkToken_(token)) {
+      return jsonOut_({ ok: false, error: "Invalid token" });
+    }
+    const sh = getSheet_("SyncData");
+    const raw = sh.getRange("A1").getValue();
+    const data = raw ? JSON.parse(raw) : { profile: null, saved: [] };
+    return jsonOut_({ ok: true, data: data, updatedAt: sh.getRange("B1").getValue() || "" });
+  } catch (err) {
+    return jsonOut_({ ok: false, error: String(err) });
+  }
+}
+
+function doPost(e) {
+  try {
+    const body = JSON.parse(e.postData.contents || "{}");
+    if (!checkToken_(body.token)) {
+      return jsonOut_({ ok: false, error: "Invalid token" });
+    }
+    const now = new Date().toISOString();
+    const sh = getSheet_("SyncData");
+    sh.getRange("A1").setValue(JSON.stringify({
+      profile: body.profile || null,
+      saved: Array.isArray(body.saved) ? body.saved : []
+    }));
+    sh.getRange("B1").setValue(now);
+
+    // 可选：同步写入可读的「商家资料」与「收藏列表」工作表，方便在表格里直接查看
+    if (body.profile) {
+      const pSh = getSheet_("商家资料");
+      pSh.clear();
+      pSh.appendRow(["商家类别", "店铺名称", "营业时间", "门店地址", "联系电话", "预约链接", "特色签名", "更新时间"]);
+      pSh.appendRow([
+        body.profile.category || "", body.profile.storeName || "", body.profile.hours || "",
+        body.profile.address || "", body.profile.phone || "", body.profile.bookingUrl || "",
+        body.profile.signature || "", now
+      ]);
+    }
+    if (Array.isArray(body.saved)) {
+      const sSh = getSheet_("收藏列表");
+      sSh.clear();
+      sSh.appendRow(["ID", "场景", "语气", "时间", "简体中文", "日语", "英语", "韩语", "繁体中文"]);
+      body.saved.forEach((it) => {
+        sSh.appendRow([
+          it.id || "", it.scenarioLabel || it.scenario || "", it.tone || "", it.createdAt || "",
+          it.zh || "", (it.translations && it.translations.ja) || "",
+          (it.translations && it.translations.en) || "", (it.translations && it.translations.ko) || "",
+          (it.translations && it.translations["zh-TW"]) || ""
+        ]);
+      });
+    }
+    return jsonOut_({ ok: true, updatedAt: now });
+  } catch (err) {
+    return jsonOut_({ ok: false, error: String(err) });
+  }
+}`;
+
+    function saveCloudConfig() {
+      try { localStorage.setItem(CLOUD_STORAGE_KEY, JSON.stringify(cloudConfig)); } catch (e) {}
+    }
+
+    function updateCloudBadge(statusText, tone = 'idle') {
+      const badge = document.getElementById('cloud-sync-badge');
+      const lastEl = document.getElementById('cloud-last-sync');
+      if (badge) {
+        badge.textContent = statusText;
+        badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-medium ' + (
+          tone === 'ok' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' :
+          tone === 'err' ? 'bg-rose-50 text-rose-700 border border-rose-200' :
+          tone === 'busy' ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' :
+          'bg-slate-100 text-slate-600'
+        );
+      }
+      if (lastEl) {
+        lastEl.textContent = cloudConfig.lastSync ? `上次同步：${cloudConfig.lastSync}` : '';
+      }
+    }
+
+    function renderCloudInputs() {
+      const urlEl = document.getElementById('cloud-sync-url');
+      const tokEl = document.getElementById('cloud-sync-token');
+      const autoEl = document.getElementById('cloud-auto-sync');
+      if (urlEl) urlEl.value = cloudConfig.url || '';
+      if (tokEl) tokEl.value = cloudConfig.token || '';
+      if (autoEl) autoEl.checked = Boolean(cloudConfig.autoSync);
+      if (cloudConfig.url) {
+        updateCloudBadge(cloudConfig.autoSync ? '已开启自动同步' : '已连接（手动）', 'ok');
+      } else {
+        updateCloudBadge('未配置', 'idle');
+      }
+    }
+
+    async function cloudPush(silent = false) {
+      if (!cloudConfig.url) {
+        if (!silent) showToast('请先填写 Apps Script Web App URL 并保存', 'info');
+        return false;
+      }
+      updateCloudBadge('推送中...', 'busy');
+      try {
+        // Use text/plain to avoid CORS preflight failures with Google Apps Script
+        const res = await fetch(cloudConfig.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            token: cloudConfig.token || '',
+            profile: state.profile,
+            saved: state.saved,
+          }),
+        });
+        const json = await res.json();
+        if (!json || !json.ok) throw new Error(json?.error || '推送被拒绝');
+        cloudConfig.lastSync = new Date().toLocaleTimeString('zh-CN');
+        saveCloudConfig();
+        updateCloudBadge('同步成功', 'ok');
+        if (!silent) showToast('已同步到 Google Sheets 云端');
+        return true;
+      } catch (err) {
+        updateCloudBadge('同步失败', 'err');
+        if (!silent) showToast('云端推送失败，请检查网址、口令与部署权限', 'error');
+        return false;
+      }
+    }
+
+    async function cloudPull(silent = false) {
+      if (!cloudConfig.url) {
+        if (!silent) showToast('请先填写 Apps Script Web App URL 并保存', 'info');
+        return false;
+      }
+      updateCloudBadge('拉取中...', 'busy');
+      try {
+        const sep = cloudConfig.url.includes('?') ? '&' : '?';
+        const url = `${cloudConfig.url}${sep}token=${encodeURIComponent(cloudConfig.token || '')}&t=${Date.now()}`;
+        const res = await fetch(url);
+        const json = await res.json();
+        if (!json || !json.ok) throw new Error(json?.error || '拉取失败');
+        const data = json.data || {};
+        if (data.profile && typeof data.profile === 'object') {
+          state.profile = { ...state.profile, ...data.profile };
+          try { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(state.profile)); } catch (e) {}
+        }
+        if (Array.isArray(data.saved)) {
+          state.saved = data.saved;
+          persistSaved();
+          updateSavedBadge();
+        }
+        syncProfileToAllViews();
+        renderProfileForm();
+        generateFromPreset();
+        generatePromoCopy();
+        analyzeAndGenerateReviewReply();
+        if (state.activeTab === 'saved') renderSavedList();
+        cloudConfig.lastSync = new Date().toLocaleTimeString('zh-CN');
+        saveCloudConfig();
+        updateCloudBadge('已同步最新数据', 'ok');
+        if (!silent) showToast('已从 Google Sheets 拉取最新资料与收藏');
+        return true;
+      } catch (err) {
+        updateCloudBadge('拉取失败', 'err');
+        if (!silent) showToast('云端拉取失败，请检查网址、口令与部署权限', 'error');
+        return false;
+      }
+    }
+
+    function autoPushIfEnabled() {
+      if (cloudConfig.autoSync && cloudConfig.url) {
+        cloudPush(true);
+      }
+    }
+
+    function bindCloudSyncEvents() {
+      const gasBlock = document.getElementById('gas-code-block');
+      if (gasBlock) gasBlock.textContent = GAS_SOURCE_CODE;
+
+      document.getElementById('btn-open-gas-modal')?.addEventListener('click', () => {
+        document.getElementById('gas-modal')?.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      });
+      document.getElementById('btn-close-gas-modal')?.addEventListener('click', () => {
+        document.getElementById('gas-modal')?.classList.add('hidden');
+      });
+      document.getElementById('gas-modal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'gas-modal') e.target.classList.add('hidden');
+      });
+      document.getElementById('btn-copy-gas-code')?.addEventListener('click', () => {
+        copyToClipboard(GAS_SOURCE_CODE, '已复制 Apps Script 同步脚本代码');
+      });
+
+      document.getElementById('btn-cloud-save')?.addEventListener('click', () => {
+        cloudConfig.url = (document.getElementById('cloud-sync-url')?.value || '').trim();
+        cloudConfig.token = (document.getElementById('cloud-sync-token')?.value || '').trim();
+        cloudConfig.autoSync = Boolean(document.getElementById('cloud-auto-sync')?.checked);
+        saveCloudConfig();
+        renderCloudInputs();
+        if (cloudConfig.url) {
+          showToast('已保存云端同步设置，正在测试拉取...');
+          cloudPull(false);
+        } else {
+          showToast('已清除云端同步地址', 'info');
+        }
+      });
+
+      document.getElementById('btn-cloud-pull')?.addEventListener('click', () => cloudPull(false));
+      document.getElementById('btn-cloud-push')?.addEventListener('click', () => cloudPush(false));
+    }
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
+      bindReviewEvents();
+      bindProfileEvents();
+      bindPromoEvents();
+      bindCsvExportEvents();
+      bindCloudSyncEvents();
+      renderCloudInputs();
+      if (cloudConfig.autoSync && cloudConfig.url) setTimeout(() => cloudPull(true), 200);
+      syncProfileToAllViews();
+      renderScenarioPills();
+      renderLangSelector();
+      renderReviewStars();
+      renderPromoTypePills();
+      renderProfileForm();
+      updateSavedBadge();
+      generateFromPreset();
+      analyzeAndGenerateReviewReply();
+      generatePromoCopy();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
