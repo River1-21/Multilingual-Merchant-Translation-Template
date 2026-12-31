@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="theme-color" content="#f7f4ec" />
+  <meta name="theme-color" content="#eceae4" />
   <title>多语言商家回复模板生成器</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -14,82 +14,81 @@
       theme: {
         extend: {
           colors: {
+            white: '#F7F6F2',
             indigo: {
-              50: '#f1f7f3',
-              100: '#dfece4',
-              200: '#c2dacb',
-              300: '#98bfa7',
-              400: '#6c9f82',
-              500: '#4f8567',
-              600: '#3f6e54',
-              700: '#335844',
-              800: '#2a4738',
-              900: '#233b2f',
+              50: '#EEF1F3',
+              100: '#DEE5E9',
+              200: '#C5D0D7',
+              300: '#A3B4BE',
+              400: '#768C9B',
+              500: '#5A7080',
+              600: '#495D6C',
+              700: '#3D4E5B',
+              800: '#33414C',
+              900: '#2A363F',
             },
             emerald: {
-              50: '#eff7f4',
-              100: '#d8ede5',
-              200: '#b3dbcc',
-              300: '#82c1ac',
-              500: '#4a947d',
-              600: '#3a7a67',
-              700: '#2f6253',
+              50: '#EEF3F1',
+              100: '#DCE6E2',
+              200: '#BFD2CA',
+              300: '#9BB5AA',
+              500: '#5D8072',
+              600: '#4C6C5F',
+              700: '#3E594E',
             },
             rose: {
-              50: '#fdf3f4',
-              100: '#fae5e7',
-              200: '#f4cbd0',
-              300: '#eaa4ae',
-              400: '#dc7c8a',
-              500: '#c96574',
-              600: '#b04f5e',
-              700: '#933e4c',
+              50: '#F5EFEF',
+              100: '#EAE0E0',
+              200: '#D9C7C8',
+              300: '#C4A8AA',
+              400: '#AA8487',
+              500: '#91686B',
+              600: '#7D575A',
+              700: '#664649',
             },
             amber: {
-              50: '#fcf8ee',
-              100: '#f6edd5',
-              200: '#ebd8a7',
-              400: '#d6a44e',
-              600: '#a97727',
-              700: '#895e1d',
-              800: '#6f4c1a',
+              50: '#F5F2EA',
+              100: '#EBE5D6',
+              200: '#DCD2BA',
+              400: '#BDA87A',
+              600: '#917C4E',
+              700: '#76643E',
+              800: '#5F5032',
             },
             slate: {
-              50: '#f7f5ef',
-              100: '#efece4',
-              200: '#e2ddd2',
-              300: '#cec8ba',
-              400: '#989488',
-              500: '#6e6c62',
-              600: '#535249',
-              700: '#3f3f38',
-              800: '#2f302a',
-              900: '#22241f',
+              50: '#F1F0EC',
+              100: '#E7E5DF',
+              200: '#D9D6CE',
+              300: '#C4C0B7',
+              400: '#949188',
+              500: '#6D6B65',
+              600: '#55544F',
+              700: '#43433F',
+              800: '#35383B',
+              900: '#2C3135',
             }
           }
         }
       }
     };
-  </script>
+    </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     body {
-      font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Inter', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f6f3eb;
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(194, 218, 203, 0.28) 0%, transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(244, 203, 208, 0.24) 0%, transparent 38%),
-        radial-gradient(circle at 50% 92%, rgba(235, 216, 167, 0.22) 0%, transparent 45%);
-      background-attachment: fixed;
-      color: #2c2f29;
+      font-family: 'Inter', 'Noto Sans JP', 'PingFang SC', 'Hiragino Kaku Gothic ProN', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #eceae4;
+      color: #2f3438;
       -webkit-tap-highlight-color: transparent;
       -webkit-text-size-adjust: 100%;
-      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
     }
     .shadow-sm {
-      box-shadow: 0 3px 16px rgba(63, 110, 84, 0.06), 0 1px 3px rgba(47, 48, 42, 0.04) !important;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 0 0 1px rgba(0, 0, 0, 0.015) !important;
+    }
+    input:focus, textarea:focus, select:focus {
+      box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.06);
     }
     button, a, select, input, textarea {
       touch-action: manipulation;
@@ -140,10 +139,10 @@
 </head>
 <body class="min-h-screen flex flex-col">
   <!-- Header -->
-  <header class="bg-[#fcfaf5]/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 safe-top">
+  <header class="bg-white/85 backdrop-blur-xl border-b border-slate-200/80 sticky top-0 z-30 safe-top">
     <div class="max-w-7xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-700 text-white flex items-center justify-center shrink-0 shadow-sm">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
           <i data-lucide="flower-2" class="w-5 h-5"></i>
         </div>
         <div class="min-w-0">
@@ -414,6 +413,7 @@
             <button type="button" data-sample="neg" class="px-2 py-0.5 text-[11px] rounded-md bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition">1★ 差评示例</button>
             <button type="button" data-sample="cancel" class="px-2 py-0.5 text-[11px] rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition">预约取消抱怨</button>
             <button type="button" data-sample="raw_google" class="px-2 py-0.5 text-[11px] rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition">平台原文自动识别示例</button>
+            <button type="button" data-sample="soundproof_pos" class="px-2 py-0.5 text-[11px] rounded-md bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition">隔音好评防误判测试</button>
           </div>
 
           <!-- Auto-parse feedback banner -->
@@ -434,9 +434,12 @@
           <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
             <label for="review-tone" class="font-medium text-slate-600">回复语气:</label>
             <select id="review-tone" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="polite">丁寧・标准敬语（推荐）</option>
-              <option value="warm">亲切・温暖感謝</option>
-              <option value="formal">郑重・正式致歉/致谢</option>
+              <option value="polite">丁寧・标准礼貌（推荐）</option>
+              <option value="warm">温暖・亲切真诚</option>
+              <option value="enthusiastic">热情・开心活泼</option>
+              <option value="humble">谦逊・诚恳共情</option>
+              <option value="formal">郑重・商务正式</option>
+              <option value="concise">简练・清爽高效</option>
             </select>
           </div>
 
@@ -940,7 +943,7 @@
   </div>
 
   <!-- Mobile Bottom Navigation Bar -->
-  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#fcfaf5]/95 backdrop-blur-md border-t border-slate-200/90 safe-bottom shadow-[0_-6px_20px_rgba(63,110,84,0.08)]">
+  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/90 backdrop-blur-xl border-t border-slate-200/80 safe-bottom shadow-[0_-1px_12px_rgba(0,0,0,0.04)]">
     <div class="grid grid-cols-5 h-14 max-w-lg mx-auto">
       <button type="button" data-mobile-tab="generator" class="flex flex-col items-center justify-center gap-0.5 text-indigo-600 font-semibold transition">
         <i data-lucide="sparkles" class="w-5 h-5"></i>
@@ -2109,6 +2112,10 @@
         stars: null,
         text: '佐藤健太\nローカルガイド · 24件のクチコミ\n★★★★☆ 2週間前\nお料理がとても美味しかったです。スタッフも親切でした。ただ、週末だったので待ち時間が少し長かったです。\nいいね！ 共有',
       },
+      soundproof_pos: {
+        stars: 5,
+        text: '房间非常干净，隔音效果非常好，晚上很安静睡得很香，预约入住也很顺畅，下次还会再来！',
+      },
     };
 
     function parseRawPlatformReview(raw) {
@@ -2294,7 +2301,8 @@
       },
       {
         id: 'wait_bad', type: 'neg', label: '等候时间长',
-        regex: /待ち時間|待たされ|遅い|提供.?遅|行列|慢|等太久|排队|wait|slow|delay|기다|느리/i,
+        regex: /待ち時間.{0,4}(?:長|なが|多)|待たされ|提供.{0,3}遅|行列.{0,3}(?:長|凄|すご)|很慢|太慢|等太久|等了好久|排队.{0,3}(?:久|长)|long wait|waited too long|very slow|delayed|기다.{0,4}(?:길|오래)|느리/i,
+        guardNeg: /待ち時間.{0,3}(?:な|無|短|ゼロ)|待たず|すぐ案内|不用等|没怎么等|不慢|很快|no wait|short wait/i,
         ja: 'お待ち時間が長くなってしまい、大変ご不便をおかけいたしました。オペレーションの見直しと案内改善に努めてまいります。',
         zh: '对于让您久等表示歉意，我们将优化流程与接待效率以减少等待时间。',
         en: 'We sincerely apologize for the wait and are working to improve our service speed.',
@@ -2302,8 +2310,27 @@
         tw: '對於讓您久等表示歉意，我們將優化流程與接待效率以減少等待時間。',
       },
       {
-        id: 'noise_bad', type: 'neg', label: '噪音/隔音',
-        regex: /騒音|うるさい|声.?響|眠れ|音.?気|吵|隔音|睡不着|noisy|noise|loud|시끄|소음/i,
+        id: 'noise_good', type: 'pos', label: '隔音良好/安静',
+        regex: /静か|静寂|ぐっすり|よく眠れ|防音.{0,4}(?:良|よ|高|優|しっかり|バッチリ|ばっちり|完璧|満足)|音漏れ.{0,3}(?:な|無)|うるさくな|隔音.{0,4}(?:很好|非常好|不错|超好|很棒|优秀|强|满分|满意|可以|给力)|很安静|非常安静|安静|不吵|没有噪音|无噪音|没听到|睡得.{0,3}(?:香|好|安稳)|quiet|peaceful|great soundproof|good soundproof|well soundproof|slept well|조용|방음.{0,4}(?:좋|잘)/i,
+        ja: '静かな環境や防音面につきましてご満足いただき、ゆっくりお休みいただけたようで安心いたしました。',
+        zh: '很高兴房间隔音效果与安静的环境让您满意，能够好好休息我们倍感欣慰。',
+        en: 'We are glad you enjoyed a quiet environment and great soundproofing for a restful stay.',
+        ko: '조용한 환경과 방음에 만족해 주시고 편안히 쉬실 수 있었다니 다행입니다.',
+        tw: '很高興房間隔音效果與安靜的環境讓您滿意，能夠好好休息我們倍感欣慰。',
+      },
+      {
+        id: 'booking_good', type: 'pos', label: '预约顺畅',
+        regex: /予約.{0,4}(?:簡単|スムーズ|便利|すぐ|親切|丁寧|問題な)|预约.{0,4}(?:方便|顺畅|顺利|简单|快|很好|不错)|easy to book|smooth booking|예약.{0,4}(?:편|쉽|잘)/i,
+        ja: 'ご予約からご案内までスムーズにご利用いただけたとのこと、大変嬉しく存じます。',
+        zh: '很高兴我们的预约与接待流程顺畅方便。',
+        en: 'We are happy that your booking and check-in process went smoothly.',
+        ko: '예약 및 안내 과정이 원활했다니 기쁩니다.',
+        tw: '很高興我們的預約與接待流程順暢方便。',
+      },
+      {
+        id: 'noise_bad', type: 'neg', label: '噪音/隔音差',
+        regex: /騒音|うるさい|うるさかっ|声.?響|眠れな|眠れず|寝れな|音.?気にな|防音.{0,4}(?:悪|弱|不足|残念|いまいち)|隔音.{0,4}(?:差|不好|太差|一般|不行|弱|漏音)|很吵|太吵|太闹|吵闹|噪音大|噪声|睡不着|noisy|too loud|noise disturbance|poor soundproof|couldn'?t sleep|시끄|소음|방음.{0,4}(?:안|부족|아쉽)/i,
+        guardNeg: /隔音.{0,4}(?:很好|非常好|不错|超好|棒|优秀|强|满意)|静か|ぐっすり|よく眠れ|不吵|没有噪音|无噪音|うるさくな|quiet|slept well|조용|방음.{0,4}좋/i,
         ja: '周囲の物音でお休みのお邪魔をしてしまい、誠に申し訳ございませんでした。巡回や防音対策の強化を検討いたします。',
         zh: '对于噪音影响您的休息我们深表歉意，今后将加强隔音检查与时段管理。',
         en: 'We deeply apologize for the noise disturbance and will strengthen our quiet-hours checks.',
@@ -2312,7 +2339,8 @@
       },
       {
         id: 'staff_bad', type: 'neg', label: '接待/态度',
-        regex: /対応.?悪|冷たい|不親切|無愛想|態度|态度差|冷漠|服务差|rude|cold|unfriendly|불친절|태도/i,
+        regex: /対応.{0,3}(?:悪|冷|雑|遅)|冷たい|不親切|無愛想|態度.{0,3}(?:悪|冷)|态度.{0,3}(?:差|不好|冷)|冷漠|服务.{0,3}(?:差|不好)|rude|unfriendly|impolite|cold staff|불친절|태도.{0,3}(?:나쁘|불쾌)/i,
+        guardNeg: /対応.{0,3}(?:良|よ|親切|丁寧)|不冷漠|态度.{0,3}(?:很好|不错|好)|親切|丁寧/i,
         ja: '私どもの応対が行き届かず、ご不快な思いをさせてしまいましたことを深くお詫び申し上げます。スタッフ教育を徹底いたします。',
         zh: '因我们的接待不够周到让您感到不快，谨致以诚挚歉意，我们将加强员工培训。',
         en: 'We apologize if our service felt unwelcoming; we will reinforce our staff training.',
@@ -2321,7 +2349,8 @@
       },
       {
         id: 'clean_bad', type: 'neg', label: '清洁问题',
-        regex: /汚|汚れ|ホコリ|臭い|髪の毛|脏|灰尘|异味|不干净|dirty|smell|dust|stain|더럽|냄새/i,
+        regex: /汚かっ|汚い|汚れ.{0,3}(?:ある|あり|気にな|残|ひど)|ホコリ.{0,3}(?:ある|あり|多)|臭い|臭か|異臭|髪の毛.{0,3}(?:落ち|残|ある)|很脏|太脏|有灰尘|有异味|味道难闻|不干净|dirty|bad smell|dusty|stain|더럽|냄새/i,
+        guardNeg: /汚れ.{0,3}(?:な|無)|臭い.{0,3}(?:な|無)|ホコリ.{0,3}(?:な|無)|不脏|没有脏|没有异味|无异味|很干净|非常干净|清潔/i,
         ja: '清掃の不備によりご不快な思いをおかけし誠に申し訳ございません。清掃手順と最終チェック体制を直ちに強化いたします。',
         zh: '对清洁工作存在疏漏给您带来不便深感抱歉，我们已立即强化保洁与复查标准。',
         en: 'We are very sorry about the cleanliness issue and have reinforced our inspection standards.',
@@ -2330,7 +2359,8 @@
       },
       {
         id: 'cancel_bad', type: 'neg', label: '预约/取消/退款',
-        regex: /予約|キャンセル|返金|変更|説明.?分かり|预约|取消|退款|不清楚|cancel|refund|booking|reservation|예약|취소|환불/i,
+        regex: /(?:予約|キャンセル|返金|変更).{0,8}(?:分かりにく|わかりにく|困|トラブル|遅|できな|難し|不満|残念|説明不足)|(?:预约|取消|退款|变更).{0,8}(?:不清楚|麻烦|复杂|慢|失败|困难|问题|不满意|难)|(?:cancel|refund|booking|reservation).{0,10}(?:confusing|difficult|slow|problem|issue|error|hard)|(?:예약|취소|환불).{0,8}(?:불편|복잡|느리|어렵)/i,
+        guardNeg: /予約.{0,4}(?:簡単|スムーズ|便利|顺畅|方便|顺利)|easy to book|smooth booking/i,
         ja: 'ご予約・キャンセルおよびご返金のご案内が分かりづらく、ご不便をおかけいたしました。案内文面とサポート体制を見直し改善してまいります。',
         zh: '对于预约、取消或退款说明不够清晰给您造成困扰，我们深表歉意，将优化指引流程。',
         en: 'We apologize for any confusion regarding booking, cancellation, or refund procedures, and will clarify our guidance.',
@@ -2339,7 +2369,8 @@
       },
       {
         id: 'room_bad', type: 'neg', label: '空间/设施',
-        regex: /狭い|古い|エアコン|Wi-Fi|wifi|設備|故障|小|旧|空调|设施|small|old|broken|narrow|좁|시설/i,
+        regex: /狭すぎ|狭い|狭かっ|古すぎ|古い|故障|壊れ|使えな|(?:エアコン|Wi-Fi|wifi|設備).{0,6}(?:壊|悪|遅|弱|調子悪|つながら|繋がら|効か)|太小|很旧|太旧|坏了|无法使用|(?:空调|设施|网络).{0,6}(?:坏|差|慢|旧|不行|不冷|不热)|too small|very old|broken|not working|narrow|좁/i,
+        guardNeg: /狭くな|広く|広々|新しく|不小|宽敞|很新|spacious|not small/i,
         ja: '設備や空間面でご期待に添えなかった点につきまして、今後の点検および改善課題として真摯に受け止めてまいります。',
         zh: '关于空间或设施未能完全满足您的期待，我们将作为重点改善项持续检查与升级。',
         en: 'We appreciate your note regarding the room/facilities and will prioritize inspection and improvements.',
@@ -2380,7 +2411,15 @@
       const custEn = customerInput ? customerInput : 'Valued Guest';
       const custKo = customerInput ? `${customerInput}님` : '고객님';
 
-      const matched = REVIEW_RULES.filter((r) => r.regex.test(text));
+      // Split review into independent clauses so praise & complaint do not cross-contaminate
+      const clauses = text.split(/[。！!？?、，,;；\n]+|(?<=.)(?:ただし|しかし|でも|けど|けれど|不过|但是|但|however|but)/i).map((c) => c.trim()).filter(Boolean);
+      const matched = REVIEW_RULES.filter((rule) => {
+        return clauses.some((clause) => {
+          if (!rule.regex.test(clause)) return false;
+          if (rule.guardNeg && rule.guardNeg.test(clause)) return false;
+          return true;
+        });
+      });
       const posHits = matched.filter((r) => r.type === 'pos');
       const negHits = matched.filter((r) => r.type === 'neg');
 
@@ -2411,115 +2450,238 @@
         }
       }
 
-      // Build JA, ZH, EN, KO, TW
+      // Build JA, ZH, EN, KO, TW with 6 diverse tones & emotions
       const pick = (lang) => {
         const lines = [];
-        const isFormal = tone === 'formal';
-        const isWarm = tone === 'warm';
+        const isGood = stars >= 4;
+        const isMid = stars === 3;
+        const isBad = stars <= 2;
 
-        if (lang === 'ja') {
-          if (stars >= 4) {
-            lines.push(isWarm
-              ? `${custJa}、${store}へ温かいご評価をお寄せいただき本当にありがとうございます！`
-              : `${custJa}、この度は${store}をご利用いただき、誠にありがとうございます。`);
-          } else if (stars === 3) {
-            lines.push(`${custJa}、この度は${store}をご利用いただき、貴重なご感想をお寄せくださりありがとうございます。`);
-          } else {
-            lines.push(isFormal
-              ? `${custJa}、この度は${store}のご利用に際し、多大なるご不快とご迷惑をおかけいたしましたことを深くお詫び申し上げます。`
-              : `${custJa}、この度は${store}のご利用で残念な思いをおかけしてしまい、誠に申し訳ございません。`);
-          }
-          posHits.forEach((h) => lines.push(h.ja));
-          negHits.forEach((h) => lines.push(h.ja));
-          if (posHits.length === 0 && negHits.length === 0) {
-            lines.push(stars >= 4
-              ? 'ご満足いただけたご様子を拝見し、スタッフ一同大変嬉しく思っております。'
-              : '頂戴いたしましたご意見は真摯に受け止め、サービスの改善に活かしてまいります。');
-          }
-          if (stars >= 4) {
-            lines.push(isWarm
-              ? `また${custJa}にお会いできる日を、スタッフ一同心より楽しみにお待ちしております！`
-              : `またのご利用を${store}スタッフ一同、心よりお待ち申し上げております。`);
-          } else if (stars === 3) {
-            lines.push(`次回はさらにご満足いただけるよう努めてまいります。またのお越しをお待ちしております。`);
-          } else {
-            lines.push(`差し支えなければ詳細をお伺いし、誠意をもって対応させていただければ幸いです。何卒よろしくお願い申し上げます。`);
-          }
-          return lines.join('\n');
-        }
-
-        if (lang === 'zh' || lang === 'tw') {
-          const isTw = lang === 'tw';
-          if (stars >= 4) {
-            lines.push(isTw
-              ? `${custZh}，非常感謝您選擇${store}並留下好評！`
-              : `${custZh}，非常感谢您选择${store}并留下好评！`);
-          } else if (stars === 3) {
-            lines.push(isTw
+        const openByLang = {
+          ja: {
+            polite: isGood
+              ? `${custJa}、この度は${store}をご利用いただき、誠にありがとうございます。`
+              : isMid
+              ? `${custJa}、この度は${store}をご利用いただき、貴重なご感想をお寄せくださりありがとうございます。`
+              : `${custJa}、この度は${store}のご利用で残念な思いをおかけしてしまい、誠に申し訳ございません。`,
+            warm: isGood
+              ? `${custJa}、${store}へ温かいお言葉をお寄せくださり、本当にありがとうございます。`
+              : isMid
+              ? `${custJa}、率直なお気持ちを伝えてくださりありがとうございます。お声をとても大切に受け止めております。`
+              : `${custJa}、せっかく${store}をお選びいただいたのにご不安なお気持ちにさせてしまい、心よりお詫び申し上げます。`,
+            enthusiastic: isGood
+              ? `${custJa}！最高のご評価をいただき、スタッフ一同とても感激しております！ありがとうございます！`
+              : isMid
+              ? `${custJa}、ご来店と率直なご感想ありがとうございます！より良くできるヒントをいただけて嬉しいです！`
+              : `${custJa}、貴重なご指摘をありがとうございます！ご期待を裏切ってしまい本当に申し訳ございません。必ず改善いたします！`,
+            humble: isGood
+              ? `${custJa}、至らぬ点もあったかと存じますが、温かいご評価を頂戴し恐縮でございます。`
+              : isMid
+              ? `${custJa}、ご期待に十分お応えできず申し訳ございません。頂戴したお言葉を真摯に受け止めております。`
+              : `${custJa}、この度は多大なるご不快とご迷惑をおかけし、私どもの至らなさを深く反省しております。誠に申し訳ございません。`,
+            formal: isGood
+              ? `${custJa}、平素より${store}をご愛顧賜り厚く御礼申し上げます。過分なるご評価を頂戴し大変光栄でございます。`
+              : isMid
+              ? `${custJa}、この度は${store}へのご意見を賜り感謝申し上げます。頂戴いたしました内容を社内で共有いたしました。`
+              : `${custJa}、この度は${store}のご利用に際し、多大なるご不快をおかけいたしましたことを深くお詫び申し上げます。`,
+            concise: isGood
+              ? `${custJa}、${store}のご利用と高評価ありがとうございます。`
+              : isMid
+              ? `${custJa}、ご感想をありがとうございます。`
+              : `${custJa}、この度はご不便をおかけし申し訳ございません。`,
+          },
+          zh: {
+            polite: isGood
+              ? `${custZh}，非常感谢您选择${store}并留下好评。`
+              : isMid
+              ? `${custZh}，感谢您光临${store}并分享宝贵的意见。`
+              : `${custZh}，对于这次在${store}给您带来不佳的体验，我们深表歉意。`,
+            warm: isGood
+              ? `${custZh}，看到您温暖的评价，我们心里特别开心，真的很感谢您的支持！`
+              : isMid
+              ? `${custZh}，谢谢您愿意坦诚地告诉我们您的感受，每一条反馈对我们都很珍贵。`
+              : `${custZh}，明明您特意选择了${store}，却没能让您安心满意，我们真的非常过意不去。`,
+            enthusiastic: isGood
+              ? `太感谢您啦，${custZh}！收到您的满分好评，${store}全体伙伴都超级激动！`
+              : isMid
+              ? `感谢${custZh}的宝贵反馈！您的建议给了我们超棒的改进动力！`
+              : `${custZh}，感谢您直接指出问题！没能让您满意太抱歉了，我们马上行动改进！`,
+            humble: isGood
+              ? `${custZh}，感谢您的包容与肯定，${store}还有很多可以做得更好的地方，衷心感激。`
+              : isMid
+              ? `${custZh}，没能完全达到您的期待我们感到非常惭愧，会虚心接受并改进。`
+              : `${custZh}，这次的不佳体验完全是我们的疏忽，我们深刻反省并向您致以最诚挚的歉意。`,
+            formal: isGood
+              ? `尊敬的${custZh}，衷心感谢您对${store}的认可与厚爱，能够为您服务实属荣幸。`
+              : isMid
+              ? `尊敬的${custZh}，感谢您向${store}提供中肯意见，我们已将该反馈同步给相关团队。`
+              : `尊敬的${custZh}，就本次在${store}给您带来的不便与困扰，谨致以最郑重的歉意。`,
+            concise: isGood
+              ? `${custZh}，感谢光临${store}及您的好评！`
+              : isMid
+              ? `${custZh}，感谢您的宝贵反馈。`
+              : `${custZh}，非常抱歉给您带来不便。`,
+          },
+          tw: {
+            polite: isGood
+              ? `${custZh}，非常感謝您選擇${store}並留下好評。`
+              : isMid
               ? `${custZh}，感謝您光臨${store}並分享寶貴的意見。`
-              : `${custZh}，感谢您光临${store}并分享宝贵的意见。`);
-          } else {
-            lines.push(isTw
-              ? `${custZh}，對於這次在${store}給您帶來不佳的體驗，我們深表歉意。`
-              : `${custZh}，对于这次在${store}给您带来不佳的体验，我们深表歉意。`);
-          }
-          posHits.forEach((h) => lines.push(isTw ? h.tw : h.zh));
-          negHits.forEach((h) => lines.push(isTw ? h.tw : h.zh));
-          if (posHits.length === 0 && negHits.length === 0) {
-            lines.push(stars >= 4
-              ? (isTw ? '很高興能為您帶來愉快的體驗，這對我們全體團隊是最大的鼓勵。' : '很高兴能为您带来愉快的体验，这对我们全体团队是最大的鼓励。')
-              : (isTw ? '我們會認真聽取您的建議，持續提升服務品質。' : '我们会认真听取您的建议，持续提升服务品质。'));
-          }
-          if (stars >= 4) {
-            lines.push(isTw ? '期待您的再次光臨！' : '期待您的再次光临！');
-          } else if (stars === 3) {
-            lines.push(isTw ? '期待下次能為您提供更令人滿意的體驗！' : '期待下次能为您提供更令人满意的体验！');
-          } else {
-            lines.push(isTw ? '如方便請私訊告知詳情，我們將竭誠為您跟進處理。' : '如方便请私信告知详情，我们将竭诚为您跟进处理。');
-          }
-          return lines.join('\n');
+              : `${custZh}，對於這次在${store}給您帶來不佳的體驗，我們深表歉意。`,
+            warm: isGood
+              ? `${custZh}，看到您溫暖的評價，我們心裡特別開心，真的很感謝您的支持！`
+              : isMid
+              ? `${custZh}，謝謝您願意坦誠地告訴我們您的感受，每一條回饋對我們都很珍貴。`
+              : `${custZh}，明明您特意選擇了${store}，卻沒能讓您安心滿意，我們真的非常過意不去。`,
+            enthusiastic: isGood
+              ? `太感謝您啦，${custZh}！收到您的滿分好評，${store}全體夥伴都超級激動！`
+              : isMid
+              ? `感謝${custZh}的寶貴回饋！您的建議給了我們超棒的改進動力！`
+              : `${custZh}，感謝您直接指出問題！沒能讓您滿意太抱歉了，我們馬上行動改進！`,
+            humble: isGood
+              ? `${custZh}，感謝您的包容與肯定，${store}還有很多可以做得更好的地方，衷心感激。`
+              : isMid
+              ? `${custZh}，沒能完全達到您的期待我們感到非常慚愧，會虛心接受並改進。`
+              : `${custZh}，這次的不佳體驗完全是我們的疏忽，我們深刻反省並向您致以最誠摯的歉意。`,
+            formal: isGood
+              ? `尊敬的${custZh}，衷心感謝您對${store}的認可與厚愛，能夠為您服務實屬榮幸。`
+              : isMid
+              ? `尊敬的${custZh}，感謝您向${store}提供中肯意見，我們已將該回饋同步給相關團隊。`
+              : `尊敬的${custZh}，就本次在${store}給您帶來的不便與困擾，謹致以最鄭重的歉意。`,
+            concise: isGood
+              ? `${custZh}，感謝光臨${store}及您的好評！`
+              : isMid
+              ? `${custZh}，感謝您的寶貴回饋。`
+              : `${custZh}，非常抱歉給您帶來不便。`,
+          },
+          en: {
+            polite: isGood
+              ? `Dear ${custEn}, thank you so much for visiting ${store} and sharing your kind review.`
+              : isMid
+              ? `Dear ${custEn}, thank you for visiting ${store} and sharing your honest feedback.`
+              : `Dear ${custEn}, we sincerely apologize for your disappointing experience at ${store}.`,
+            warm: isGood
+              ? `Dear ${custEn}, your warm words truly made our day at ${store}. Thank you from the bottom of our hearts!`
+              : isMid
+              ? `Thank you for being so open with us, ${custEn}. Your thoughts genuinely help us care for our guests better.`
+              : `Dear ${custEn}, we are truly heartbroken that we fell short when you chose ${store}. Thank you for letting us know.`,
+            enthusiastic: isGood
+              ? `Wow, thank you so much, ${custEn}! Our entire team at ${store} is thrilled to read your glowing review!`
+              : isMid
+              ? `Thanks for the awesome feedback, ${custEn}! We love hearing how we can make ${store} even better!`
+              : `Thank you for speaking up, ${custEn}! We are truly sorry we missed the mark—we are jumping on this right away!`,
+            humble: isGood
+              ? `Thank you humbly for your generous review, ${custEn}. We still have much to refine and deeply appreciate your encouragement.`
+              : isMid
+              ? `Thank you for your candid note, ${custEn}. We take full responsibility for falling short of your expectations.`
+              : `We owe you our deepest apologies, ${custEn}. This experience reflects our shortcomings, and we are reflecting seriously on it.`,
+            formal: isGood
+              ? `Dear ${custEn}, we extend our sincere gratitude for your gracious evaluation of ${store}. It was an honor to host you.`
+              : isMid
+              ? `Dear ${custEn}, thank you for submitting your feedback regarding ${store}. Your comments have been shared with management.`
+              : `Dear ${custEn}, please accept our most formal apologies for the inconvenience experienced during your visit to ${store}.`,
+            concise: isGood
+              ? `Thanks for visiting ${store} and leaving a great review, ${custEn}!`
+              : isMid
+              ? `Thank you for your feedback, ${custEn}.`
+              : `Sorry for the inconvenience, ${custEn}. Thank you for telling us.`,
+          },
+          ko: {
+            polite: isGood
+              ? `${custKo}, ${store}을 이용해 주시고 좋은 후기 남겨주셔서 진심으로 감사합니다.`
+              : isMid
+              ? `${custKo}, ${store}을 찾아주시고 소중한 의견 남겨주셔서 감사합니다.`
+              : `${custKo}, 이번 ${store} 이용에 있어 불편을 드려 진심으로 사과드립니다.`,
+            warm: isGood
+              ? `${custKo}, 남겨주신 따뜻한 말씀 덕분에 ${store} 모두가 행복한 하루를 보냈어요. 진심으로 감사합니다!`
+              : isMid
+              ? `${custKo}, 솔직한 마음을 나눠주셔서 감사합니다. 주신 의견을 소중히 간직하겠습니다.`
+              : `${custKo}, 기꺼이 ${store}을 찾아주셨는데 기대에 못 미쳐 마음이 무겁습니다. 정말 죄송합니다.`,
+            enthusiastic: isGood
+              ? `우와, ${custKo}! 최고의 칭찬에 ${store} 직원 모두가 정말 감동했습니다! 감사해요!`
+              : isMid
+              ? `${custKo}, 소중한 리뷰 감사합니다! 더 좋아질 수 있는 멋진 힌트를 주셔서 기뻐요!`
+              : `${custKo}, 솔직하게 말씀해 주셔서 감사합니다! 불편을 드려 정말 죄송하며 바로 개선하겠습니다!`,
+            humble: isGood
+              ? `${custKo}, 부족한 점도 있었을 텐데 너그러운 칭찬을 해주셔서 감사할 따름입니다.`
+              : isMid
+              ? `${custKo}, 기대에 충분히 부응하지 못해 송구스럽습니다. 주신 말씀을 겸허히 새기겠습니다.`
+              : `${custKo}, 저희의 불찰로 큰 불편을 끼쳐 드려 깊이 반성하고 있습니다. 진심으로 사과드립니다.`,
+            formal: isGood
+              ? `고객님(${custKo}), ${store}에 과분한 평가를 내려주셔서 깊이 감사드립니다. 모실 수 있어 영광이었습니다.`
+              : isMid
+              ? `고객님(${custKo}), ${store}에 보내주신 고견에 감사드리며 내부 관련 부서와 공유하겠습니다.`
+              : `고객님(${custKo}), ${store} 이용 중 겪으신 불편에 대해 정중히 사과드립니다.`,
+            concise: isGood
+              ? `${custKo}, ${store} 이용과 좋은 후기 감사합니다.`
+              : isMid
+              ? `${custKo}, 소중한 의견 감사합니다.`
+              : `${custKo}, 불편을 드려 죄송합니다.`,
+          },
+        };
+
+        const closeByLang = {
+          ja: {
+            polite: isGood ? `またのご利用を${store}スタッフ一同、心よりお待ち申し上げております。` : isMid ? `次回はさらにご満足いただけるよう努めてまいります。またのお越しをお待ちしております。` : `差し支えなければ詳細をお伺いし、誠意をもって対応させていただければ幸いです。`,
+            warm: isGood ? `また${custJa}の笑顔にお会いできる日を、心より楽しみにしております。` : isMid ? `次回は「来てよかった」と思っていただけるよう、心を込めてお迎えいたします。` : `どうかお心を痛められませんよう…もしよろしければ、直接お話を伺わせてください。`,
+            enthusiastic: isGood ? `またぜひ${store}へ遊びに来てくださいね！スタッフ一同楽しみにお待ちしております！` : isMid ? `次は満点をいただけるようパワーアップしてお待ちしています！` : `次は必ずご満足いただけるよう全力で取り組んでまいります！ご連絡いつでもお待ちしております。`,
+            humble: isGood ? `このご評価を励みに、これからも慢心せず丁寧なサービスを心がけてまいります。` : isMid ? `一歩ずつ改善を重ね、信頼いただけるお店を目指してまいります。` : `頂戴したご指摘を無駄にせず、再発防止と信頼回復に全力を尽くしてまいります。`,
+            formal: isGood ? `今後とも変わらぬご愛顧のほど、何卒よろしくお願い申し上げます。` : isMid ? `引き続き品質向上に努めてまいります。またのご来訪を心よりお待ち申し上げます。` : `本件につきまして直接ご説明・対応させていただきたく、ご連絡いただけますと幸いです。`,
+            concise: isGood ? `またのお越しをお待ちしております。` : isMid ? `今後の改善に活かしてまいります。` : `改善に努めます。ご連絡お待ちしております。`,
+          },
+          zh: {
+            polite: isGood ? `期待您的再次光临！` : isMid ? `期待下次能为您提供更令人满意的体验。` : `如方便请私信告知详情，我们将竭诚为您跟进处理。`,
+            warm: isGood ? `期待下次再与您相遇，祝您每一天都平安喜乐！` : isMid ? `下次一定用心招待您，让您感受到我们的进步。` : `请别太放在心上，如果有需要我们弥补的地方，随时私信我们。`,
+            enthusiastic: isGood ? `下次一定要再来找我们玩哦，随时欢迎您！` : isMid ? `下次保证让您体验升级，拿到您的满分好评！` : `我们一定会努力做得更好，期待您再给我们一次证明的机会！`,
+            humble: isGood ? `我们会以此为鞭策，不骄不躁，继续用心做好每一个细节。` : isMid ? `我们会脚踏实地改进，争取早日赢得您的完全认可。` : `我们绝不推卸责任，定会彻底整改以挽回您的信任。`,
+            formal: isGood ? `敬祝顺遂，期待未来再次为您奉上优质服务。` : isMid ? `我们将持续优化服务标准，恭候您的再次莅临。` : `若蒙允许，烦请直接联系我们以便为您妥善处理与跟进。`,
+            concise: isGood ? `期待再次光临。` : isMid ? `我们会持续改进。` : `我们会尽快改善，欢迎联系我们。`,
+          },
+          tw: {
+            polite: isGood ? `期待您的再次光臨！` : isMid ? `期待下次能為您提供更令人滿意的體驗。` : `如方便請私訊告知詳情，我們將竭誠為您跟進處理。`,
+            warm: isGood ? `期待下次再與您相遇，祝您每一天都平安喜樂！` : isMid ? `下次一定用心招待您，讓您感受到我們的進步。` : `請別太放在心上，如果有需要我們彌補的地方，隨時私訊我們。`,
+            enthusiastic: isGood ? `下次一定要再來找我們玩喔，隨時歡迎您！` : isMid ? `下次保證讓您體驗升級，拿到您的滿分好評！` : `我們一定會努力做得更好，期待您再給我們一次證明的機會！`,
+            humble: isGood ? `我們會以此為鞭策，不驕不躁，繼續用心做好每一個細節。` : isMid ? `我們會腳踏實地改進，爭取早日贏得您的完全認可。` : `我們絕不推卸責任，定會徹底整改以挽回您的信任。`,
+            formal: isGood ? `敬祝順遂，期待未來再次為您奉上優質服務。` : isMid ? `我們將持續優化服務標準，恭候您的再次蒞臨。` : `若蒙允許，煩請直接聯繫我們以便為您妥善處理與跟進。`,
+            concise: isGood ? `期待再次光臨。` : isMid ? `我們會持續改進。` : `我們會盡快改善，歡迎聯繫我們。`,
+          },
+          en: {
+            polite: isGood ? `We look forward to welcoming you back soon!` : isMid ? `We hope to offer you an even better experience next time.` : `Please feel free to contact us directly so we can make this right.`,
+            warm: isGood ? `We can’t wait to see you again—wishing you many wonderful days ahead!` : isMid ? `We would love to welcome you back and show you how much we’ve grown.` : `Please reach out anytime—we truly care and would love the chance to make it up to you.`,
+            enthusiastic: isGood ? `Come visit us again soon—you are always welcome here!` : isMid ? `Next time we will aim for a full 5 stars!` : `We are determined to do better—please give us another chance to wow you!`,
+            humble: isGood ? `We will stay humble and keep striving to improve every detail.` : isMid ? `We will keep working steadily to earn your full confidence.` : `We take this lesson to heart and are committed to rebuilding your trust.`,
+            formal: isGood ? `We sincerely appreciate your continued patronage and look forward to serving you again.` : isMid ? `We remain committed to raising our standards and welcome your return.` : `Should you wish to discuss this further, please reach out to our management team directly.`,
+            concise: isGood ? `Hope to see you again soon.` : isMid ? `We will use this to improve.` : `We are fixing this—please reach out.`,
+          },
+          ko: {
+            polite: isGood ? `다음에도 꼭 다시 찾아주세요.` : isMid ? `다음 방문에는 더 나은 경험으로 보답하겠습니다.` : `불편하셨던 점을 직접 말씀해 주시면 성심껏 도와드리겠습니다.`,
+            warm: isGood ? `다음에 또 환한 미소로 뵙기를 진심으로 기다릴게요!` : isMid ? `다음에는 꼭 더 따뜻한 시간으로 보답해 드리고 싶어요.` : `편하게 메시지 남겨주시면 마음을 담아 꼭 보답하겠습니다.`,
+            enthusiastic: isGood ? `다음에도 꼭 놀러 와주세요! 언제나 환영합니다!` : isMid ? `다음 방문 땐 꼭 별 5개 만점을 받을 수 있게 노력할게요!` : `반드시 더 좋아진 모습 보여드리겠습니다! 다시 기회를 주세요!`,
+            humble: isGood ? `자만하지 않고 앞으로도 늘 정성을 다해 모시겠습니다.` : isMid ? `조금씩 더 나아지며 믿고 찾으실 수 있는 가게가 되겠습니다.` : `말씀해 주신 부분을 깊이 새겨 신뢰 회복에 최선을 다하겠습니다.`,
+            formal: isGood ? `앞으로도 변함없는 성원 부탁드리며, 다시 모실 날을 기다리겠습니다.` : isMid ? `지속적인 품질 향상을 통해 다시 찾아주실 수 있도록 노력하겠습니다.` : `세부 내용을 알려주시면 책임감을 가지고 정중히 조치하겠습니다.`,
+            concise: isGood ? `또 찾아주세요.` : isMid ? `더 나아지겠습니다.` : `개선하겠습니다. 연락 부탁드립니다.`,
+          },
+        };
+
+        const tKey = openByLang[lang][tone] ? tone : 'polite';
+        lines.push(openByLang[lang][tKey]);
+
+        // Add detected point sentences (concise mode limits to max 2 lines)
+        const maxDetails = tKey === 'concise' ? 1 : 10;
+        const details = [...posHits, ...negHits].slice(0, maxDetails);
+        details.forEach((h) => lines.push(h[lang]));
+
+        if (details.length === 0 && tKey !== 'concise') {
+          if (lang === 'ja') lines.push(isGood ? 'ご満足いただけたご様子を拝見し、スタッフ一同大変嬉しく思っております。' : '頂戴いたしましたご意見は真摯に受け止め、サービスの改善に活かしてまいります。');
+          else if (lang === 'zh') lines.push(isGood ? '很高兴能为您带来愉快的体验，这对我们全体团队是最大的鼓励。' : '我们会认真听取您的建议，持续提升服务品质。');
+          else if (lang === 'tw') lines.push(isGood ? '很高興能為您帶來愉快的體驗，這對我們全體團隊是最大的鼓勵。' : '我們會認真聽取您的建議，持續提升服務品質。');
+          else if (lang === 'en') lines.push(isGood ? 'We are glad you had a great experience with us.' : 'We take your feedback seriously and will use it to improve.');
+          else if (lang === 'ko') lines.push(isGood ? '만족스러운 시간을 보내셨다니 저희 모두가 기쁩니다.' : '남겨주신 소중한 의견을 바탕으로 서비스 개선에 힘쓰겠습니다.');
         }
 
-        if (lang === 'en') {
-          if (stars >= 4) lines.push(`Dear ${custEn}, thank you so much for visiting ${store} and sharing your wonderful review!`);
-          else if (stars === 3) lines.push(`Dear ${custEn}, thank you for visiting ${store} and for your honest feedback.`);
-          else lines.push(`Dear ${custEn}, we sincerely apologize for your disappointing experience at ${store}.`);
-          posHits.forEach((h) => lines.push(h.en));
-          negHits.forEach((h) => lines.push(h.en));
-          if (posHits.length === 0 && negHits.length === 0) {
-            lines.push(stars >= 4
-              ? 'We are glad you had a great experience with us.'
-              : 'We take your feedback seriously and will use it to improve.');
-          }
-          lines.push(stars >= 4
-            ? 'We look forward to welcoming you back soon!'
-            : stars === 3
-            ? 'We hope to offer you an even better experience next time.'
-            : 'Please feel free to contact us directly so we can make this right.');
-          return lines.join('\n');
-        }
-
-        if (lang === 'ko') {
-          if (stars >= 4) lines.push(`${custKo}, ${store}을 이용해 주시고 좋은 후기 남겨주셔서 진심으로 감사합니다!`);
-          else if (stars === 3) lines.push(`${custKo}, ${store}을 찾아주시고 소중한 의견 남겨주셔서 감사합니다.`);
-          else lines.push(`${custKo}, 이번 ${store} 이용에 있어 불편을 드려 진심으로 사과드립니다.`);
-          posHits.forEach((h) => lines.push(h.ko));
-          negHits.forEach((h) => lines.push(h.ko));
-          if (posHits.length === 0 && negHits.length === 0) {
-            lines.push(stars >= 4
-              ? '만족스러운 시간을 보내셨다니 저희 모두가 기쁩니다.'
-              : '남겨주신 소중한 의견을 바탕으로 서비스 개선에 힘쓰겠습니다.');
-          }
-          lines.push(stars >= 4
-            ? '다음에도 꼭 다시 찾아주세요!'
-            : stars === 3
-            ? '다음 방문에는 더 나은 경험으로 보답하겠습니다.'
-            : '불편하셨던 점을 직접 말씀해 주시면 성심껏 도와드리겠습니다.');
-          return lines.join('\n');
-        }
-        return '';
+        lines.push(closeByLang[lang][tKey]);
+        return lines.join('\n');
       };
-
       const jaText = pick('ja');
       document.getElementById('review-out-ja').value = jaText;
       document.getElementById('review-out-zh').value = pick('zh');
